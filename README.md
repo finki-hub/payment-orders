@@ -88,10 +88,10 @@ Every preset pays into the Treasury account `MK07 100000000063095` (Трезор
 | --- | --- | --- | --- | --- | --- |
 | ИКСА | УКИМ | 723012 | 750,00 | FINKI slip finki-uplatnica-pp50-750-ukim_0.png (2026-08); amount and code also confirmed by Филолошки and Медицински факултет instructions | Confirmed |
 | Е-УКИМ | УКИМ | 723019 | 350,00 | FINKI slip e-ukim.png (2026-08); amount 350 den. on FINKI's fee page (item 24); code 723019 per maintainer | Confirmed |
-| Електронско запишување и заверување на семестар | УКИМ | 723019 | 100,00 | Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. | **Needs verification** |
+| Електронско запишување и заверување на семестар | УКИМ | 723019 | 100,00 | Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. Confirmed by the maintainer (Dec 2026). | Confirmed |
 | Партиципација | ФИНКИ | 723012 | entered by the student | FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer | Confirmed |
-| Специфики на студиска програма | ФИНКИ | 723014 | 1000,00 | FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount | **Needs verification** |
-| Документи по дипломирање | ФИНКИ | 723011 | entered by the student | Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student | **Needs verification** |
+| Специфики на студиска програма | ФИНКИ | 723014 | 1000,00 | FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount. Confirmed by the maintainer (Dec 2026). | Confirmed |
+| Документи по дипломирање | ФИНКИ | 723011 | entered by the student | Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student. Confirmed by the maintainer (Dec 2026). | Confirmed |
 | Друга уплата кон ФИНКИ | ФИНКИ | 723019 | entered by the student | Per maintainer: everything else goes to 723019 on FINKI's account | Confirmed |
 
 Form rules come from the NBRM instruction on the paper form of payment orders (2024 text, Службен весник 223/2024; re-check against 105/2025 and 253/2026), the [Комерцијална банка guide](https://www.kb.mk/content/Vodic-novi-platni-nalozi.pdf) and the [NLB purpose-code list](https://www.nlb.mk/pravni-lica/sekojdnevno-bankarstvo/platen-promet/informacija-za-regulatornite-promeni-vo-plateznite-uslugi).

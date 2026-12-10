@@ -1,5 +1,5 @@
 {
-  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). Amounts marked needsVerification come from FINKI's old ПП50 slip images and must be checked with FINKI student services before launch. Never invent values: leave a field null when it is not known.",
+  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known.",
   "updated": "2026-12-09",
   "defaults": {
     "payeeName": "Трезор на Министерството за финансии",
@@ -47,8 +47,8 @@
       "revenueCode": "723019",
       "amount": "100,00",
       "description": "Електронско заверување и запишување на семестар",
-      "needsVerification": true,
-      "source": "Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den."
+      "needsVerification": false,
+      "source": "Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. Confirmed by the maintainer (Dec 2026)."
     },
     {
       "id": "participation",
@@ -68,8 +68,8 @@
       "revenueCode": "723014",
       "amount": "1000,00",
       "description": "Трошоци од специфика на студиската програма",
-      "needsVerification": true,
-      "source": "FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount"
+      "needsVerification": false,
+      "source": "FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount. Confirmed by the maintainer (Dec 2026)."
     },
     {
       "id": "graduation-documents",
@@ -79,8 +79,8 @@
       "amount": null,
       "amountHint": "Видете го ценовникот на ФИНКИ за износот.",
       "description": null,
-      "needsVerification": true,
-      "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student"
+      "needsVerification": false,
+      "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student. Confirmed by the maintainer (Dec 2026)."
     },
     {
       "id": "other-finki",

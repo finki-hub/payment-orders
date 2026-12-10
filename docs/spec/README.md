@@ -19,8 +19,5 @@ The reference PDF predates two decisions in this spec. First, its grey placehold
 ## Data status (9 Dec 2026)
 
 - Accounts, revenue codes and programme were confirmed by the maintainer from FINKI's instructions. ИКСА (750 den., 723012, UKIM account) is also confirmed by other UKIM faculties' 2026/27 enrolment guides.
-- **Needs verification with FINKI before launch:**
-  - the 100 den. "електронско запишување и заверување" payment: its slip came from FINKI's old site, and FINKI's current fee page counts e-enrollment under Е-УКИМ
-  - the 1000 den. amount for "специфики на студиска програма"
-  - the description and amount for "документи по дипломирање"
+- The e-enrollment payment (100 den.), the programme-specifics amount (1000 den.) and the graduation-documents preset were confirmed by the maintainer (Dec 2026), so no preset needs verification any more.
 - The КТБ rules come from the 2024 text of the NBRM instruction (Службен весник 223/2024). The current text (105/2025 + 253/2026) couldn't be downloaded, so re-check any rule that matters against it.

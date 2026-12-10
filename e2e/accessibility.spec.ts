@@ -27,7 +27,7 @@ const SCENES: Scene[] = [
   { name: 'blank form', setup: async (page) => openPage(page) },
   { name: 'preset', setup: async (page) => openPage(page, IKSA) },
   {
-    name: 'preset needing verification',
+    name: 'preset with a long title',
     setup: async (page) => openPage(page, '/?preset=program-specifics'),
   },
   {

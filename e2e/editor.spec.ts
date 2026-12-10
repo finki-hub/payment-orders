@@ -82,15 +82,4 @@ test.describe('editor', () => {
     expect(decodeURIComponent(withoutDescription)).not.toContain('201234');
     expect(decodeURIComponent(withDescription)).toContain('201234');
   });
-
-  test('a preset that needs verification says so in words', async ({
-    page,
-  }) => {
-    await openPage(page, '/?preset=program-specifics');
-    await expect(page.getByTestId('verification-note')).toContainText(
-      'уште не се потврдени со ФИНКИ',
-    );
-    await openPage(page, '/?preset=iksa');
-    await expect(page.getByTestId('verification-note')).toHaveCount(0);
-  });
 });
