@@ -1,12 +1,12 @@
 # Setup and launch checklist: FINKI Hub / Уплатници
 
-The names are final: repo `finki-hub/payment-orders`, title **ФИНКИ Хаб / Уплатници** (English: FINKI Hub / Payment Orders), canonical `https://uplatnici.finki-hub.com`, English alias `https://payments.finki-hub.com`.
+The names are final: repo `finki-hub/payment-orders`, title **ФИНКИ Хаб / Уплатници** (English: FINKI Hub / Payment Orders), canonical `https://payments.finki-hub.com`, Macedonian alias `https://uplatnici.finki-hub.com`.
 
 ## 1. Create the repository
 
 - [ ] Create a **public** repo `finki-hub/payment-orders`, empty (no README, licence or .gitignore; the agent creates them).
   - Description (org style): `Static generator for the new Macedonian payment orders (КТБ) for FCSE fees`
-  - Website: `https://uplatnici.finki-hub.com`
+  - Website: `https://payments.finki-hub.com`
 - [ ] Clone it and unzip this kit into the root, so that `PROMPT.md`, `SETUP.md`, `HOMEPAGE-PROMPT.md` and `docs/spec/` sit at the top level.
 - [ ] Commit the kit on its own first (`docs: add specification`), so the agent's work is easy to review on top of it.
 
@@ -29,7 +29,7 @@ The names are final: repo `finki-hub/payment-orders`, title **ФИНКИ Хаб 
 
 ## 4. Infrastructure
 
-- [ ] **Cloudflare Pages:** create the project `finki-hub-payment-orders` (Direct Upload; the GitHub workflow deploys it with wrangler). Add custom domains `uplatnici.finki-hub.com` and `payments.finki-hub.com`.
+- [ ] **Cloudflare Pages:** create the project `finki-hub-payment-orders` (Direct Upload; the GitHub workflow deploys it with wrangler). Add custom domains `payments.finki-hub.com` and `uplatnici.finki-hub.com`.
 - [ ] **Secrets and variables:** make sure the repo can use `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (org-level secrets if the other repos already use them). Optionally set the `VITE_POSTHOG_KEY` variable (and `VITE_POSTHOG_HOST` if it isn't the EU default).
 - [ ] **GHCR:** the Docker workflow publishes `ghcr.io/finki-hub/payment-orders`. Make the package public if the others are.
 - [ ] **SonarCloud:** add the project `finki-hub-payment-orders` in the `finki-hub` organisation.

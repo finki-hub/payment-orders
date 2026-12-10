@@ -38,7 +38,7 @@ describe('share links', () => {
       description: 'Друго',
     };
     const url = buildShareUrl(
-      'https://uplatnici.finki-hub.com/',
+      'https://payments.finki-hub.com/',
       { order, presetId: 'iksa' },
       { includeDescription: true },
     );

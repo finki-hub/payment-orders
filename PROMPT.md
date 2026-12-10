@@ -21,7 +21,7 @@ The specification lives in `docs/spec/`. Read all of it before writing code:
 
 - Repo: `finki-hub/payment-orders`; npm name `finki-hub-payment-orders`
 - App title: **ФИНКИ Хаб / Уплатници** (English: **FINKI Hub / Payment Orders**)
-- Canonical URL `https://uplatnici.finki-hub.com` (what students search for), with the English alias `https://payments.finki-hub.com` (noindex in `_headers`). The maintainer chose `payments.` over `payment-orders.`; the site still never handles money, so the UI must keep saying so.
+- Canonical URL `https://payments.finki-hub.com`, with the Macedonian alias `https://uplatnici.finki-hub.com` (noindex in `_headers`, and a zone redirect rule sends it to the canonical host, like the other apps' aliases). The maintainer chose `payments.` over `payment-orders.`; the site still never handles money, so the UI must keep saying so.
 - Cloudflare Pages project `finki-hub-payment-orders`; Docker image `ghcr.io/finki-hub/payment-orders`; SonarCloud key `finki-hub-payment-orders`; localStorage namespace `finki-hub-payment-orders:`
 
 **Terminology:** "payment order" is the official English term (NBRM) for платен налог, so use it in code, the English UI and docs, never "payment slip". The Macedonian UI calls the product **уплатница** and the form **платен налог**. Name types, fields and files after the glossary in `docs/spec/ktb-form.md` (for example `payerTaxId`, `budgetUserAccount`, `collectionAccount`, `revenueCode`).

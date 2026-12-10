@@ -1,6 +1,6 @@
 # FINKI Hub / Payment Orders
 
-A static, client-side-only generator for the new Macedonian КТБ payment order (Образец 7, the replacement for ПП50) for FCSE and UKIM fees. Live at [uplatnici.finki-hub.com](https://uplatnici.finki-hub.com) (alias [payments.finki-hub.com](https://payments.finki-hub.com)).
+A static, client-side-only generator for the new Macedonian КТБ payment order (Образец 7, the replacement for ПП50) for FCSE and UKIM fees. Live at [payments.finki-hub.com](https://payments.finki-hub.com) (alias [uplatnici.finki-hub.com](https://uplatnici.finki-hub.com)).
 
 ## Features
 
@@ -64,7 +64,7 @@ docker compose -f compose.prod.yaml up    # ghcr.io/finki-hub/payment-orders:lat
 
 ### Deployment
 
-Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-orders` (domains `uplatnici.finki-hub.com`, canonical, and `payments.finki-hub.com`, which a zone redirect rule sends to the canonical host with a 301, like the other apps' aliases) through the org's reusable workflow (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are org secrets; `VITE_POSTHOG_KEY` is an org variable). Docker images are published to `ghcr.io/finki-hub/payment-orders`.
+Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-orders` (domains `payments.finki-hub.com`, canonical, and `uplatnici.finki-hub.com`, which a zone redirect rule sends to the canonical host with a 301, like the other apps' aliases) through the org's reusable workflow (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are org secrets; `VITE_POSTHOG_KEY` is an org variable). Docker images are published to `ghcr.io/finki-hub/payment-orders`.
 
 ## How it is built
 

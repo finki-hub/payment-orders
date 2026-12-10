@@ -1,10 +1,10 @@
 # Add "Уплатници / Payment Orders" to the FINKI Hub homepage
 
-Run this in a clone of `https://github.com/finki-hub/homepage` on a new branch (for example `feat/payment-orders-platform`). It adds one platform card for the new app at `https://uplatnici.finki-hub.com` (repo `finki-hub/payment-orders`).
+Run this in a clone of `https://github.com/finki-hub/homepage` on a new branch (for example `feat/payment-orders-platform`). It adds one platform card for the new app at `https://payments.finki-hub.com` (repo `finki-hub/payment-orders`).
 
 ## Changes
 
-1. **Platform entries.** Insert a new item **right after "Schedules"** (so it becomes the 5th card, before Learnify) in all four languages. Keep the item shape `{ description, name, url }`, and use the URL `https://uplatnici.finki-hub.com` (no trailing slash, like the others).
+1. **Platform entries.** Insert a new item **right after "Schedules"** (so it becomes the 5th card, before Learnify) in all four languages. Keep the item shape `{ description, name, url }`, and use the URL `https://payments.finki-hub.com` (no trailing slash, like the others).
    - `src/lib/i18n.ts`, English:
      - name `Payment Orders`
      - description `Fill in and print the new KTB payment order for FCSE and UKIM fees.`
@@ -29,7 +29,7 @@ Run this in a clone of `https://github.com/finki-hub/homepage` on a new branch (
 
    Replace the index-based rules with ones that still make sense if another card is added later. Check screenshots at 640, 1024 and 1280+ px in both themes.
 
-4. **Analytics link registry.** In `src/lib/analytics-privacy.ts`, add `['https://uplatnici.finki-hub.com/', 'payment-orders']` to `SERVICE_LINKS`. In `tests/analytics-privacy.test.ts`, update the expected ID list in "public registry links map to fixed IDs…" to `['courses-listing', 'theses-listing', 'recordings', 'schedules', 'payment-orders', 'learnify', 'shell', 'chat']`.
+4. **Analytics link registry.** In `src/lib/analytics-privacy.ts`, add `['https://payments.finki-hub.com/', 'payment-orders']` to `SERVICE_LINKS`. In `tests/analytics-privacy.test.ts`, update the expected ID list in "public registry links map to fixed IDs…" to `['courses-listing', 'theses-listing', 'recordings', 'schedules', 'payment-orders', 'learnify', 'shell', 'chat']`.
 
 5. **Other references.** Search the repo for `timetables.finki-hub.com` and other platform URLs (meta tags, JSON-LD, sitemap, README) and add the new platform wherever the others are listed.
 

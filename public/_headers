@@ -16,5 +16,5 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
-https://payments.finki-hub.com/*
+https://uplatnici.finki-hub.com/*
   X-Robots-Tag: noindex

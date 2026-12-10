@@ -22,7 +22,7 @@ const capture = (
 
 const personalJunk = {
   $current_url:
-    'https://uplatnici.finki-hub.com/?preset=iksa&description=Одлука на УКИМ за ИКСА&amount=750,00',
+    'https://payments.finki-hub.com/?preset=iksa&description=Одлука на УКИМ за ИКСА&amount=750,00',
   $referrer: 'https://example.com/?name=Ана Анева',
   $set: { name: 'Ана Анева' },
   amount: '750,00',
@@ -60,7 +60,7 @@ describe('analytics sanitiser', () => {
         expect(serialized(result)).not.toContain(secret);
       }
       expect(result?.properties['$current_url']).toBe(
-        'https://uplatnici.finki-hub.com/',
+        'https://payments.finki-hub.com/',
       );
       expect(result?.properties['service']).toBe('payment-orders');
     },
