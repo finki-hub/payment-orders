@@ -1,0 +1,40 @@
+{
+  "$comment": "Layout of the КТБ form (Образец 7, Кредитен трансфер кон буџетските корисници). Units are px on a 1250x770 canvas, origin top-left, measured from the official template as reproduced in Комерцијална банка's guide (https://www.kb.mk/content/Vodic-novi-platni-nalozi.pdf, page 12). Boxes are [x0, y0, x1, y1]. Label positions are [x, baselineY]. Field ids match finki-presets.json and the form model in PROMPT.md.",
+  "form": "KTB",
+  "templateNumber": 7,
+  "canvas": { "width": 1250, "height": 770 },
+  "typography": {
+    "labelFont": "Inter 600, ~14px (canvas units)",
+    "valueFont": "Inter 400, ~18px",
+    "cellFont": "Inter 400, ~21px, centred in each cell",
+    "prefixFont": "Inter 700, ~24px (MK07 / MKD)",
+    "titleFont": "Inter 700, ~20px, centred, two lines",
+    "placeholderStyle": "Inter 400, grey (#737373); never italic, because Macedonian italic Cyrillic letterforms differ from Russian ones"
+  },
+  "static": [
+    { "id": "frame", "kind": "rect", "box": [0, 0, 1250, 770], "stroke": 1.6 },
+    { "id": "providerInfo", "kind": "rect", "box": [30, 14, 607, 70], "dashed": true, "stroke": 1, "color": "#b3b3b3", "text": "Информации за и лого на давателот на платежни услуги", "textAt": [38, 46], "textSize": 12 },
+    { "id": "title", "kind": "rect", "box": [643, 6, 1217, 64], "stroke": 1.3, "lines": ["Платен налог", "Кредитен трансфер кон буџетските корисници - КТБ"], "lineBaselines": [30, 54], "centerX": 930, "bold": true },
+    { "id": "footer", "kind": "text", "text": "Образец 7", "at": [1215, 748], "align": "right", "bold": true, "size": 14 }
+  ],
+  "fields": [
+    { "id": "payerName", "label": "Наименување на плаќачот", "labelAt": [33, 95], "kind": "text", "box": [33, 102, 607, 164], "maxLines": 2, "placeholder": "Име и презиме" },
+    { "id": "payerAccount", "label": "Платежна сметка на плаќачот", "labelAt": [33, 197], "kind": "account", "prefix": { "text": "MK07", "box": [33, 202, 148, 245], "cells": 4 }, "digits": { "box": [176, 202, 607, 245], "cells": 15 } },
+    { "id": "payerTaxId", "label": "Даночен број на плаќачот", "labelAt": [33, 277], "kind": "text", "box": [33, 283, 607, 326], "placeholder": "ЕМБГ" },
+    { "id": "description", "label": "Опис на плаќањето (информација од плаќачот за примачот)", "labelAt": [35, 357], "kind": "multiline", "rows": [[35, 363, 491, 406], [35, 406, 607, 449], [35, 449, 607, 492]], "rowFrames": [[35, 363, 607, 406], [35, 406, 607, 449], [35, 449, 607, 492]], "padX": 8, "maxChars": 140, "$comment": "First row text area stops at x=491 because the Шифра cells occupy the rest of that row." },
+    { "id": "purposeCode", "label": "Шифра", "labelAt": [528, 357], "kind": "cells", "box": [491, 363, 607, 406], "cells": 4, "bold": true },
+    { "id": "submissionDate", "label": "Датум на поднесувањето", "labelAt": [33, 524], "kind": "text", "box": [33, 530, 262, 572], "format": "DDMMYYYY" },
+    { "id": "executionDate", "label": "Датум (валута) на извршувањето", "labelAt": [378, 524], "kind": "text", "box": [376, 530, 606, 572], "format": "DDMMYYYY" },
+    { "id": "payerSignature", "label": "Потпис на плаќачот", "labelAt": [33, 604], "kind": "blank", "box": [33, 610, 607, 690] },
+
+    { "id": "payeeName", "label": "Наименување на примачот", "labelAt": [643, 95], "kind": "text", "box": [643, 102, 1217, 164], "maxLines": 2 },
+    { "id": "payeeAccount", "label": "Платежна сметка на примачот", "labelAt": [643, 197], "kind": "account", "prefix": { "text": "MK07", "box": [643, 202, 758, 245], "cells": 4 }, "digits": { "box": [787, 202, 1217, 245], "cells": 15 } },
+    { "id": "amount", "label": "Износ", "labelAt": [643, 278], "kind": "amount", "currency": { "text": "MKD", "box": [643, 283, 757, 326] }, "box": [757, 283, 1217, 326], "align": "right", "padRight": 12, "bold": true },
+    { "id": "collectionAccount", "label": "Уплатна сметка", "labelAt": [643, 359], "kind": "segmented", "segments": [{ "box": [643, 364, 799, 406], "digits": 3 }, { "box": [799, 364, 955, 406], "digits": 3 }, { "box": [955, 364, 1217, 406], "digits": 5 }] },
+    { "id": "budgetUserAccount", "label": "Платежна сметка на буџетскиот корисник", "labelAt": [643, 443], "kind": "text", "box": [643, 449, 1217, 492], "letterSpacing": "wide", "$comment": "15 digits, no MK07 prefix on the form." },
+    { "id": "revenueCode", "label": "Приходна шифра и програма", "labelAt": [643, 524], "kind": "cells", "box": [643, 530, 815, 572], "cells": 6 },
+    { "id": "programme", "label": null, "kind": "cells", "box": [828, 530, 886, 572], "cells": 2 },
+    { "id": "paymentSystem", "label": "Назив на платниот систем", "labelAt": [908, 524], "kind": "text", "box": [908, 530, 1216, 572] },
+    { "id": "bankStamp", "label": "Место за заверка на платниот налог", "labelAt": [643, 604], "kind": "blank", "box": [643, 610, 1217, 690] }
+  ]
+}

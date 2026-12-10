@@ -1,0 +1,203 @@
+import { useCallback, useEffect, useState } from 'react';
+
+import { EbankingPanel } from '@/components/EbankingPanel';
+import { Footer } from '@/components/Footer';
+import { FormSheet } from '@/components/FormSheet';
+import { Header } from '@/components/Header';
+import { OrderEditor } from '@/components/OrderEditor';
+import { Pp50Notice } from '@/components/Pp50Notice';
+import { PresetPicker } from '@/components/PresetPicker';
+import { PreviewZoom } from '@/components/PreviewZoom';
+import { PrintPanel } from '@/components/PrintPanel';
+import { PrintSheet } from '@/components/PrintSheet';
+import { SharePanel } from '@/components/SharePanel';
+import { Panel, PanelTitle } from '@/components/ui/card';
+import { useOrderModels } from '@/hooks/use-order-models';
+import { useOrderState } from '@/hooks/use-order-state';
+import { usePrintTracking } from '@/hooks/use-print-tracking';
+import { trackShareLinkCopied, trackValueCopied } from '@/lib/analytics';
+import { copyText } from '@/lib/clipboard';
+import { type EbankingFieldId, ebankingValues } from '@/lib/ebanking';
+import { editorLabel } from '@/lib/forms/ktb-fields';
+import { ktbLayout } from '@/lib/forms/ktb-layout';
+import { format, t } from '@/lib/i18n';
+import { previewAriaLabel, printHeadingText } from '@/lib/order-summary';
+import { findPreset, presetsData } from '@/lib/presets';
+import { applyPageRule, type PrintLayout } from '@/lib/print';
+import { buildShareUrl, changedShareFields } from '@/lib/share';
+
+const App = () => {
+  const state = useOrderState();
+  const { order, presetId } = state;
+  const [layout, setLayout] = useState<PrintLayout>('single');
+  const [withHeading, setWithHeading] = useState(true);
+  const [withGuides, setWithGuides] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
+  const [shareDescription, setShareDescription] = useState(false);
+  const printSheet = usePrintTracking({ layout, presetId, withHeading });
+
+  const preset = findPreset(presetId);
+  const { previewModel, printModel, values, warnings, warningsByField } =
+    useOrderModels(order, withGuides);
+
+  useEffect(() => {
+    applyPageRule(layout);
+  }, [layout]);
+
+  const announce = useCallback((message: string) => {
+    // Clearing first makes screen readers repeat an identical message.
+    setAnnouncement('');
+    requestAnimationFrame(() => {
+      setAnnouncement(message);
+    });
+  }, []);
+
+  const ariaLabel = previewAriaLabel(order, values);
+  const changedFields = changedShareFields(presetId, order);
+
+  const copyValue = async (
+    id: EbankingFieldId,
+    value: string,
+    label: string,
+  ) => {
+    const ok = await copyText(value);
+
+    announce(ok ? format(t.actions.copied, { label }) : t.actions.copyFailed);
+    if (ok) trackValueCopied(id);
+  };
+
+  const copyShareLink = async () => {
+    const ok = await copyText(
+      buildShareUrl(
+        `${location.origin}${location.pathname}`,
+        { order, presetId },
+        { includeDescription: shareDescription },
+      ),
+    );
+
+    announce(ok ? t.share.copied : t.actions.copyFailed);
+    if (ok) trackShareLinkCopied(presetId);
+
+    return ok;
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <a
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:ring-2 focus:ring-ring print:hidden"
+        href="#main"
+      >
+        {t.app.skipToContent}
+      </a>
+      <Header />
+
+      <main
+        className="container mx-auto grid flex-1 gap-4 py-4 sm:py-6 print:hidden"
+        id="main"
+      >
+        <div className="grid gap-3">
+          <h1 className="text-2xl font-bold sm:text-3xl">{t.app.title}</h1>
+          <p className="text-muted-foreground">{t.app.intro}</p>
+          <Pp50Notice />
+        </div>
+
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1">
+            <PresetPicker
+              onSelect={state.selectPreset}
+              selectedId={presetId}
+            />
+            <OrderEditor
+              amountHint={preset?.amountHint ?? null}
+              onChange={state.updateField}
+              onClearPayer={state.forgetPayer}
+              onRememberChange={state.changeRemember}
+              onReset={state.resetToPreset}
+              order={order}
+              remember={state.remember}
+              suggestedPurposeCode={
+                preset ? presetsData.defaults.purposeCode : null
+              }
+              warnings={warningsByField}
+            />
+          </div>
+
+          <div className="min-w-0 self-stretch lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Panel
+              aria-labelledby="preview-title"
+              className="grid gap-3 lg:sticky lg:top-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <PanelTitle id="preview-title">{t.preview.title}</PanelTitle>
+                <PreviewZoom
+                  ariaLabel={ariaLabel}
+                  layout={ktbLayout}
+                  runs={previewModel.runs}
+                />
+              </div>
+              <div
+                className="overflow-hidden rounded-md border border-neutral-300 bg-white p-1 shadow-inner sm:p-2"
+                data-testid="preview"
+              >
+                <FormSheet
+                  ariaLabel={ariaLabel}
+                  className="block h-auto w-full"
+                  layout={ktbLayout}
+                  runs={previewModel.runs}
+                />
+              </div>
+            </Panel>
+          </div>
+
+          <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-2">
+            <PrintPanel
+              layout={layout}
+              onLayoutChange={setLayout}
+              onPrint={printSheet}
+              onWithGuidesChange={setWithGuides}
+              onWithHeadingChange={setWithHeading}
+              warnings={warnings}
+              withGuides={withGuides}
+              withHeading={withHeading}
+            />
+            <EbankingPanel
+              onCopy={(id, value, label) => {
+                void copyValue(id, value, label);
+              }}
+              values={ebankingValues(order)}
+            />
+            <SharePanel
+              changedLabels={changedFields
+                .filter((field) => field !== 'description' || shareDescription)
+                .map((field) => editorLabel(field))}
+              descriptionChanged={changedFields.includes('description')}
+              includeDescription={shareDescription}
+              onCopy={copyShareLink}
+              onIncludeDescriptionChange={setShareDescription}
+            />
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+
+      <PrintSheet
+        ariaLabel={ariaLabel}
+        heading={withHeading ? printHeadingText(order, preset) : null}
+        layout={layout}
+        runs={printModel.runs}
+      />
+
+      <div
+        aria-live="polite"
+        className="sr-only"
+        data-testid="live-region"
+        role="status"
+      >
+        {announcement}
+      </div>
+    </div>
+  );
+};
+
+export default App;

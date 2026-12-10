@@ -1,0 +1,111 @@
+# FINKI Hub / Payment Orders
+
+A static, client-side-only generator for the new Macedonian КТБ payment order (Образец 7, the replacement for ПП50) for FCSE and UKIM fees. Live at [uplatnici.finki-hub.com](https://uplatnici.finki-hub.com) (alias [payments.finki-hub.com](https://payments.finki-hub.com)).
+
+## Features
+
+- **FINKI and UKIM fee presets**: ИКСА, Е-УКИМ, participation, programme specifics and more, plus a blank КТБ
+- **Live preview**: the official form drawn as SVG from [`docs/spec/ktb-layout.json`](docs/spec/ktb-layout.json), updated on every keystroke, with a full-size view
+- **Printing**: one form per A4 landscape page, or two copies on A4 portrait with a cut line, an optional heading and optional fill-in hints
+- **E-banking values**: every value e-banking asks for, each with a copy button
+- **Share links**: a link to the template with any edited non-personal fields; an edited description is included only after an explicit opt-in, since it may hold a name or index number
+- **Validation that never blocks**: IBAN (mod 97), ЕМБГ checksum, amounts, codes and the 140-character description, with warnings next to each field
+- **Private by design**: no backend; the payer's name, ЕМБГ and account never leave the browser and are stored only after an explicit opt-in
+- **Accessible**: WCAG 2.2 AA, checked with axe in light and dark themes on desktop and phone
+- **Locked down**: a strict Content Security Policy (no inline styles, the one inline script allowed by hash), `Referrer-Policy: no-referrer` and a self-hosted Inter font, so no third party sees a visit
+
+## Getting Started
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+The static site is written to `dist`. `npm run preview` serves it locally.
+
+### Testing
+
+```bash
+npm run check      # TypeScript
+npm run lint       # ESLint
+npm test           # Vitest unit tests
+npm run test:e2e   # Playwright + axe (Chromium desktop and Pixel 7, Firefox)
+```
+
+Install the Playwright browsers once with `npx playwright install chromium firefox`. Set `E2E_PORT` to run several e2e suites side by side.
+
+### Analytics (optional)
+
+Copy `.env.example` to `.env` and set `VITE_POSTHOG_KEY` to enable PostHog. Only an allowlist of events is sent (`$pageview`, `$web_vitals`, `preset_selected`, `order_printed`, `value_copied`, `share_link_copied`), and none of them carries a field value.
+
+### Security headers
+
+`public/_headers` (Cloudflare Pages) and `nginx.conf` (Docker) send the same policy. The CSP hash covers the inline theme script in `index.html`: after changing that script, update the hash in both files (`src/lib/security-headers.test.ts` fails until they match). If `VITE_POSTHOG_HOST` points outside `*.posthog.com`, add it to `connect-src`.
+
+### Docker
+
+```bash
+docker compose up --build                 # local build on http://localhost:8080
+docker compose -f compose.prod.yaml up    # ghcr.io/finki-hub/payment-orders:latest
+```
+
+### Deployment
+
+Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-orders` (domains `uplatnici.finki-hub.com`, canonical, and `payments.finki-hub.com`, marked noindex) through the org's reusable workflow (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are org secrets; `VITE_POSTHOG_KEY` is an org variable). Docker images are published to `ghcr.io/finki-hub/payment-orders`.
+
+## How it is built
+
+| Path | What |
+| --- | --- |
+| `docs/spec/` | The specification: form rules, layout, validation, presets, codes and the approved reference PDF |
+| `src/data/` | Copies of the spec's JSON files; a unit test keeps them identical to `docs/spec/` |
+| `src/lib/forms/` | The form model (`KtbOrder`), the layout types, the render model and the editor field config |
+| `src/lib/validation.ts` | Pure validation and formatting rules |
+| `src/lib/text-fit.ts` | Wrapping and shrink-to-fit behind an injectable `measure` function |
+| `src/lib/i18n.ts` | Every UI string (Macedonian for now) |
+| `src/components/FormSheet.tsx` | Draws any layout file as one SVG |
+
+A new form (КТД, ВГ, ПГ) needs a new `*-layout.json`, a field config like `src/lib/forms/ktb-fields.ts` and an order type.
+
+## Data sources
+
+Every preset pays into the Treasury account `MK07 100000000063095` (Трезор на Министерството за финансии), programme `41`, with the suggested purpose code `STDY`. The budget-user accounts are ФИНКИ `160016170078813` and УКИМ (Ректорат) `160010368978818`. Accounts, revenue codes and the programme were confirmed by the maintainer from FINKI's instructions (December 2026).
+
+| Preset | Account | Revenue code | Amount | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| ИКСА | УКИМ | 723012 | 750,00 | FINKI slip finki-uplatnica-pp50-750-ukim_0.png (2026-08); amount and code also confirmed by Филолошки and Медицински факултет instructions | Confirmed |
+| Е-УКИМ | УКИМ | 723019 | 350,00 | FINKI slip e-ukim.png (2026-08); amount 350 den. on FINKI's fee page (item 24); code 723019 per maintainer | Confirmed |
+| Електронско запишување и заверување на семестар | УКИМ | 723019 | 100,00 | Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. | **Needs verification** |
+| Партиципација | ФИНКИ | 723012 | entered by the student | FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer | Confirmed |
+| Специфики на студиска програма | ФИНКИ | 723014 | 1000,00 | FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount | **Needs verification** |
+| Документи по дипломирање | ФИНКИ | 723011 | entered by the student | Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student | **Needs verification** |
+| Друга уплата кон ФИНКИ | ФИНКИ | 723019 | entered by the student | Per maintainer: everything else goes to 723019 on FINKI's account | Confirmed |
+
+Form rules come from the NBRM instruction on the paper form of payment orders (2024 text, Службен весник 223/2024; re-check against 105/2025 and 253/2026), the [Комерцијална банка guide](https://www.kb.mk/content/Vodic-novi-platni-nalozi.pdf) and the [NLB purpose-code list](https://www.nlb.mk/pravni-lica/sekojdnevno-bankarstvo/platen-promet/informacija-za-regulatornite-promeni-vo-plateznite-uslugi).
+
+### Decisions taken where the spec was open
+
+- **Blank КТБ** fills in only the Treasury payee name and account. Programme `41` and the code `STDY` are FINKI/UKIM values, so they are left empty there.
+- **Purpose code** is offered as a suggestion (`STDY`) on presets and can be cleared, because the bank enters it for natural persons.
+- **Payment system** (`КИБС` / `МИПС`) is empty by default; the short names still need checking against the NBRM register.
+- **Invalid amounts** are printed as typed (with a warning) rather than dropped, so printing is never blocked.
+- **Collapsed sections** do not open on their own when a warning appears; the warning summary links to the field and opens its section.
+- **Payer storage**: "Избриши ги" removes the stored details and clears the payer fields.
+- **Two copies on A4** repeat the optional heading above each copy, so either half can be used on its own.
+
+## License
+
+This project is licensed under the terms of the MIT license.

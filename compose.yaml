@@ -1,0 +1,11 @@
+name: finki-hub-payment-orders-dev
+
+services:
+  site:
+    build:
+      context: .
+    image: finki-hub/payment-orders:latest
+    ports:
+      - "8080:8080"
+    pull_policy: never
+    restart: unless-stopped
