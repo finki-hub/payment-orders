@@ -25,7 +25,7 @@ const amountText = (amount: null | string): string => {
 const options: Option[] = [
   ...presets.map((preset) => ({
     id: preset.id,
-    meta: `${ownerShortLabel(preset.account)} · ${amountText(preset.amount)}`,
+    meta: `${ownerShortLabel(preset.account)}, ${amountText(preset.amount)}`,
     title: preset.title,
   })),
   {

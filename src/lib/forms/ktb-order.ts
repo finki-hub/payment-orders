@@ -79,7 +79,7 @@ export const emptyOrder = (): KtbOrder => ({
   submissionDate: '',
 });
 
-// "Празен КТБ": only the Treasury payee.
+// "Празен налог": only the Treasury payee.
 export const blankOrder = (data: PresetsFile = presetsData): KtbOrder => ({
   ...emptyOrder(),
   payeeAccount: data.defaults.payeeAccount,

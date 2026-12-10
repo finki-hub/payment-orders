@@ -20,7 +20,7 @@ test.describe('simple mode', () => {
     await expect(textbox(page, 'Наименување на плаќачот')).toBeVisible();
     await expect(textbox(page, 'Даночен број на плаќачот')).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Шифра' })).toHaveCount(0);
-    await expect(page.getByText('Податоци за примачот')).toHaveCount(0);
+    await expect(page.locator('summary', { hasText: 'Примач' })).toHaveCount(0);
     await expect(
       page.getByRole('button', { name: 'Сподели шаблон' }),
     ).toHaveCount(0);
@@ -53,7 +53,7 @@ test.describe('simple mode', () => {
   test('the blank КТБ always shows every field', async ({ page }) => {
     await openPage(page, '/?preset=blank');
     await expect(page.getByRole('switch', { name: TOGGLE })).toHaveCount(0);
-    await expect(page.getByText('Податоци за примачот')).toBeVisible();
+    await expect(page.locator('summary', { hasText: 'Примач' })).toBeVisible();
   });
 
   test('a warning on a hidden field opens advanced mode at that field', async ({

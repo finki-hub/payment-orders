@@ -20,18 +20,18 @@ test.describe('printing', () => {
     await expect(page.locator('main')).toBeHidden();
     await expect(page.locator('header')).toBeHidden();
     await expect(page.locator('footer')).toBeHidden();
-    await expect(page.locator(SHEET)).toContainText('Уплатница: ИКСА');
+    await expect(page.locator(SHEET)).toContainText('Уплатница за ИКСА');
     // Placeholders are not printed by default.
     await expect(page.locator('#print-sheet [data-placeholder]')).toHaveCount(
       0,
     );
   });
 
-  test('"Печати со упатства" prints the grey placeholders', async ({
+  test('"Упатства во празните полиња" prints the grey placeholders', async ({
     page,
   }) => {
     await openPage(page, IKSA);
-    await page.getByLabel('Печати со упатства').check();
+    await page.getByLabel('Упатства во празните полиња').check();
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('#print-sheet [data-placeholder]')).toHaveCount(
       2,

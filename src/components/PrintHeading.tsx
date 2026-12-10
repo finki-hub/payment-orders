@@ -1,6 +1,6 @@
 type PrintHeadingProps = { subtitle: string; title: string };
 
-// "Уплатница: …" above the form, outside its frame.
+// "Уплатница за …" above the form, outside its frame.
 export const PrintHeading = ({ subtitle, title }: PrintHeadingProps) => (
   <div className="mb-[2.5mm] text-black">
     <p className="text-[18pt] leading-tight font-bold">{title}</p>

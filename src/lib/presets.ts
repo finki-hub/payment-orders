@@ -32,7 +32,7 @@ export type PresetsFile = {
 export const presetsData = presetsJson as PresetsFile;
 export const presets: readonly Preset[] = presetsData.presets;
 
-// The "Празен КТБ" choice: only the Treasury defaults.
+// The "Празен налог" choice: only the Treasury defaults.
 export const BLANK_PRESET_ID = 'blank';
 
 export const findPreset = (id: null | string | undefined): Preset | undefined =>

@@ -12,11 +12,11 @@ export const Footer = () => (
     <div className="container mx-auto grid gap-3 py-6 text-xs text-muted-foreground">
       <p className="max-w-3xl">{t.footer.disclaimer}</p>
       <p>{t.footer.privacy}</p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-medium text-foreground">{t.footer.sources}:</span>
         {links.map((link) => (
           <a
-            className="underline underline-offset-2 hover:text-foreground"
+            className="inline-block py-1 underline underline-offset-2 hover:text-foreground"
             href={link.href}
             key={link.href}
             rel="noopener noreferrer"

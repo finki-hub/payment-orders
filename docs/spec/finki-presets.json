@@ -16,8 +16,8 @@
   "revenueCodes": {
     "723011": "Документи по дипломирање",
     "723012": "Партиципација и ИКСА",
-    "723014": "Специфики за студиска програма (адм. мат. трошоци)",
-    "723019": "Е-УКИМ, електронско запишување на семестар и сè останато"
+    "723014": "Специфики на студиска програма",
+    "723019": "Е-УКИМ, запишување семестар и друго"
   },
   "presets": [
     {
@@ -56,7 +56,7 @@
       "account": "finki",
       "revenueCode": "723012",
       "amount": null,
-      "amountHint": "Износот зависи од договорот за студирање (државна квота / кофинансирање).",
+      "amountHint": "Износот зависи од договорот за студирање.",
       "description": "Партиципација",
       "needsVerification": false,
       "source": "FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer"
@@ -77,7 +77,7 @@
       "account": "finki",
       "revenueCode": "723011",
       "amount": null,
-      "amountHint": "Видете го ценовникот на ФИНКИ за износот.",
+      "amountHint": "Износот е во ценовникот на ФИНКИ.",
       "description": null,
       "needsVerification": false,
       "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student. Confirmed by the maintainer (Dec 2026)."

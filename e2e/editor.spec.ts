@@ -67,7 +67,7 @@ test.describe('editor', () => {
     ).fill('Уплата за индекс 201234');
 
     await expect(page.getByTestId('share-fields')).toHaveText(
-      'Линкот ќе го отвори шаблонот без измени.',
+      'Линкот го отвора шаблонот без измени.',
     );
     await page.getByRole('button', { name: 'Сподели шаблон' }).click();
     await page.getByLabel('Вклучи го и описот').check();

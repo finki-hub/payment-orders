@@ -41,8 +41,8 @@ const SCENES: Scene[] = [
     name: 'expanded sections with warnings',
     setup: async (page) => {
       await openPage(page, IKSA);
-      await page.getByText('Податоци за примачот').click();
-      await page.getByText('Датуми и систем').click();
+      await page.locator('summary', { hasText: 'Примач' }).click();
+      await page.locator('summary', { hasText: 'Датуми' }).click();
       await textbox(page, 'Даночен број на плаќачот').fill('123');
       await amountInput(page).fill('-5');
       await page
@@ -117,7 +117,7 @@ for (const theme of ['light', 'dark'] as const) {
 test('no horizontal scroll at 375px', async ({ page }) => {
   await page.setViewportSize({ height: 800, width: 375 });
   await openPage(page, IKSA);
-  await page.getByText('Податоци за примачот').click();
+  await page.locator('summary', { hasText: 'Примач' }).click();
 
   const overflow = await page.evaluate(
     () =>

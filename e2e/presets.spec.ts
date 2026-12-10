@@ -48,7 +48,7 @@ test.describe('presets', () => {
 
   test('blank КТБ has only the Treasury payee', async ({ page }) => {
     await openPage(page, '/?preset=iksa');
-    await chooseRadio(page, 'Празен КТБ');
+    await chooseRadio(page, 'Празен налог');
 
     expect(await fieldText(page, 'payeeAccount')).toBe('MK07100000000063095');
     expect(await fieldText(page, 'payeeName')).toBe(
@@ -67,7 +67,7 @@ test.describe('presets', () => {
 
     await textbox(page, 'Наименување на плаќачот').fill('Ана Анева');
     await page
-      .getByRole('button', { name: 'Врати ги вредностите од шаблонот' })
+      .getByRole('button', { name: 'Врати го шаблонот' })
       .click();
     expect(await fieldText(page, 'amount')).toBe('MKD**750,00');
     await expect(textbox(page, 'Наименување на плаќачот')).toHaveValue(
@@ -85,7 +85,7 @@ test.describe('presets', () => {
 
     await expect(taxId).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#validation-summary')).toContainText(
-      'Контролната цифра на ЕМБГ',
+      'ЕМБГ не е точен',
     );
     await expect(
       page.getByRole('button', { exact: true, name: 'Печати' }),
@@ -95,10 +95,10 @@ test.describe('presets', () => {
   test('e-banking values can be copied', async ({ page }) => {
     await openPage(page, '/?preset=e-ukim');
     await page
-      .getByRole('button', { name: 'Копирај: Сметка на примачот (IBAN)' })
+      .getByRole('button', { name: 'Копирај: Сметка на примачот' })
       .click();
     await expect(page.getByTestId('live-region')).toContainText(
-      'Копирано: Сметка на примачот (IBAN)',
+      'Копирано: Сметка на примачот',
     );
 
     const copied = await page.evaluate(
@@ -108,7 +108,7 @@ test.describe('presets', () => {
     expect(copied).toEqual(['MK07100000000063095']);
 
     const button = page.getByRole('button', {
-      name: 'Копирај: Сметка на примачот (IBAN)',
+      name: 'Копирај: Сметка на примачот',
     });
 
     await expect(button).toHaveAttribute('data-copied', 'true');
