@@ -53,7 +53,7 @@ Copy `.env.example` to `.env` and set `VITE_POSTHOG_KEY` to enable PostHog. Only
 
 ### Security headers
 
-`public/_headers` (Cloudflare Pages) and `nginx.conf` (Docker) send the same policy. The CSP hash covers the inline theme script in `index.html`: after changing that script, update the hash in both files (`src/lib/security-headers.test.ts` fails until they match). If `VITE_POSTHOG_HOST` points outside `*.posthog.com`, add it to `connect-src`.
+`public/_headers` (Cloudflare Pages) and `nginx.conf` (Docker) send the same policy. The CSP hash covers the inline theme script in `index.html`: after changing that script, update the hash in both files (`src/lib/security-headers.test.ts` fails until they match). If `VITE_POSTHOG_HOST` points outside `*.posthog.com`, add it to `connect-src`. On the custom domains, the zone's "Add security headers" managed transform replaces `Referrer-Policy` with `same-origin` and `X-Frame-Options` with `SAMEORIGIN`; both still keep the address from other sites and block framing (CSP `frame-ancestors 'none'` wins).
 
 ### Docker
 
@@ -64,7 +64,7 @@ docker compose -f compose.prod.yaml up    # ghcr.io/finki-hub/payment-orders:lat
 
 ### Deployment
 
-Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-orders` (domains `uplatnici.finki-hub.com`, canonical, and `payments.finki-hub.com`, marked noindex) through the org's reusable workflow (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are org secrets; `VITE_POSTHOG_KEY` is an org variable). Docker images are published to `ghcr.io/finki-hub/payment-orders`.
+Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-orders` (domains `uplatnici.finki-hub.com`, canonical, and `payments.finki-hub.com`, which a zone redirect rule sends to the canonical host with a 301, like the other apps' aliases) through the org's reusable workflow (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are org secrets; `VITE_POSTHOG_KEY` is an org variable). Docker images are published to `ghcr.io/finki-hub/payment-orders`.
 
 ## How it is built
 
