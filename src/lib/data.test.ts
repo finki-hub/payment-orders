@@ -68,6 +68,19 @@ describe('finki-presets.json schema', () => {
     }
   });
 
+  it('has valid credit prices', () => {
+    const ids = presetsData.creditPrices.map((entry) => entry.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(
+      presetsData.creditPrices.map(({ label, price }) => [label, price]),
+    ).toEqual([
+      ['Државна квота', 205],
+      ['Кофинансирање', 410],
+      ['Стручни студии за програмирање', 615],
+    ]);
+  });
+
   it('has valid revenue codes', () => {
     for (const [code, label] of Object.entries(presetsData.revenueCodes)) {
       expect(isValidRevenueCode(code)).toBe(true);
@@ -81,6 +94,7 @@ describe('finki-presets.json schema', () => {
       'account',
       'amount',
       'amountHint',
+      'creditCalculator',
       'description',
       'id',
       'needsVerification',

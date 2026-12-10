@@ -2,10 +2,15 @@ import presetsJson from '@/data/finki-presets.json';
 
 export type BudgetUserKey = 'finki' | 'ukim';
 
+// Participation per ECTS credit, in denars, for each kind of study.
+export type CreditPrice = { id: string; label: string; price: number };
+
 export type Preset = {
   account: BudgetUserKey;
   amount: null | string;
   amountHint?: string;
+  // Shows the participation calculator (credits × price per credit).
+  creditCalculator?: boolean;
   description: null | string;
   id: string;
   needsVerification: boolean;
@@ -16,6 +21,7 @@ export type Preset = {
 
 export type PresetsFile = {
   budgetUserAccounts: Record<BudgetUserKey, { label: string; number: string }>;
+  creditPrices: CreditPrice[];
   defaults: {
     collectionAccount: null | string;
     payeeAccount: string;

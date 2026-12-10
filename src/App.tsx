@@ -111,6 +111,9 @@ const App = () => {
               advancedForced={advancedForced}
               amountHint={preset?.amountHint ?? null}
               base={base}
+              creditPrices={
+                preset?.creditCalculator ? presetsData.creditPrices : null
+              }
               onAdvancedChange={setAdvanced}
               onChange={state.updateField}
               onClearPayer={state.forgetPayer}

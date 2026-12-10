@@ -19,6 +19,11 @@
     "723014": "Специфики на студиска програма",
     "723019": "Е-УКИМ, запишување семестар и друго"
   },
+  "creditPrices": [
+    { "id": "state", "label": "Државна квота", "price": 205 },
+    { "id": "cofinanced", "label": "Кофинансирање", "price": 410 },
+    { "id": "ssp", "label": "Стручни студии за програмирање", "price": 615 }
+  ],
   "presets": [
     {
       "id": "iksa",
@@ -56,7 +61,8 @@
       "account": "finki",
       "revenueCode": "723012",
       "amount": null,
-      "amountHint": "Износот зависи од договорот за студирање.",
+      "amountHint": "Се пресметува од бројот на кредити. Може да го внесете и рачно.",
+      "creditCalculator": true,
       "description": "Партиципација",
       "needsVerification": false,
       "source": "FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer"

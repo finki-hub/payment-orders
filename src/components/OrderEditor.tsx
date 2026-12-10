@@ -3,9 +3,11 @@ import {
   RotateCcwIcon,
   TriangleAlertIcon,
 } from 'lucide-react';
+import { Fragment } from 'react';
 
 import type { KtbFieldId, KtbOrder } from '@/lib/forms/ktb-order';
 
+import { CreditCalculator } from '@/components/CreditCalculator';
 import { PurposeCodeCombobox } from '@/components/PurposeCodeCombobox';
 import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
@@ -26,7 +28,7 @@ import {
   visibleEditorSections,
 } from '@/lib/forms/ktb-fields';
 import { format, t } from '@/lib/i18n';
-import { presetsData } from '@/lib/presets';
+import { type CreditPrice, presetsData } from '@/lib/presets';
 import { cn } from '@/lib/utils';
 import {
   DESCRIPTION_MAX_LENGTH,
@@ -42,6 +44,8 @@ type OrderEditorProps = {
   advancedForced: boolean;
   amountHint: null | string;
   base: KtbOrder;
+  // Price per credit for the participation calculator, or null to hide it.
+  creditPrices: null | readonly CreditPrice[];
   onAdvancedChange: (advanced: boolean) => void;
   onChange: (id: KtbFieldId, value: string) => void;
   onClearPayer: () => void;
@@ -357,24 +361,33 @@ const SectionBody = ({
       const warnings = props.warnings.get(field.id) ?? NO_WARNINGS;
 
       return (
-        <Field
-          hint={hint.length > 0 ? hint : undefined}
-          id={field.id}
-          key={field.id}
-          label={labelFor(field.id)}
-          warnings={warnings}
-        >
-          <Control
-            field={field}
-            hasHint={hint.length > 0}
-            onChange={(value) => {
-              props.onChange(field.id, value);
-            }}
-            suggestedPurposeCode={props.suggestedPurposeCode}
-            value={props.order[field.id]}
-            warned={warnings.length > 0}
-          />
-        </Field>
+        <Fragment key={field.id}>
+          {field.id === 'amount' && props.creditPrices ? (
+            <CreditCalculator
+              onAmount={(amount) => {
+                props.onChange('amount', amount);
+              }}
+              prices={props.creditPrices}
+            />
+          ) : null}
+          <Field
+            hint={hint.length > 0 ? hint : undefined}
+            id={field.id}
+            label={labelFor(field.id)}
+            warnings={warnings}
+          >
+            <Control
+              field={field}
+              hasHint={hint.length > 0}
+              onChange={(value) => {
+                props.onChange(field.id, value);
+              }}
+              suggestedPurposeCode={props.suggestedPurposeCode}
+              value={props.order[field.id]}
+              warned={warnings.length > 0}
+            />
+          </Field>
+        </Fragment>
       );
     })}
   </div>

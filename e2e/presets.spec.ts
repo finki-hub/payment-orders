@@ -73,6 +73,29 @@ test.describe('presets', () => {
     );
   });
 
+  test('participation is calculated from the credits', async ({ page }) => {
+    await openPage(page, '/?preset=participation');
+    await page.getByLabel('Број на кредити').fill('30');
+    await expect(amountInput(page)).toHaveValue('6150,00');
+    expect(await fieldText(page, 'amount')).toBe('MKD**6150,00');
+
+    await page.getByLabel('Студирате во').selectOption({
+      label: 'Кофинансирање',
+    });
+    await expect(amountInput(page)).toHaveValue('12300,00');
+    await page.getByLabel('Студирате во').selectOption({
+      label: 'Стручни студии за програмирање',
+    });
+    await expect(amountInput(page)).toHaveValue('18450,00');
+    await expect(page.getByTestId('credit-calculator')).toContainText(
+      '30 × 615 ден.',
+    );
+
+    // Other presets have no calculator.
+    await chooseRadio(page, 'ИКСА');
+    await expect(page.getByTestId('credit-calculator')).toHaveCount(0);
+  });
+
   test('warnings show next to the field and in the summary', async ({
     page,
   }) => {
