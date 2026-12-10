@@ -15,6 +15,7 @@ export const ANALYTICS_SERVICE = 'payment-orders';
 
 export const STORAGE_NAMESPACE = 'finki-hub-payment-orders:';
 export const PAYER_STORAGE_KEY = `${STORAGE_NAMESPACE}payer`;
+export const ADVANCED_STORAGE_KEY = `${STORAGE_NAMESPACE}advanced`;
 export const NOTICE_STORAGE_KEY = `${STORAGE_NAMESPACE}pp50-notice-dismissed`;
 export const LANGUAGE_STORAGE_KEY = 'finki-hub-lang';
 

@@ -27,6 +27,13 @@ const SCENES: Scene[] = [
   { name: 'blank form', setup: async (page) => openPage(page) },
   { name: 'preset', setup: async (page) => openPage(page, IKSA) },
   {
+    name: 'simple mode',
+    setup: async (page) => {
+      await openPage(page, '/?preset=participation');
+      await page.getByRole('switch', { name: 'Напредни опции' }).uncheck();
+    },
+  },
+  {
     name: 'preset with a long title',
     setup: async (page) => openPage(page, '/?preset=program-specifics'),
   },

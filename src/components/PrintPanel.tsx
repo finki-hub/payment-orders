@@ -10,9 +10,11 @@ import { ValidationSummary } from '@/components/ValidationSummary';
 import { t } from '@/lib/i18n';
 
 type PrintPanelProps = {
+  advanced: boolean;
   layout: PrintLayout;
   onLayoutChange: (layout: PrintLayout) => void;
   onPrint: () => void;
+  onRevealField: (id: string) => void;
   onWithGuidesChange: (value: boolean) => void;
   onWithHeadingChange: (value: boolean) => void;
   warnings: readonly FieldWarning[];
@@ -54,37 +56,42 @@ export const PrintPanel = (props: PrintPanelProps) => (
         ))}
       </div>
     </fieldset>
-    <div className="grid gap-2">
-      <label className="flex cursor-pointer items-center gap-2 text-sm">
-        <Checkbox
-          checked={props.withHeading}
-          onChange={(event) => {
-            props.onWithHeadingChange(event.target.checked);
-          }}
-        />
-        {t.print.withHeading}
-      </label>
-      <label className="flex cursor-pointer items-start gap-2 text-sm">
-        <Checkbox
-          aria-describedby="with-guides-hint"
-          checked={props.withGuides}
-          className="mt-0.5"
-          onChange={(event) => {
-            props.onWithGuidesChange(event.target.checked);
-          }}
-        />
-        <span>
-          {t.print.withGuides}
-          <span
-            className="block text-xs text-muted-foreground"
-            id="with-guides-hint"
-          >
-            {t.print.withGuidesHint}
+    {props.advanced ? (
+      <div className="grid gap-2">
+        <label className="flex cursor-pointer items-center gap-2 text-sm">
+          <Checkbox
+            checked={props.withHeading}
+            onChange={(event) => {
+              props.onWithHeadingChange(event.target.checked);
+            }}
+          />
+          {t.print.withHeading}
+        </label>
+        <label className="flex cursor-pointer items-start gap-2 text-sm">
+          <Checkbox
+            aria-describedby="with-guides-hint"
+            checked={props.withGuides}
+            className="mt-0.5"
+            onChange={(event) => {
+              props.onWithGuidesChange(event.target.checked);
+            }}
+          />
+          <span>
+            {t.print.withGuides}
+            <span
+              className="block text-xs text-muted-foreground"
+              id="with-guides-hint"
+            >
+              {t.print.withGuidesHint}
+            </span>
           </span>
-        </span>
-      </label>
-    </div>
-    <ValidationSummary warnings={props.warnings} />
+        </label>
+      </div>
+    ) : null}
+    <ValidationSummary
+      onReveal={props.onRevealField}
+      warnings={props.warnings}
+    />
     <div className="grid gap-2">
       <Button
         className="w-full sm:w-fit"

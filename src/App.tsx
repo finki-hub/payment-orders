@@ -12,6 +12,7 @@ import { PrintPanel } from '@/components/PrintPanel';
 import { PrintSheet } from '@/components/PrintSheet';
 import { SharePanel } from '@/components/SharePanel';
 import { Panel, PanelTitle } from '@/components/ui/card';
+import { useAdvancedMode } from '@/hooks/use-advanced-mode';
 import { useOrderModels } from '@/hooks/use-order-models';
 import { useOrderState } from '@/hooks/use-order-state';
 import { usePrintTracking } from '@/hooks/use-print-tracking';
@@ -34,6 +35,8 @@ const App = () => {
   const [withGuides, setWithGuides] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [shareDescription, setShareDescription] = useState(false);
+  const { advanced, advancedForced, base, revealField, setAdvanced } =
+    useAdvancedMode(presetId);
   const printSheet = usePrintTracking({ layout, presetId, withHeading });
 
   const preset = findPreset(presetId);
@@ -108,7 +111,11 @@ const App = () => {
               selectedId={presetId}
             />
             <OrderEditor
+              advanced={advanced}
+              advancedForced={advancedForced}
               amountHint={preset?.amountHint ?? null}
+              base={base}
+              onAdvancedChange={setAdvanced}
               onChange={state.updateField}
               onClearPayer={state.forgetPayer}
               onRememberChange={state.changeRemember}
@@ -151,9 +158,11 @@ const App = () => {
 
           <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-2">
             <PrintPanel
+              advanced={advanced}
               layout={layout}
               onLayoutChange={setLayout}
               onPrint={printSheet}
+              onRevealField={revealField}
               onWithGuidesChange={setWithGuides}
               onWithHeadingChange={setWithHeading}
               warnings={warnings}
@@ -166,15 +175,19 @@ const App = () => {
               }}
               values={ebankingValues(order)}
             />
-            <SharePanel
-              changedLabels={changedFields
-                .filter((field) => field !== 'description' || shareDescription)
-                .map((field) => editorLabel(field))}
-              descriptionChanged={changedFields.includes('description')}
-              includeDescription={shareDescription}
-              onCopy={copyShareLink}
-              onIncludeDescriptionChange={setShareDescription}
-            />
+            {advanced ? (
+              <SharePanel
+                changedLabels={changedFields
+                  .filter(
+                    (field) => field !== 'description' || shareDescription,
+                  )
+                  .map((field) => editorLabel(field))}
+                descriptionChanged={changedFields.includes('description')}
+                includeDescription={shareDescription}
+                onCopy={copyShareLink}
+                onIncludeDescriptionChange={setShareDescription}
+              />
+            ) : null}
           </div>
         </div>
       </main>

@@ -52,6 +52,10 @@ export const KTB_FIELD_IDS: readonly KtbFieldId[] = [
   ...PRESET_FIELDS,
 ];
 
+const fieldSet = new Set<string>(KTB_FIELD_IDS);
+
+export const isKtbFieldId = (id: string): id is KtbFieldId => fieldSet.has(id);
+
 const personalSet = new Set<string>(PERSONAL_FIELDS);
 
 export const isPersonalField = (id: string): id is PersonalFieldId =>

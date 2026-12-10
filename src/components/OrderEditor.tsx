@@ -22,8 +22,8 @@ import {
   type EditorField,
   editorLabel,
   type EditorSection,
-  ktbEditorSections,
   PAYMENT_SYSTEMS,
+  visibleEditorSections,
 } from '@/lib/forms/ktb-fields';
 import { format, t } from '@/lib/i18n';
 import { presetsData } from '@/lib/presets';
@@ -36,7 +36,12 @@ import {
 } from '@/lib/validation';
 
 type OrderEditorProps = {
+  advanced: boolean;
+  // Advanced mode is forced on (blank КТБ), so the switch is hidden.
+  advancedForced: boolean;
   amountHint: null | string;
+  base: KtbOrder;
+  onAdvancedChange: (advanced: boolean) => void;
   onChange: (id: KtbFieldId, value: string) => void;
   onClearPayer: () => void;
   onRememberChange: (remember: boolean) => void;
@@ -374,23 +379,44 @@ const hasWarnings = (
 
 export const OrderEditor = (props: OrderEditorProps) => (
   <Panel aria-labelledby="editor-title">
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <PanelTitle id="editor-title">{t.editor.title}</PanelTitle>
-      <Button
-        onClick={props.onReset}
-        size="sm"
-        type="button"
-        variant="outline"
-      >
-        <RotateCcwIcon
-          aria-hidden="true"
-          className="size-3.5"
-        />
-        {t.editor.resetPreset}
-      </Button>
+      {props.advancedForced ? null : (
+        <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+          <Checkbox
+            checked={props.advanced}
+            data-testid="advanced-toggle"
+            onChange={(event) => {
+              props.onAdvancedChange(event.target.checked);
+            }}
+            role="switch"
+          />
+          {t.editor.advanced}
+        </label>
+      )}
     </div>
+    {props.advanced ? (
+      <div className="mb-4">
+        <Button
+          onClick={props.onReset}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
+          <RotateCcwIcon
+            aria-hidden="true"
+            className="size-3.5"
+          />
+          {t.editor.resetPreset}
+        </Button>
+      </div>
+    ) : (
+      <p className="mb-4 text-sm text-muted-foreground">
+        {t.editor.advancedHint}
+      </p>
+    )}
     <div className="grid gap-6">
-      {ktbEditorSections.map((section) =>
+      {visibleEditorSections(props.advanced, props.base).map((section) =>
         section.collapsible ? (
           <details
             className="group rounded-lg border"

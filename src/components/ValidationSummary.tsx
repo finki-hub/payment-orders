@@ -2,23 +2,19 @@ import { TriangleAlertIcon } from 'lucide-react';
 
 import type { FieldWarning } from '@/lib/forms/ktb-warnings';
 
-import { fieldId } from '@/lib/field-ids';
+import { focusField } from '@/lib/focus-field';
 import { t } from '@/lib/i18n';
 
-type ValidationSummaryProps = { warnings: readonly FieldWarning[] };
-
-const focusField = (id: string) => {
-  const element = document.querySelector<HTMLElement>(`#${fieldId(id)}`);
-
-  if (!element) return;
-  const details = element.closest('details');
-
-  if (details && !details.open) details.open = true;
-  element.focus();
-  element.scrollIntoView({ block: 'center' });
+type ValidationSummaryProps = {
+  // Called for a field simple mode hides; it shows the field and focuses it.
+  onReveal: (id: string) => void;
+  warnings: readonly FieldWarning[];
 };
 
-export const ValidationSummary = ({ warnings }: ValidationSummaryProps) => {
+export const ValidationSummary = ({
+  onReveal,
+  warnings,
+}: ValidationSummaryProps) => {
   if (warnings.length === 0) return null;
 
   return (
@@ -42,7 +38,7 @@ export const ValidationSummary = ({ warnings }: ValidationSummaryProps) => {
             <button
               className="text-left underline decoration-dotted underline-offset-2 hover:decoration-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               onClick={() => {
-                focusField(warning.field);
+                if (!focusField(warning.field)) onReveal(warning.field);
               }}
               type="button"
             >

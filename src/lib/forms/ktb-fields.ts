@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 
-import type { KtbFieldId } from '@/lib/forms/ktb-order';
+import type { KtbFieldId, KtbOrder } from '@/lib/forms/ktb-order';
 
 import { fieldLabel, ktbLayout } from '@/lib/forms/ktb-layout';
 import { t } from '@/lib/i18n';
@@ -27,6 +27,7 @@ export type EditorField = {
   id: KtbFieldId;
   inputMode?: HTMLAttributes<HTMLInputElement>['inputMode'];
   maxLength?: number;
+  simple?: SimpleVisibility;
 };
 
 export type EditorSection = {
@@ -36,6 +37,10 @@ export type EditorSection = {
   id: 'dates' | 'payee' | 'payer' | 'payment';
   title: string;
 };
+
+// When the field shows without advanced mode: always, only when the preset
+// leaves it empty, or (undefined) only in advanced mode.
+export type SimpleVisibility = 'always' | 'whenPresetEmpty';
 
 const e = t.editor;
 
@@ -49,6 +54,7 @@ export const ktbEditorSections: readonly EditorSection[] = [
         hint: e.payerNameHint,
         id: 'payerName',
         maxLength: 140,
+        simple: 'always',
       },
       {
         autoComplete: 'off',
@@ -57,6 +63,7 @@ export const ktbEditorSections: readonly EditorSection[] = [
         id: 'payerTaxId',
         inputMode: 'numeric',
         maxLength: 20,
+        simple: 'always',
       },
       {
         autoComplete: 'off',
@@ -79,8 +86,14 @@ export const ktbEditorSections: readonly EditorSection[] = [
         id: 'amount',
         inputMode: 'decimal',
         maxLength: 20,
+        simple: 'whenPresetEmpty',
       },
-      { autoComplete: 'off', control: 'description', id: 'description' },
+      {
+        autoComplete: 'off',
+        control: 'description',
+        id: 'description',
+        simple: 'whenPresetEmpty',
+      },
       {
         autoComplete: 'off',
         control: 'purposeCode',
@@ -167,3 +180,32 @@ export const PAYMENT_SYSTEMS = ['КИБС', 'МИПС'] as const;
 // override for fields the form leaves unlabelled.
 export const editorLabel = (id: KtbFieldId): string =>
   EDITOR_LABEL_OVERRIDES[id] ?? fieldLabel(ktbLayout, id);
+
+const isSimpleField = (field: EditorField, base: KtbOrder): boolean =>
+  field.simple === 'always' ||
+  (field.simple === 'whenPresetEmpty' && base[field.id].trim() === '');
+
+// The sections and fields the editor shows. Without advanced mode only what
+// the student has to type is left; the preset (base) fills in the rest.
+export const visibleEditorSections = (
+  advanced: boolean,
+  base: KtbOrder,
+): EditorSection[] =>
+  advanced
+    ? [...ktbEditorSections]
+    : ktbEditorSections
+        .map((section) => ({
+          ...section,
+          collapsible: false,
+          fields: section.fields.filter((field) => isSimpleField(field, base)),
+        }))
+        .filter((section) => section.fields.length > 0);
+
+export const isVisibleField = (
+  id: KtbFieldId,
+  advanced: boolean,
+  base: KtbOrder,
+): boolean =>
+  visibleEditorSections(advanced, base).some((section) =>
+    section.fields.some((field) => field.id === id),
+  );

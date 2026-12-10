@@ -12,9 +12,16 @@ export const PERSONAL = {
 } as const;
 
 // Captures clipboard writes, so tests can read what was copied without
-// clipboard permissions.
-export const test = base.extend({
-  page: async ({ page }, use) => {
+// clipboard permissions. Most tests edit every field, so they start in
+// advanced mode; `test.use({ advanced: false })` starts in simple mode.
+export const test = base.extend<{ advanced: boolean }>({
+  advanced: [true, { option: true }],
+  page: async ({ advanced, page }, use) => {
+    if (advanced) {
+      await page.addInitScript(() => {
+        localStorage.setItem('finki-hub-payment-orders:advanced', '1');
+      });
+    }
     await page.addInitScript(() => {
       const copied: string[] = [];
 

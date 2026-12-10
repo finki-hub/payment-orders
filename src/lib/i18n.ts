@@ -38,6 +38,9 @@ const mk = {
     title: 'Податоци за е-банкарство',
   },
   editor: {
+    advanced: 'Напредни опции',
+    advancedHint:
+      'Останатите полиња ги пополнува шаблонот. Вклучете „Напредни опции“ за да ги промените.',
     budgetUserOther: 'Друга сметка',
     budgetUserPick: 'Буџетски корисник',
     clearPurposeCode: 'Исчисти',
