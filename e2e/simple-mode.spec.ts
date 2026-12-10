@@ -64,4 +64,22 @@ test.describe('simple mode', () => {
     await expect(page.getByRole('switch', { name: TOGGLE })).toBeChecked();
     await expect(page.getByRole('combobox', { name: 'Шифра' })).toBeFocused();
   });
+
+  test('switching modes does not move the fields above', async ({ page }) => {
+    await openPage(page, '/?preset=iksa');
+
+    // Position in the document, so scrolling to the switch does not count.
+    const name = textbox(page, 'Наименување на плаќачот');
+    const top = async () =>
+      name.evaluate((element) => element.getBoundingClientRect().top + scrollY);
+    const before = await top();
+
+    await page.getByRole('switch', { name: TOGGLE }).check();
+    await expect(textbox(page, DESCRIPTION)).toBeVisible();
+    expect(await top()).toBe(before);
+
+    await page.getByRole('switch', { name: TOGGLE }).uncheck();
+    await expect(textbox(page, DESCRIPTION)).toHaveCount(0);
+    expect(await top()).toBe(before);
+  });
 });

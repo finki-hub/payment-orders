@@ -384,6 +384,7 @@ export const OrderEditor = (props: OrderEditorProps) => (
       {props.advancedForced ? null : (
         <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
           <Checkbox
+            aria-describedby={hintId('advanced')}
             checked={props.advanced}
             data-testid="advanced-toggle"
             onChange={(event) => {
@@ -395,23 +396,11 @@ export const OrderEditor = (props: OrderEditorProps) => (
         </label>
       )}
     </div>
-    {props.advanced ? (
-      <div className="mb-4">
-        <Button
-          onClick={props.onReset}
-          size="sm"
-          type="button"
-          variant="outline"
-        >
-          <RotateCcwIcon
-            aria-hidden="true"
-            className="size-3.5"
-          />
-          {t.editor.resetPreset}
-        </Button>
-      </div>
-    ) : (
-      <p className="mb-4 text-sm text-muted-foreground">
+    {props.advancedForced ? null : (
+      <p
+        className="mb-4 text-sm text-muted-foreground"
+        id={hintId('advanced')}
+      >
         {t.editor.advancedHint}
       </p>
     )}
@@ -498,5 +487,21 @@ export const OrderEditor = (props: OrderEditorProps) => (
         ),
       )}
     </div>
+    {props.advanced ? (
+      <div className="mt-6 border-t pt-4">
+        <Button
+          onClick={props.onReset}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
+          <RotateCcwIcon
+            aria-hidden="true"
+            className="size-3.5"
+          />
+          {t.editor.resetPreset}
+        </Button>
+      </div>
+    ) : null}
   </Panel>
 );
