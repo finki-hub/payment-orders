@@ -7,7 +7,7 @@ A static, client-side-only generator for the new Macedonian КТБ payment order
 - **Simple by default**: students type only their name and ЕМБГ (plus the amount or description when a preset leaves them blank); "Напредни опции" shows every field, the print options and share links, and is remembered on the device
 - **FINKI and UKIM fee presets**: ИКСА, Е-УКИМ, participation, programme specifics and more, plus a blank КТБ
 - **Live preview**: the official form drawn as SVG from [`docs/spec/ktb-layout.json`](docs/spec/ktb-layout.json), updated on every keystroke, with a full-size view
-- **Printing**: one Печати button next to the preview prints one form on an A4 landscape page; advanced mode adds the optional heading and fill-in hints
+- **Printing**: one Печати button next to the preview prints just the form on one A4 landscape page
 - **E-banking values**: every value e-banking asks for, each with a copy button
 - **Share links**: a link to the template with any edited non-personal fields; an edited description is included only after an explicit opt-in, since it may hold a name or index number
 - **Validation that never blocks**: IBAN (mod 97), ЕМБГ checksum, amounts, codes and the 140-character description, with warnings next to each field

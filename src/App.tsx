@@ -24,24 +24,22 @@ import { type EbankingFieldId, ebankingValues } from '@/lib/ebanking';
 import { editorLabel } from '@/lib/forms/ktb-fields';
 import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
-import { previewAriaLabel, printHeadingText } from '@/lib/order-summary';
+import { previewAriaLabel } from '@/lib/order-summary';
 import { findPreset, presetsData } from '@/lib/presets';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
 const App = () => {
   const state = useOrderState();
   const { order, presetId } = state;
-  const [withHeading, setWithHeading] = useState(true);
-  const [withGuides, setWithGuides] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [shareDescription, setShareDescription] = useState(false);
   const { advanced, advancedForced, base, revealField, setAdvanced } =
     useAdvancedMode(presetId);
-  const printSheet = usePrintTracking({ presetId, withHeading });
+  const printSheet = usePrintTracking(presetId);
 
   const preset = findPreset(presetId);
   const { previewModel, printModel, values, warnings, warningsByField } =
-    useOrderModels(order, withGuides);
+    useOrderModels(order);
 
   const announce = useCallback((message: string) => {
     // Clearing first makes screen readers repeat an identical message.
@@ -164,13 +162,8 @@ const App = () => {
                 />
               </div>
               <PrintOptions
-                advanced={advanced}
                 onRevealField={revealField}
-                onWithGuidesChange={setWithGuides}
-                onWithHeadingChange={setWithHeading}
                 warnings={warnings}
-                withGuides={withGuides}
-                withHeading={withHeading}
               />
             </Panel>
           </div>
@@ -201,7 +194,6 @@ const App = () => {
 
       <PrintSheet
         ariaLabel={ariaLabel}
-        heading={withHeading ? printHeadingText(order, preset) : null}
         runs={printModel.runs}
       />
 

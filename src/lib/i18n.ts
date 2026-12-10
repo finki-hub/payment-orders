@@ -111,16 +111,8 @@ const mk = {
   },
   print: {
     button: 'Печати',
-    heading: 'Уплатница за {title}',
-    headingAmountUnknown: 'износот го внесувате вие',
-    headingBlankTitle: 'КТБ',
-    headingOwnerUnknown: 'буџетскиот корисник',
-    headingSubtitle: '{amount} на сметката на {owner}',
     note: 'Ова е пример што го следи вистинскиот налог. Со него платете преку мобилно банкарство или пополнете налог во банка. Печатете на A4 без смалување.',
     title: 'Печати',
-    withGuides: 'Упатства во празните полиња',
-    withGuidesHint: 'Сив текст што покажува што да напишете.',
-    withHeading: 'Наслов над налогот',
   },
   share: {
     button: 'Сподели шаблон',

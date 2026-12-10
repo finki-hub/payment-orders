@@ -6,6 +6,7 @@ import type { EbankingFieldId, EbankingValue } from '@/lib/ebanking';
 import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
 import { t } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 
 type EbankingPanelProps = {
   onCopy: (
@@ -17,6 +18,9 @@ type EbankingPanelProps = {
 };
 
 const CONFIRMATION_MS = 2_000;
+
+// Names and descriptions read better in the normal font; codes stay monospaced.
+const TEXT_VALUES = new Set<EbankingFieldId>(['description', 'payeeName']);
 
 export const EbankingPanel = ({ onCopy, values }: EbankingPanelProps) => {
   // The value copied last shows "Копирано" for a moment.
@@ -65,7 +69,12 @@ export const EbankingPanel = ({ onCopy, values }: EbankingPanelProps) => {
               <dt className="col-start-1 text-xs text-muted-foreground">
                 {item.label}
               </dt>
-              <dd className="col-start-1 font-mono text-sm break-words">
+              <dd
+                className={cn(
+                  'col-start-1 text-sm break-words',
+                  !TEXT_VALUES.has(item.id) && 'font-mono',
+                )}
+              >
                 {item.value.length > 0 ? (
                   item.value
                 ) : (

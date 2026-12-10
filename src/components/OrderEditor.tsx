@@ -27,6 +27,7 @@ import {
 } from '@/lib/forms/ktb-fields';
 import { format, t } from '@/lib/i18n';
 import { presetsData } from '@/lib/presets';
+import { cn } from '@/lib/utils';
 import {
   DESCRIPTION_MAX_LENGTH,
   descriptionLength,
@@ -125,6 +126,13 @@ const PickOrType = ({
   );
 };
 
+// An input joined to a fixed MK07 or MKD label. The focus ring goes around
+// the whole group, so it does not cut across the label.
+const GROUP_CLASS =
+  'flex items-stretch rounded-md ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2';
+const GROUPED_INPUT_CLASS =
+  'font-mono tabular-nums focus-visible:ring-0 focus-visible:ring-offset-0';
+
 const Control = (
   props: ControlProps & { suggestedPurposeCode: null | string },
 ) => {
@@ -136,7 +144,7 @@ const Control = (
   switch (field.control) {
     case 'account':
       return (
-        <div className="flex items-stretch">
+        <div className={GROUP_CLASS}>
           <span
             aria-hidden="true"
             className="inline-flex items-center rounded-l-md border border-r-0 border-input bg-muted px-3 font-mono text-sm font-semibold"
@@ -145,7 +153,7 @@ const Control = (
           </span>
           <Input
             {...commonProps(props)}
-            className="rounded-l-none font-mono tabular-nums"
+            className={cn(GROUPED_INPUT_CLASS, 'rounded-l-none')}
             onChange={(event) => {
               change(event.target.value);
             }}
@@ -155,10 +163,10 @@ const Control = (
       );
     case 'amount':
       return (
-        <div className="flex items-stretch">
+        <div className={GROUP_CLASS}>
           <Input
             {...commonProps(props)}
-            className="rounded-r-none text-right font-mono tabular-nums"
+            className={cn(GROUPED_INPUT_CLASS, 'rounded-r-none text-right')}
             onChange={(event) => {
               change(event.target.value);
             }}
@@ -450,7 +458,7 @@ export const OrderEditor = (props: OrderEditorProps) => (
             />
             {section.id === 'payer' ? (
               <div className="grid gap-2 rounded-lg bg-muted/60 p-3">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <div className="flex items-center justify-between gap-3">
                   <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
                     <Checkbox
                       aria-describedby={hintId('remember')}
@@ -464,7 +472,7 @@ export const OrderEditor = (props: OrderEditorProps) => (
                   {/* Always rendered, so ticking the box does not change the height. */}
                   <Button
                     aria-hidden={!props.remember}
-                    className={props.remember ? undefined : 'invisible'}
+                    className={cn('shrink-0', !props.remember && 'invisible')}
                     disabled={!props.remember}
                     onClick={props.onClearPayer}
                     size="sm"

@@ -16,8 +16,8 @@ const displayValues = (order: KtbOrder) =>
   Object.fromEntries(KTB_FIELD_IDS.map((id) => [id, displayValue(order, id)]));
 
 // Everything derived from the order: display strings, the preview and print
-// drawings, and the warnings (including text that does not fit).
-export const useOrderModels = (order: KtbOrder, withGuides: boolean) => {
+// drawings (the printout has no grey hints), and the warnings (including text that does not fit).
+export const useOrderModels = (order: KtbOrder) => {
   const fontsVersion = useFontsVersion();
   const values = useMemo(() => displayValues(order), [order]);
 
@@ -35,10 +35,10 @@ export const useOrderModels = (order: KtbOrder, withGuides: boolean) => {
     () =>
       buildRenderModel(ktbLayout, {
         measure: canvasMeasure,
-        placeholders: withGuides && fontsVersion >= 0,
+        placeholders: false,
         values,
       }),
-    [values, withGuides, fontsVersion],
+    [values, fontsVersion],
   );
 
   const warnings = useMemo(
