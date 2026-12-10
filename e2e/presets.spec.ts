@@ -66,9 +66,7 @@ test.describe('presets', () => {
     expect(await fieldText(page, 'amount')).toBe('MKD**1000,50');
 
     await textbox(page, 'Наименување на плаќачот').fill('Ана Анева');
-    await page
-      .getByRole('button', { name: 'Врати го шаблонот' })
-      .click();
+    await page.getByRole('button', { name: 'Врати го шаблонот' }).click();
     expect(await fieldText(page, 'amount')).toBe('MKD**750,00');
     await expect(textbox(page, 'Наименување на плаќачот')).toHaveValue(
       'Ана Анева',
