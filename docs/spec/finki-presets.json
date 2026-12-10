@@ -1,0 +1,96 @@
+{
+  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). Amounts marked needsVerification come from FINKI's old ПП50 slip images and must be checked with FINKI student services before launch. Never invent values: leave a field null when it is not known.",
+  "updated": "2026-12-09",
+  "defaults": {
+    "payeeName": "Трезор на Министерството за финансии",
+    "payeeAccount": "100000000063095",
+    "programme": "41",
+    "purposeCode": "STDY",
+    "paymentSystem": null,
+    "collectionAccount": null
+  },
+  "budgetUserAccounts": {
+    "finki": { "label": "ФИНКИ", "number": "160016170078813" },
+    "ukim": { "label": "УКИМ (Ректорат)", "number": "160010368978818" }
+  },
+  "revenueCodes": {
+    "723011": "Документи по дипломирање",
+    "723012": "Партиципација и ИКСА",
+    "723014": "Специфики за студиска програма (адм. мат. трошоци)",
+    "723019": "Е-УКИМ, електронско запишување на семестар и сè останато"
+  },
+  "presets": [
+    {
+      "id": "iksa",
+      "title": "ИКСА",
+      "account": "ukim",
+      "revenueCode": "723012",
+      "amount": "750,00",
+      "description": "Одлука на УКИМ за ИКСА, ФИНКИ",
+      "needsVerification": false,
+      "source": "FINKI slip finki-uplatnica-pp50-750-ukim_0.png (2026-08); amount and code also confirmed by Филолошки and Медицински факултет instructions"
+    },
+    {
+      "id": "e-ukim",
+      "title": "Е-УКИМ",
+      "account": "ukim",
+      "revenueCode": "723019",
+      "amount": "350,00",
+      "description": "Е-УКИМ",
+      "needsVerification": false,
+      "source": "FINKI slip e-ukim.png (2026-08); amount 350 den. on FINKI's fee page (item 24); code 723019 per maintainer"
+    },
+    {
+      "id": "e-enrollment",
+      "title": "Електронско запишување и заверување на семестар",
+      "account": "ukim",
+      "revenueCode": "723019",
+      "amount": "100,00",
+      "description": "Електронско заверување и запишување на семестар",
+      "needsVerification": true,
+      "source": "Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den."
+    },
+    {
+      "id": "participation",
+      "title": "Партиципација",
+      "account": "finki",
+      "revenueCode": "723012",
+      "amount": null,
+      "amountHint": "Износот зависи од договорот за студирање (државна квота / кофинансирање).",
+      "description": "Партиципација",
+      "needsVerification": false,
+      "source": "FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer"
+    },
+    {
+      "id": "program-specifics",
+      "title": "Специфики на студиска програма",
+      "account": "finki",
+      "revenueCode": "723014",
+      "amount": "1000,00",
+      "description": "Трошоци од специфика на студиската програма",
+      "needsVerification": true,
+      "source": "FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount"
+    },
+    {
+      "id": "graduation-documents",
+      "title": "Документи по дипломирање",
+      "account": "finki",
+      "revenueCode": "723011",
+      "amount": null,
+      "amountHint": "Видете го ценовникот на ФИНКИ за износот.",
+      "description": null,
+      "needsVerification": true,
+      "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student"
+    },
+    {
+      "id": "other-finki",
+      "title": "Друга уплата кон ФИНКИ",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": null,
+      "description": null,
+      "needsVerification": false,
+      "source": "Per maintainer: everything else goes to 723019 on FINKI's account"
+    }
+  ]
+}
