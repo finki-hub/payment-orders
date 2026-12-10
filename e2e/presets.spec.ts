@@ -106,5 +106,33 @@ test.describe('presets', () => {
     );
 
     expect(copied).toEqual(['MK07100000000063095']);
+
+    const button = page.getByRole('button', {
+      name: 'Копирај: Сметка на примачот (IBAN)',
+    });
+
+    await expect(button).toHaveAttribute('data-copied', 'true');
+    await expect(button).toContainText('Копирано');
+    // The confirmation goes away after about two seconds.
+    await expect(button).not.toHaveAttribute('data-copied', 'true', {
+      timeout: 4_000,
+    });
+    await expect(button).toContainText('Копирај');
+  });
+
+  test('the remember checkbox does not move the page', async ({ page }) => {
+    await openPage(page, '/?preset=iksa');
+
+    const editor = page.getByRole('region', { exact: true, name: 'Податоци' });
+    const before = await editor.boundingBox();
+
+    await page.getByLabel('Запомни ги моите податоци на овој уред').check();
+    await expect(
+      page.getByRole('button', { name: 'Избриши ги' }),
+    ).toBeVisible();
+
+    const after = await editor.boundingBox();
+
+    expect(after?.height).toBe(before?.height);
   });
 });

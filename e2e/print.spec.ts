@@ -2,7 +2,7 @@ import type { Buffer } from 'node:buffer';
 
 import { expect } from '@playwright/test';
 
-import { chooseRadio, openPage, test } from './fixtures';
+import { openPage, test } from './fixtures';
 
 const IKSA = '/?preset=iksa';
 const SHEET = '#print-sheet';
@@ -40,30 +40,10 @@ test.describe('printing', () => {
 
   // page.pdf() is Chromium-only; the firefox project skips @pdf tests.
   test(
-    '"1 по страница" is one A4 landscape page',
+    'the form prints on one A4 landscape page',
     { tag: '@pdf' },
     async ({ page }) => {
       await openPage(page, IKSA);
-      await page.evaluate(() => document.fonts.ready);
-      const pdf = await page.pdf({
-        preferCSSPageSize: true,
-        printBackground: true,
-      });
-
-      expect(pageCount(pdf)).toBe(1);
-    },
-  );
-
-  test(
-    '"2 копии на A4" is one portrait page with two forms',
-    { tag: '@pdf' },
-    async ({ page }) => {
-      await openPage(page, IKSA);
-      await chooseRadio(page, '2 копии на A4');
-      await page.emulateMedia({ media: 'print' });
-      await expect(page.locator('#print-sheet svg')).toHaveCount(2);
-      await expect(page.locator('#print-sheet [data-cut-line]')).toHaveCount(1);
-
       await page.evaluate(() => document.fonts.ready);
       const pdf = await page.pdf({
         preferCSSPageSize: true,

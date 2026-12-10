@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 import { trackOrderPrinted } from '@/lib/analytics';
-import { type PrintLayout, printOrder } from '@/lib/print';
+import { printOrder } from '@/lib/print';
 
 type PrintContext = {
-  layout: PrintLayout;
   presetId: string;
   withHeading: boolean;
 };
@@ -39,6 +38,6 @@ export const usePrintTracking = (context: PrintContext) => {
   return () => {
     fromButton.current = true;
     trackOrderPrinted(latest.current);
-    void printOrder(latest.current.layout);
+    void printOrder();
   };
 };

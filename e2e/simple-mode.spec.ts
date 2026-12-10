@@ -14,7 +14,7 @@ test.describe('simple mode', () => {
   }) => {
     await openPage(page, '/?preset=iksa');
 
-    const editor = page.getByRole('region', { name: 'Податоци' });
+    const editor = page.getByRole('region', { exact: true, name: 'Податоци' });
 
     await expect(editor.getByRole('textbox')).toHaveCount(2);
     await expect(textbox(page, 'Наименување на плаќачот')).toBeVisible();

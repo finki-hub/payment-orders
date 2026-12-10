@@ -472,16 +472,19 @@ export const OrderEditor = (props: OrderEditorProps) => (
                     />
                     {t.editor.rememberLabel}
                   </label>
-                  {props.remember ? (
-                    <Button
-                      onClick={props.onClearPayer}
-                      size="sm"
-                      type="button"
-                      variant="outline"
-                    >
-                      {t.editor.rememberDelete}
-                    </Button>
-                  ) : null}
+                  {/* Always rendered, so ticking the box does not change the height. */}
+                  <Button
+                    aria-hidden={!props.remember}
+                    className={props.remember ? undefined : 'invisible'}
+                    disabled={!props.remember}
+                    onClick={props.onClearPayer}
+                    size="sm"
+                    tabIndex={props.remember ? undefined : -1}
+                    type="button"
+                    variant="outline"
+                  >
+                    {t.editor.rememberDelete}
+                  </Button>
                 </div>
                 <p
                   className="text-xs text-muted-foreground"

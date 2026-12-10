@@ -39,10 +39,7 @@ const serialized = (event: CaptureResult | null) => JSON.stringify(event);
 describe('analytics sanitiser', () => {
   it.each([
     ['preset_selected', { preset_id: 'iksa' }],
-    [
-      'order_printed',
-      { layout: 'single', preset_id: 'blank', with_heading: true },
-    ],
+    ['order_printed', { preset_id: 'blank', with_heading: true }],
     ['value_copied', { field_id: 'payeeAccount' }],
     ['share_link_copied', { preset_id: 'e-ukim' }],
     ['$pageview', {}],
@@ -93,7 +90,6 @@ describe('analytics sanitiser', () => {
     expect(
       sanitizeEvent(
         capture('order_printed', {
-          layout: 'single',
           preset_id: 'iksa',
           with_heading: 'yes',
         }),
@@ -103,8 +99,7 @@ describe('analytics sanitiser', () => {
     expect(
       sanitizeEvent(
         capture('order_printed', {
-          layout: '750,00',
-          preset_id: 'iksa',
+          preset_id: '750,00',
           with_heading: true,
         }),
         null,

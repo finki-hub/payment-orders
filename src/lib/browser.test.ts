@@ -10,7 +10,6 @@ import {
   readStoredPayer,
   writeStoredPayer,
 } from '@/lib/payer-storage';
-import { applyPageRule, pageRule } from '@/lib/print';
 import { filterPurposeCodes } from '@/lib/purpose-codes';
 import { readStorage, removeStorage, writeStorage } from '@/lib/safe-storage';
 
@@ -87,23 +86,6 @@ describe('safe storage', () => {
     }).not.toThrow();
     expect(readStoredPayer()).toBeNull();
     vi.unstubAllGlobals();
-  });
-});
-
-describe('print page rule', () => {
-  it('adopts one @page stylesheet and keeps it in sync with the layout', () => {
-    // happy-dom does not parse @page, so the text handed to the sheet is checked.
-    const replaceSync = vi.spyOn(CSSStyleSheet.prototype, 'replaceSync');
-
-    applyPageRule('single');
-    applyPageRule('double');
-
-    expect(document.adoptedStyleSheets).toHaveLength(1);
-    expect(replaceSync).toHaveBeenLastCalledWith(
-      `@media print { ${pageRule('double')} }`,
-    );
-    expect(pageRule('single')).toContain('A4 landscape');
-    expect(pageRule('double')).toContain('A4 portrait');
   });
 });
 

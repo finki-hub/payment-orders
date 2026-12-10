@@ -166,7 +166,12 @@
   }
 }
 
-/* The page size (@page) is injected for the chosen layout by src/lib/print.ts. */
+/* One form per A4 landscape page. */
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
 @media print {
   html,
   body {

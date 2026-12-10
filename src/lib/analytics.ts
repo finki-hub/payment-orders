@@ -30,7 +30,6 @@ export const PRESET_IDS: ReadonlySet<string> = new Set([
   BLANK_PRESET_ID,
   ...presets.map((preset) => preset.id),
 ]);
-export const PRINT_LAYOUTS: ReadonlySet<string> = new Set(['double', 'single']);
 export const COPYABLE_FIELD_IDS: ReadonlySet<string> = new Set([
   'amount',
   'budgetUserAccount',
@@ -46,7 +45,7 @@ export const COPYABLE_FIELD_IDS: ReadonlySet<string> = new Set([
 export type AnalyticsEvent =
   | {
       event: 'order_printed';
-      properties: { layout: string; preset_id: string; with_heading: boolean };
+      properties: { preset_id: string; with_heading: boolean };
     }
   | { event: 'preset_selected'; properties: { preset_id: string } }
   | { event: 'share_link_copied'; properties: { preset_id: string } }
@@ -103,10 +102,8 @@ const eventDimensions = (
       return webVitalsDimensions(input);
     case 'order_printed':
       return oneOf(input['preset_id'], PRESET_IDS) &&
-        oneOf(input['layout'], PRINT_LAYOUTS) &&
         typeof input['with_heading'] === 'boolean'
         ? {
-            layout: input['layout'],
             preset_id: input['preset_id'],
             with_heading: input['with_heading'],
           }
@@ -315,17 +312,15 @@ export const trackPresetSelected = (presetId: string): void => {
 };
 
 export const trackOrderPrinted = ({
-  layout,
   presetId,
   withHeading,
 }: {
-  layout: string;
   presetId: string;
   withHeading: boolean;
 }): void => {
   track({
     event: 'order_printed',
-    properties: { layout, preset_id: presetId, with_heading: withHeading },
+    properties: { preset_id: presetId, with_heading: withHeading },
   });
 };
 

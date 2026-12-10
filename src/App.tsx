@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { PrinterIcon } from 'lucide-react';
+import { useCallback, useState } from 'react';
 
 import { EbankingPanel } from '@/components/EbankingPanel';
 import { Footer } from '@/components/Footer';
@@ -8,9 +9,10 @@ import { OrderEditor } from '@/components/OrderEditor';
 import { Pp50Notice } from '@/components/Pp50Notice';
 import { PresetPicker } from '@/components/PresetPicker';
 import { PreviewZoom } from '@/components/PreviewZoom';
-import { PrintPanel } from '@/components/PrintPanel';
+import { PrintOptions } from '@/components/PrintOptions';
 import { PrintSheet } from '@/components/PrintSheet';
 import { SharePanel } from '@/components/SharePanel';
+import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
 import { useAdvancedMode } from '@/hooks/use-advanced-mode';
 import { useOrderModels } from '@/hooks/use-order-models';
@@ -24,28 +26,22 @@ import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
 import { previewAriaLabel, printHeadingText } from '@/lib/order-summary';
 import { findPreset, presetsData } from '@/lib/presets';
-import { applyPageRule, type PrintLayout } from '@/lib/print';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
 const App = () => {
   const state = useOrderState();
   const { order, presetId } = state;
-  const [layout, setLayout] = useState<PrintLayout>('single');
   const [withHeading, setWithHeading] = useState(true);
   const [withGuides, setWithGuides] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [shareDescription, setShareDescription] = useState(false);
   const { advanced, advancedForced, base, revealField, setAdvanced } =
     useAdvancedMode(presetId);
-  const printSheet = usePrintTracking({ layout, presetId, withHeading });
+  const printSheet = usePrintTracking({ presetId, withHeading });
 
   const preset = findPreset(presetId);
   const { previewModel, printModel, values, warnings, warningsByField } =
     useOrderModels(order, withGuides);
-
-  useEffect(() => {
-    applyPageRule(layout);
-  }, [layout]);
 
   const announce = useCallback((message: string) => {
     // Clearing first makes screen readers repeat an identical message.
@@ -67,6 +63,8 @@ const App = () => {
 
     announce(ok ? format(t.actions.copied, { label }) : t.actions.copyFailed);
     if (ok) trackValueCopied(id);
+
+    return ok;
   };
 
   const copyShareLink = async () => {
@@ -136,11 +134,23 @@ const App = () => {
             >
               <div className="flex items-center justify-between gap-2">
                 <PanelTitle id="preview-title">{t.preview.title}</PanelTitle>
-                <PreviewZoom
-                  ariaLabel={ariaLabel}
-                  layout={ktbLayout}
-                  runs={previewModel.runs}
-                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <PreviewZoom
+                    ariaLabel={ariaLabel}
+                    layout={ktbLayout}
+                    runs={previewModel.runs}
+                  />
+                  <Button
+                    onClick={printSheet}
+                    type="button"
+                  >
+                    <PrinterIcon
+                      aria-hidden="true"
+                      className="size-4"
+                    />
+                    {t.print.button}
+                  </Button>
+                </div>
               </div>
               <div
                 className="overflow-hidden rounded-md border border-neutral-300 bg-white p-1 shadow-inner sm:p-2"
@@ -153,26 +163,21 @@ const App = () => {
                   runs={previewModel.runs}
                 />
               </div>
+              <PrintOptions
+                advanced={advanced}
+                onRevealField={revealField}
+                onWithGuidesChange={setWithGuides}
+                onWithHeadingChange={setWithHeading}
+                warnings={warnings}
+                withGuides={withGuides}
+                withHeading={withHeading}
+              />
             </Panel>
           </div>
 
           <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-2">
-            <PrintPanel
-              advanced={advanced}
-              layout={layout}
-              onLayoutChange={setLayout}
-              onPrint={printSheet}
-              onRevealField={revealField}
-              onWithGuidesChange={setWithGuides}
-              onWithHeadingChange={setWithHeading}
-              warnings={warnings}
-              withGuides={withGuides}
-              withHeading={withHeading}
-            />
             <EbankingPanel
-              onCopy={(id, value, label) => {
-                void copyValue(id, value, label);
-              }}
+              onCopy={copyValue}
               values={ebankingValues(order)}
             />
             {advanced ? (
@@ -197,7 +202,6 @@ const App = () => {
       <PrintSheet
         ariaLabel={ariaLabel}
         heading={withHeading ? printHeadingText(order, preset) : null}
-        layout={layout}
         runs={printModel.runs}
       />
 
