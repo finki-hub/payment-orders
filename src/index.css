@@ -213,7 +213,8 @@
   }
 
   /* The sheet's own edge is the frame on screen. */
-  .sheet-screen [data-static="frame"] {
+  .sheet-screen [data-static="frame"],
+  .sheet-screen [data-static="providerInfo"] {
     display: none;
   }
 
@@ -286,7 +287,20 @@
   }
 
   .sheet-screen .sheet-value {
+    fill: hsl(var(--sheet-title));
+  }
+
+  .sheet-screen .is-active .sheet-value {
     fill: hsl(var(--primary));
+  }
+
+  .sheet-screen .has-warning rect,
+  .sheet-screen .has-warning line {
+    stroke: hsl(var(--warning));
+  }
+
+  .sheet-screen .has-warning .sheet-label {
+    fill: hsl(var(--warning));
   }
 
   .sheet-screen .sheet-placeholder {

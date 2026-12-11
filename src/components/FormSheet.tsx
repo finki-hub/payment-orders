@@ -21,6 +21,7 @@ type FormSheetProps = {
   editableFields?: ReadonlySet<string>;
   layout: FormLayout;
   runs: readonly TextRun[];
+  warningFields?: ReadonlySet<string>;
 };
 
 const Rect = ({
@@ -207,6 +208,7 @@ export const FormSheet = ({
   editableFields,
   layout,
   runs,
+  warningFields,
 }: FormSheetProps) => {
   const fonts = layoutFonts(layout);
   const byField = new Map<string, TextRun[]>();
@@ -245,6 +247,7 @@ export const FormSheet = ({
             'sheet-field',
             editableFields?.has(field.id) && 'is-editable',
             activeField === field.id && 'is-active',
+            warningFields?.has(field.id) && 'has-warning',
           )}
           data-frame={field.id}
           key={field.id}
@@ -265,6 +268,7 @@ export const FormSheet = ({
       ))}
       {layout.fields.map((field) => (
         <g
+          className={activeField === field.id ? 'is-active' : undefined}
           data-field={field.id}
           key={field.id}
         >

@@ -165,7 +165,6 @@ const App = () => {
                 </div>
               </div>
               <div
-                className="rounded-lg border bg-muted/50 p-1.5 sm:p-3"
                 data-testid="preview"
                 ref={previewRef}
               >
@@ -176,6 +175,7 @@ const App = () => {
                   editableFields={editableFields}
                   layout={ktbLayout}
                   runs={previewModel.runs}
+                  warningFields={new Set(warningsByField.keys())}
                 />
               </div>
               <PrintOptions

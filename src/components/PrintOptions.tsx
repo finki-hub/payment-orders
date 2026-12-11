@@ -1,3 +1,5 @@
+import { InfoIcon } from 'lucide-react';
+
 import type { FieldWarning } from '@/lib/forms/ktb-warnings';
 
 import { ValidationSummary } from '@/components/ValidationSummary';
@@ -15,6 +17,12 @@ export const PrintOptions = (props: PrintOptionsProps) => (
       onReveal={props.onRevealField}
       warnings={props.warnings}
     />
-    <p className="text-xs text-muted-foreground">{t.print.note}</p>
+    <p className="flex items-start gap-2 text-xs text-muted-foreground">
+      <InfoIcon
+        aria-hidden="true"
+        className="mt-px size-3.5 shrink-0"
+      />
+      {t.print.note}
+    </p>
   </div>
 );
