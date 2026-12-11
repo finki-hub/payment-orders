@@ -144,7 +144,6 @@ export const en: Translations = {
       'Fill in and print a payment slip for FCSE or UKIM fees, such as IKSA, E-UKIM or participation.',
     presetDescription:
       'Payment slip for {title} to {owner} ({amount}). Fill it in and print it, or copy the details for e-banking.',
-    presetTitle: 'Payment slip for {title}',
     title: 'FINKI Hub / Payments',
   },
   presets: {

@@ -66,7 +66,8 @@ export const pageMeta = (
       owner: ownerLabel(preset, t),
       title,
     }),
-    title: `${format(t.metadata.presetTitle, { title })} · ${t.metadata.title}`,
+    // Like the other FINKI Hub sites: "<item> · <site>".
+    title: `${title} · ${t.metadata.title}`,
     url: `${CANONICAL_URL}${presetPagePath(preset.id)}`,
   };
 };

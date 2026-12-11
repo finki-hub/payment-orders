@@ -144,7 +144,6 @@ export const tr: Translations = {
       'IKSA, E-UKIM veya katkı payı gibi FINKI ve UKIM ücretleri için ödeme makbuzunu doldurup yazdırın.',
     presetDescription:
       '{owner} hesabına {title} için ödeme makbuzu ({amount}). Doldurup yazdırın veya e-bankacılık bilgilerini kopyalayın.',
-    presetTitle: '{title} için ödeme makbuzu',
     title: 'FINKI Hub / Ödemeler',
   },
   presets: {

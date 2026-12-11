@@ -15,7 +15,7 @@ test.describe('preset pages', () => {
     await openPage(page, '/iksa/');
 
     await expect(page.getByRole('radio', { name: IKSA })).toBeChecked();
-    await expect(page).toHaveTitle('Уплатница за ИКСА · ФИНКИ Хаб / Уплатници');
+    await expect(page).toHaveTitle('ИКСА · ФИНКИ Хаб / Уплатници');
     await expect(canonical(page)).toHaveAttribute(
       'href',
       'https://payments.finki-hub.com/iksa/',
@@ -28,7 +28,9 @@ test.describe('preset pages', () => {
     const response = await request.get('/participation/');
     const html = await response.text();
 
-    expect(html).toContain('<title>Уплатница за Партиципација');
+    expect(html).toContain(
+      '<title>Партиципација · ФИНКИ Хаб / Уплатници</title>',
+    );
     expect(html).toContain(
       '<link rel="canonical" href="https://payments.finki-hub.com/participation/"',
     );

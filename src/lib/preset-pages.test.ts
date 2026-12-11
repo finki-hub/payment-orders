@@ -25,11 +25,11 @@ describe('preset pages', () => {
     expect(pageMeta('iksa', translations.mk)).toEqual({
       description:
         'Уплатница за ИКСА кон УКИМ (750,00 ден.). Пополнете ја и испечатете ја или копирајте ги податоците за е-банкарство.',
-      title: 'Уплатница за ИКСА · ФИНКИ Хаб / Уплатници',
+      title: 'ИКСА · ФИНКИ Хаб / Уплатници',
       url: 'https://payments.finki-hub.com/iksa/',
     });
     expect(pageMeta('participation', translations.en).title).toBe(
-      'Payment slip for Participation · FINKI Hub / Payments',
+      'Participation · FINKI Hub / Payments',
     );
     expect(pageMeta(null, translations.mk).url).toBe(
       'https://payments.finki-hub.com',

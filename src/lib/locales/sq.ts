@@ -145,7 +145,6 @@ export const sq: Translations = {
       'Plotëso dhe printo fletëpagesën për tarifat e FINKI-t ose UKIM-it, si IKSA, E-UKIM ose participimi.',
     presetDescription:
       'Fletëpagesë për {title} te {owner} ({amount}). Plotësoje dhe printoje ose kopjo të dhënat për e-banking.',
-    presetTitle: 'Fletëpagesë për {title}',
     title: 'FINKI Hub / Pagesat',
   },
   presets: {
