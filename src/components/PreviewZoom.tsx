@@ -64,12 +64,11 @@ export const PreviewZoom = ({ ariaLabel, layout, runs }: PreviewZoomProps) => {
             />
           </Button>
         </div>
-        <div
+        <section
           aria-labelledby="zoom-title"
           className="overflow-auto p-3"
-          role="region"
           // Keyboard users can scroll the wide form with the arrow keys.
-          tabIndex={0}
+          tabIndex={0} // NOSONAR: a scrollable region must be focusable (WCAG 2.1.1).
         >
           <div className="min-w-[900px] bg-white p-2">
             <FormSheet
@@ -79,7 +78,7 @@ export const PreviewZoom = ({ ariaLabel, layout, runs }: PreviewZoomProps) => {
               runs={runs}
             />
           </div>
-        </div>
+        </section>
       </dialog>
     </>
   );

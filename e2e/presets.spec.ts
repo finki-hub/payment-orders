@@ -96,6 +96,22 @@ test.describe('presets', () => {
     await expect(page.getByTestId('credit-calculator')).toHaveCount(0);
   });
 
+  test('the calculator remembers the credits and kind of study', async ({
+    page,
+  }) => {
+    await openPage(page, '/?preset=participation');
+    await page.getByLabel('Број на кредити').fill('24');
+    await page.getByLabel('Студирате во').selectOption({
+      label: 'Кофинансирање',
+    });
+    await chooseRadio(page, 'ИКСА');
+    await chooseRadio(page, 'Партиципација');
+
+    await expect(page.getByLabel('Број на кредити')).toHaveValue('24');
+    await expect(page.getByLabel('Студирате во')).toHaveValue('cofinanced');
+    await expect(amountInput(page)).toHaveValue('9840,00');
+  });
+
   test('warnings show next to the field and in the summary', async ({
     page,
   }) => {

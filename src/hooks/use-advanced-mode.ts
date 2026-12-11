@@ -12,7 +12,7 @@ import { baseOrderFor } from '@/lib/share';
 // device (a preference, not personal data) and always on for the blank КТБ,
 // where the student fills in the whole form.
 export const useAdvancedMode = (presetId: string) => {
-  const [chosen, setAdvanced] = useState(
+  const [chosen, setChosen] = useState(
     () => readStorage(ADVANCED_STORAGE_KEY) === '1',
   );
   const advancedForced = presetId === BLANK_PRESET_ID;
@@ -34,7 +34,7 @@ export const useAdvancedMode = (presetId: string) => {
     (id: string) => {
       if (!isKtbFieldId(id) || isVisibleField(id, advanced, base)) return;
       pendingFocusRef.current = id;
-      setAdvanced(true);
+      setChosen(true);
     },
     [advanced, base],
   );
@@ -46,5 +46,11 @@ export const useAdvancedMode = (presetId: string) => {
       pendingFocusRef.current = null;
   }, [advanced]);
 
-  return { advanced, advancedForced, base, revealField, setAdvanced };
+  return {
+    advanced,
+    advancedForced,
+    base,
+    revealField,
+    setAdvanced: setChosen,
+  };
 };

@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { CreditPrice } from '@/lib/presets';
 
 import { Input, Select } from '@/components/ui/field';
-import { participationTotal } from '@/lib/credits';
+import {
+  participationTotal,
+  readCreditChoice,
+  writeCreditChoice,
+} from '@/lib/credits';
 import { fieldId, hintId } from '@/lib/field-ids';
 import { format, t } from '@/lib/i18n';
 
 type CreditCalculatorProps = {
+  // The amount now on the order; an empty one is filled from the saved choice.
+  amount: string;
   onAmount: (amount: string) => void;
   prices: readonly CreditPrice[];
 };
@@ -16,15 +22,32 @@ const amountText = (total: number) => `${total},00`;
 
 // Fills the amount from the number of credits and the kind of study.
 export const CreditCalculator = ({
+  amount,
   onAmount,
   prices,
 }: CreditCalculatorProps) => {
-  const [credits, setCredits] = useState('');
-  const [quotaId, setQuotaId] = useState(prices[0]?.id ?? '');
+  const [saved] = useState(readCreditChoice);
+  const [credits, setCredits] = useState(saved?.credits ?? '');
+  const [quotaId, setQuotaId] = useState(
+    prices.some((entry) => entry.id === saved?.quotaId)
+      ? (saved?.quotaId ?? '')
+      : (prices[0]?.id ?? ''),
+  );
   const price = prices.find((entry) => entry.id === quotaId);
   const total = participationTotal(credits, price);
 
+  // Opening participation again fills the amount from last time.
+  useEffect(() => {
+    if (total !== null && amount.trim().length === 0) {
+      onAmount(amountText(total));
+    }
+    // Only when the calculator first appears.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Runs once on mount.
+  }, []);
+
   const update = (nextCredits: string, nextQuotaId: string) => {
+    writeCreditChoice({ credits: nextCredits, quotaId: nextQuotaId });
+
     const next = participationTotal(
       nextCredits,
       prices.find((entry) => entry.id === nextQuotaId),

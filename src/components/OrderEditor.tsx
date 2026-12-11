@@ -364,6 +364,7 @@ const SectionBody = ({
         <Fragment key={field.id}>
           {field.id === 'amount' && props.creditPrices ? (
             <CreditCalculator
+              amount={props.order.amount}
               onAmount={(amount) => {
                 props.onChange('amount', amount);
               }}

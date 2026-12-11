@@ -41,7 +41,7 @@ export const test = base.extend<{ advanced: boolean }>({
   },
 });
 
-export const copiedTexts = async (page: Page): Promise<string[]> =>
+export const copiedTexts = (page: Page): Promise<string[]> =>
   page.evaluate(
     () => (globalThis as unknown as { __copied: string[] }).__copied,
   );
