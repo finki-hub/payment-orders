@@ -28,7 +28,12 @@ import {
   visibleEditorSections,
 } from '@/lib/forms/ktb-fields';
 import { format, t } from '@/lib/i18n';
-import { type CreditPrice, presetsData } from '@/lib/presets';
+import {
+  budgetUserLabel,
+  type CreditPrice,
+  presetsData,
+  revenueCodeLabel,
+} from '@/lib/presets';
 import { cn } from '@/lib/utils';
 import {
   DESCRIPTION_MAX_LENGTH,
@@ -188,9 +193,9 @@ const Control = (
     case 'budgetUser':
       return (
         <PickOrType
-          options={budgetOptions.map(([, account]) => [
+          options={budgetOptions.map(([key, account]) => [
             account.number,
-            `${account.label} (${account.number})`,
+            `${budgetUserLabel(key)} (${account.number})`,
           ])}
           otherLabel={t.editor.budgetUserOther}
           pickLabel={t.editor.budgetUserPick}
@@ -291,9 +296,9 @@ const Control = (
     case 'revenueCode':
       return (
         <PickOrType
-          options={revenueOptions.map(([code, label]) => [
+          options={revenueOptions.map(([code]) => [
             code,
-            `${code}: ${label}`,
+            `${code}: ${revenueCodeLabel(code)}`,
           ])}
           otherLabel={t.editor.revenueCodeOther}
           pickLabel={t.editor.revenueCodePick}

@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 
-import type { CreditPrice } from '@/lib/presets';
-
 import { Input, Select } from '@/components/ui/field';
 import {
   participationTotal,
@@ -10,6 +8,7 @@ import {
 } from '@/lib/credits';
 import { fieldId, hintId } from '@/lib/field-ids';
 import { format, t } from '@/lib/i18n';
+import { type CreditPrice, creditPriceLabel } from '@/lib/presets';
 
 type CreditCalculatorProps = {
   // The amount now on the order; an empty one is filled from the saved choice.
@@ -102,7 +101,7 @@ export const CreditCalculator = ({
               key={entry.id}
               value={entry.id}
             >
-              {entry.label}
+              {creditPriceLabel(entry)}
             </option>
           ))}
         </Select>

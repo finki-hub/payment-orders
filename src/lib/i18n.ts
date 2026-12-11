@@ -1,10 +1,15 @@
-import { LANGUAGE_STORAGE_KEY } from '@/lib/constants';
-import { readStorage } from '@/lib/safe-storage';
+import type { KtbFieldId } from '@/lib/forms/ktb-order';
 
-// Every UI string lives here, in the dictionary shape used by homepage and
-// courses-listing. v1 ships Macedonian only; English, Albanian and Turkish are
-// added as further keys with the same shape. Form labels are not UI strings:
-// they come verbatim from the layout file.
+import { LANGUAGE_STORAGE_KEY } from '@/lib/constants';
+import { en } from '@/lib/locales/en';
+import { sq } from '@/lib/locales/sq';
+import { tr } from '@/lib/locales/tr';
+import { readStorage, writeStorage } from '@/lib/safe-storage';
+
+// Every UI string lives here and in locales/, in the dictionary shape used by
+// homepage and courses-listing: Macedonian, English, Albanian and Turkish.
+// The payment order itself stays Macedonian in every language: its labels
+// come from the layout file and its values from the presets.
 
 const mk = {
   actions: {
@@ -15,6 +20,8 @@ const mk = {
       'Копирањето не успеа. Означете го текстот и копирајте го рачно.',
   },
   app: {
+    // Only the other languages need to say the order stays Macedonian.
+    formLanguageNote: '',
     intro: 'Пополнете и испечатете уплатница за ФИНКИ или УКИМ.',
     noticeDismiss: 'Затвори го известувањето',
     noticeText:
@@ -93,8 +100,14 @@ const mk = {
   header: {
     github: 'GitHub репозиториум',
     home: 'ФИНКИ Хаб',
+    language: 'Јазик',
     themeToDark: 'Префрли на темна тема',
     themeToLight: 'Префрли на светла тема',
+  },
+  metadata: {
+    description:
+      'Пополнете и испечатете уплатница за ФИНКИ или УКИМ, на пример за ИКСА, Е-УКИМ или партиципација.',
+    title: 'ФИНКИ Хаб / Уплатници',
   },
   presets: {
     amountHintDefault: 'износот го внесувате вие',
@@ -154,13 +167,27 @@ const mk = {
   },
 } as const;
 
-export type Translations = Localized<typeof mk>;
+export type Translations = Localized<typeof mk> & {
+  readonly data?: DataTranslations;
+  // Editor labels; Macedonian uses the official labels of the form.
+  readonly fieldLabels?: Readonly<Record<KtbFieldId, string>>;
+};
+
+// Preset data is written in Macedonian; other languages name it here.
+type DataTranslations = {
+  readonly budgetUsers: Readonly<Record<string, string>>;
+  readonly creditPrices: Readonly<Record<string, string>>;
+  readonly presets: Readonly<
+    Record<string, { readonly amountHint?: string; readonly title: string }>
+  >;
+  readonly revenueCodes: Readonly<Record<string, string>>;
+};
 
 type Localized<T> = T extends string
   ? string
   : { readonly [Key in keyof T]: Localized<T[Key]> };
 
-const dictionaries = { mk } satisfies Record<string, Translations>;
+const dictionaries = { en, mk, sq, tr } satisfies Record<string, Translations>;
 
 export type Language = keyof typeof dictionaries;
 
@@ -169,7 +196,10 @@ export const DEFAULT_LANGUAGE: Language = 'mk';
 export const translations: Record<Language, Translations> = dictionaries;
 
 export const languageNames = {
+  en: 'English',
   mk: 'Македонски',
+  sq: 'Shqip',
+  tr: 'Türkçe',
 } as const satisfies Record<Language, string>;
 
 export const isLanguage = (value: unknown): value is Language =>
@@ -181,8 +211,33 @@ export const storedLanguage = (): Language => {
   return isLanguage(stored) ? stored : DEFAULT_LANGUAGE;
 };
 
-// The active dictionary. Only Macedonian exists in v1.
-export const t: Translations = translations[storedLanguage()];
+const state = { language: storedLanguage() };
+const listeners = new Set<() => void>();
+
+// The active dictionary. Code reads t.section.key when it renders, so
+// switching the language swaps the sections in place and re-renders.
+export const t: Translations = { ...translations[state.language] };
+
+export const currentLanguage = (): Language => state.language;
+
+export const setLanguage = (language: Language): void => {
+  if (language === state.language) return;
+
+  state.language = language;
+  writeStorage(LANGUAGE_STORAGE_KEY, language);
+  Object.assign(t, { data: undefined, fieldLabels: undefined });
+  Object.assign(t, translations[language]);
+
+  for (const listener of listeners) listener();
+};
+
+export const subscribeLanguage = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+
+  return () => {
+    listeners.delete(listener);
+  };
+};
 
 const PLACEHOLDER = /\{(?<key>\w+)\}/gu;
 

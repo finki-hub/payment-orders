@@ -15,6 +15,7 @@ import { SharePanel } from '@/components/SharePanel';
 import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
 import { useAdvancedMode } from '@/hooks/use-advanced-mode';
+import { useLanguage } from '@/hooks/use-language';
 import { useOrderModels } from '@/hooks/use-order-models';
 import { useOrderState } from '@/hooks/use-order-state';
 import { usePrintTracking } from '@/hooks/use-print-tracking';
@@ -25,10 +26,11 @@ import { editorLabel } from '@/lib/forms/ktb-fields';
 import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
 import { previewAriaLabel } from '@/lib/order-summary';
-import { findPreset, presetsData } from '@/lib/presets';
+import { findPreset, presetAmountHint, presetsData } from '@/lib/presets';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
 const App = () => {
+  const [language, setLanguage] = useLanguage();
   const state = useOrderState();
   const { order, presetId } = state;
   const [announcement, setAnnouncement] = useState('');
@@ -39,7 +41,7 @@ const App = () => {
 
   const preset = findPreset(presetId);
   const { previewModel, printModel, values, warnings, warningsByField } =
-    useOrderModels(order);
+    useOrderModels(order, language);
 
   const announce = useCallback((message: string) => {
     // Clearing first makes screen readers repeat an identical message.
@@ -88,7 +90,10 @@ const App = () => {
       >
         {t.app.skipToContent}
       </a>
-      <Header />
+      <Header
+        language={language}
+        onLanguageChange={setLanguage}
+      />
 
       <main
         className="container mx-auto grid flex-1 gap-4 py-4 sm:py-6 print:hidden"
@@ -96,7 +101,10 @@ const App = () => {
       >
         <div className="grid gap-3">
           <h1 className="text-2xl font-bold sm:text-3xl">{t.app.title}</h1>
-          <p className="text-muted-foreground">{t.app.intro}</p>
+          <p className="text-muted-foreground">
+            {t.app.intro}
+            {t.app.formLanguageNote ? ` ${t.app.formLanguageNote}` : null}
+          </p>
           <Pp50Notice />
         </div>
 
@@ -109,7 +117,7 @@ const App = () => {
             <OrderEditor
               advanced={advanced}
               advancedForced={advancedForced}
-              amountHint={preset?.amountHint ?? null}
+              amountHint={(preset && presetAmountHint(preset)) ?? null}
               base={base}
               creditPrices={
                 preset?.creditCalculator ? presetsData.creditPrices : null

@@ -1,6 +1,11 @@
 import { Panel } from '@/components/ui/card';
 import { t } from '@/lib/i18n';
-import { BLANK_PRESET_ID, ownerShortLabel, presets } from '@/lib/presets';
+import {
+  BLANK_PRESET_ID,
+  ownerShortLabel,
+  presets,
+  presetTitle,
+} from '@/lib/presets';
 import { formatAmountPlain } from '@/lib/validation';
 
 type Option = {
@@ -22,11 +27,12 @@ const amountText = (amount: null | string): string => {
     : `${plain} ${t.presets.currency}`;
 };
 
-const options: Option[] = [
+// Built on each render, so the names follow the current language.
+const presetOptions = (): Option[] => [
   ...presets.map((preset) => ({
     id: preset.id,
     meta: `${ownerShortLabel(preset.account)}, ${amountText(preset.amount)}`,
-    title: preset.title,
+    title: presetTitle(preset),
   })),
   {
     id: BLANK_PRESET_ID,
@@ -45,7 +51,7 @@ export const PresetPicker = ({ onSelect, selectedId }: PresetPickerProps) => (
         {t.presets.title}
       </legend>
       <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        {options.map((option) => (
+        {presetOptions().map((option) => (
           <label
             className="group flex cursor-pointer items-center gap-3 rounded-lg border bg-background px-3 py-2 ring-offset-background transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2"
             key={option.id}

@@ -21,8 +21,6 @@ export type FieldWarning = { field: KtbFieldId; message: string };
 
 type Check = (order: KtbOrder, overflow: ReadonlySet<string>) => FieldWarning[];
 
-const v = t.validation;
-
 const filled = (value: string) => value.trim().length > 0;
 
 const warning = (field: KtbFieldId, message: string): FieldWarning[] => [
@@ -64,16 +62,19 @@ const checkTaxId: Check = ({ payerTaxId }) => {
 
   const digits = stripSeparators(payerTaxId);
 
-  if (!isDigits(digits, 13)) return warning('payerTaxId', v.payerTaxId);
+  if (!isDigits(digits, 13))
+    return warning('payerTaxId', t.validation.payerTaxId);
 
-  return isValidEmbg(digits) ? [] : warning('payerTaxId', v.payerTaxIdChecksum);
+  return isValidEmbg(digits)
+    ? []
+    : warning('payerTaxId', t.validation.payerTaxIdChecksum);
 };
 
 const checkDescription: Check = ({ description }, overflow) => {
   if (isDescriptionTooLong(description)) {
     return warning(
       'description',
-      format(v.description, {
+      format(t.validation.description, {
         count: descriptionLength(description),
         max: DESCRIPTION_MAX_LENGTH,
       }),
@@ -81,51 +82,55 @@ const checkDescription: Check = ({ description }, overflow) => {
   }
 
   return overflow.has('description')
-    ? warning('description', v.descriptionOverflow)
+    ? warning('description', t.validation.descriptionOverflow)
     : [];
 };
 
-const AMOUNT_MESSAGES = {
-  decimals: v.amountDecimals,
-  format: v.amountFormat,
-  negative: v.amountNegative,
-} as const;
+const amountMessages = () => ({
+  decimals: t.validation.amountDecimals,
+  format: t.validation.amountFormat,
+  negative: t.validation.amountNegative,
+});
 
 const checkAmount: Check = ({ amount }, overflow) => {
   const parsed = parseAmount(amount);
 
   if (parsed && !parsed.ok)
-    return warning('amount', AMOUNT_MESSAGES[parsed.reason]);
+    return warning('amount', amountMessages()[parsed.reason]);
 
-  return overflow.has('amount') ? warning('amount', v.tooLong) : [];
+  return overflow.has('amount') ? warning('amount', t.validation.tooLong) : [];
 };
 
 // In form order, so the summary reads top to bottom, left then right.
-const CHECKS: readonly Check[] = [
-  overflowing('payerName', v.payerName),
-  optional('payerAccount', isValidPaymentAccount, v.payerAccount),
+const checks = (): readonly Check[] => [
+  overflowing('payerName', t.validation.payerName),
+  optional('payerAccount', isValidPaymentAccount, t.validation.payerAccount),
   checkTaxId,
   checkDescription,
-  optional('purposeCode', isValidPurposeCode, v.purposeCode),
-  optional('submissionDate', isValidFormDate, v.date),
-  optional('executionDate', isValidFormDate, v.date),
-  overflowing('payeeName', v.payeeName),
+  optional('purposeCode', isValidPurposeCode, t.validation.purposeCode),
+  optional('submissionDate', isValidFormDate, t.validation.date),
+  optional('executionDate', isValidFormDate, t.validation.date),
+  overflowing('payeeName', t.validation.payeeName),
   required('payeeAccount', isValidPaymentAccount, {
-    empty: v.payeeAccountEmpty,
-    invalid: v.payeeAccount,
+    empty: t.validation.payeeAccountEmpty,
+    invalid: t.validation.payeeAccount,
   }),
   checkAmount,
-  optional('collectionAccount', isValidCollectionAccount, v.collectionAccount),
+  optional(
+    'collectionAccount',
+    isValidCollectionAccount,
+    t.validation.collectionAccount,
+  ),
   required('budgetUserAccount', isValidBudgetUserAccount, {
-    empty: v.budgetUserAccountEmpty,
-    invalid: v.budgetUserAccount,
+    empty: t.validation.budgetUserAccountEmpty,
+    invalid: t.validation.budgetUserAccount,
   }),
   required('revenueCode', isValidRevenueCode, {
-    empty: v.revenueCodeEmpty,
-    invalid: v.revenueCode,
+    empty: t.validation.revenueCodeEmpty,
+    invalid: t.validation.revenueCode,
   }),
-  optional('programme', isValidProgramme, v.programme),
-  overflowing('paymentSystem', v.tooLong),
+  optional('programme', isValidProgramme, t.validation.programme),
+  overflowing('paymentSystem', t.validation.tooLong),
 ];
 
 // Every problem with an order. Warnings never block printing. `overflow`
@@ -133,4 +138,4 @@ const CHECKS: readonly Check[] = [
 export const validateKtbOrder = (
   order: KtbOrder,
   overflow: ReadonlySet<string> = new Set(),
-): FieldWarning[] => CHECKS.flatMap((check) => check(order, overflow));
+): FieldWarning[] => checks().flatMap((check) => check(order, overflow));

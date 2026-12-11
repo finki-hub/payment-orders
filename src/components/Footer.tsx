@@ -1,7 +1,8 @@
 import { SOURCES } from '@/lib/constants';
 import { t } from '@/lib/i18n';
 
-const links = [
+// Built on each render, so the labels follow the current language.
+const sourceLinks = () => [
   { href: SOURCES.nbrmInstruction, label: t.footer.sourcesNbrm },
   { href: SOURCES.kbGuide, label: t.footer.sourcesKb },
   { href: SOURCES.nlbCodes, label: t.footer.sourcesNlb },
@@ -14,7 +15,7 @@ export const Footer = () => (
       <p>{t.footer.privacy}</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-medium text-foreground">{t.footer.sources}:</span>
-        {links.map((link) => (
+        {sourceLinks().map((link) => (
           <a
             className="inline-block py-1 underline underline-offset-2 hover:text-foreground"
             href={link.href}

@@ -1,9 +1,10 @@
 import { siGithub } from 'simple-icons';
 
+import { LanguageSelect } from '@/components/LanguageSelect';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { IconLink } from '@/components/ui/icon-controls';
-import { APP_TITLE, HUB_URL, REPO_URL } from '@/lib/constants';
-import { t } from '@/lib/i18n';
+import { HUB_URL, REPO_URL } from '@/lib/constants';
+import { type Language, t } from '@/lib/i18n';
 
 const GitHubIcon = () => (
   <svg
@@ -17,7 +18,12 @@ const GitHubIcon = () => (
   </svg>
 );
 
-export const Header = () => (
+type HeaderProps = {
+  language: Language;
+  onLanguageChange: (language: Language) => void;
+};
+
+export const Header = ({ language, onLanguageChange }: HeaderProps) => (
   <header className="border-b print:hidden">
     <div className="container mx-auto flex h-14 items-center gap-3">
       <a
@@ -33,9 +39,13 @@ export const Header = () => (
         />
       </a>
       <p className="min-w-0 flex-1 truncate text-base font-bold tracking-tight sm:text-lg">
-        {APP_TITLE}
+        {t.metadata.title}
       </p>
       <div className="ml-auto flex shrink-0 items-center gap-2">
+        <LanguageSelect
+          language={language}
+          onChange={onLanguageChange}
+        />
         <IconLink
           href={REPO_URL}
           rel="noopener noreferrer"

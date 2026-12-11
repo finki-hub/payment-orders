@@ -10,6 +10,7 @@ import {
 } from '@/lib/forms/ktb-order';
 import { validateKtbOrder } from '@/lib/forms/ktb-warnings';
 import { buildRenderModel } from '@/lib/forms/render-model';
+import { type Language } from '@/lib/i18n';
 import { canvasMeasure } from '@/lib/measure';
 
 const displayValues = (order: KtbOrder) =>
@@ -17,7 +18,8 @@ const displayValues = (order: KtbOrder) =>
 
 // Everything derived from the order: display strings, the preview and print
 // drawings (the printout has no grey hints), and the warnings (including text that does not fit).
-export const useOrderModels = (order: KtbOrder) => {
+// `language` is a dependency so warnings are written again after a switch.
+export const useOrderModels = (order: KtbOrder, language: Language) => {
   const fontsVersion = useFontsVersion();
   const values = useMemo(() => displayValues(order), [order]);
 
@@ -43,7 +45,7 @@ export const useOrderModels = (order: KtbOrder) => {
 
   const warnings = useMemo(
     () => validateKtbOrder(order, previewModel.overflow),
-    [order, previewModel.overflow],
+    [order, previewModel.overflow, language],
   );
   const warningsByField = useMemo(() => {
     const map = new Map<KtbFieldId, string[]>();
