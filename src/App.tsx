@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { FormSheet } from '@/components/FormSheet';
 import { Header } from '@/components/Header';
 import { OrderEditor } from '@/components/OrderEditor';
-import { Pp50Notice } from '@/components/Pp50Notice';
+import { PageIntro } from '@/components/PageIntro';
 import { PresetPicker } from '@/components/PresetPicker';
 import { PreviewZoom } from '@/components/PreviewZoom';
 import { PrintOptions } from '@/components/PrintOptions';
@@ -18,6 +18,7 @@ import { useAdvancedMode } from '@/hooks/use-advanced-mode';
 import { useLanguage } from '@/hooks/use-language';
 import { useOrderModels } from '@/hooks/use-order-models';
 import { useOrderState } from '@/hooks/use-order-state';
+import { usePreviewLinks } from '@/hooks/use-preview-links';
 import { usePrintTracking } from '@/hooks/use-print-tracking';
 import { trackShareLinkCopied, trackValueCopied } from '@/lib/analytics';
 import { copyText } from '@/lib/clipboard';
@@ -41,6 +42,10 @@ const App = () => {
   const printSheet = usePrintTracking(presetId);
 
   const preset = findPreset(presetId);
+  const { editableFields, focusedField, previewRef } = usePreviewLinks(
+    advanced,
+    base,
+  );
 
   useEffect(() => {
     updatePageMetadata(language, presetId, document);
@@ -104,14 +109,7 @@ const App = () => {
         className="container mx-auto grid flex-1 gap-4 py-4 sm:py-6 print:hidden"
         id="main"
       >
-        <div className="grid gap-3">
-          <h1 className="text-2xl font-bold sm:text-3xl">{t.app.title}</h1>
-          <p className="text-muted-foreground">
-            {t.app.intro}
-            {t.app.formLanguageNote ? ` ${t.app.formLanguageNote}` : null}
-          </p>
-          <Pp50Notice />
-        </div>
+        <PageIntro />
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1">
@@ -169,10 +167,13 @@ const App = () => {
               <div
                 className="rounded-lg border bg-muted/50 p-1.5 sm:p-3"
                 data-testid="preview"
+                ref={previewRef}
               >
                 <FormSheet
+                  activeField={focusedField}
                   ariaLabel={ariaLabel}
                   className="sheet-screen block h-auto w-full rounded-md shadow-sm ring-1 ring-border"
+                  editableFields={editableFields}
                   layout={ktbLayout}
                   runs={previewModel.runs}
                 />

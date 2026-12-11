@@ -8,13 +8,17 @@ import {
   type StaticElement,
 } from '@/lib/forms/layout';
 import { renderStyle } from '@/lib/forms/render-style';
+import { cn } from '@/lib/utils';
 
 // Draws any payment-order layout as one inline SVG. Every coordinate comes from
 // the layout file; every value comes from the render model.
 
 type FormSheetProps = {
+  // On screen: the field being edited, and the ones a click can jump to.
+  activeField?: null | string;
   ariaLabel: string;
   className?: string;
+  editableFields?: ReadonlySet<string>;
   layout: FormLayout;
   runs: readonly TextRun[];
 };
@@ -161,7 +165,7 @@ const StaticPart = ({
   }
 
   return (
-    <g>
+    <g data-static={element.id}>
       <Rect
         box={element.box}
         color={element.color}
@@ -197,8 +201,10 @@ const StaticPart = ({
 };
 
 export const FormSheet = ({
+  activeField = null,
   ariaLabel,
   className,
+  editableFields,
   layout,
   runs,
 }: FormSheetProps) => {
@@ -235,6 +241,11 @@ export const FormSheet = ({
       ))}
       {layout.fields.map((field) => (
         <g
+          className={cn(
+            'sheet-field',
+            editableFields?.has(field.id) && 'is-editable',
+            activeField === field.id && 'is-active',
+          )}
           data-frame={field.id}
           key={field.id}
         >

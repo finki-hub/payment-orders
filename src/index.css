@@ -207,6 +207,60 @@
     --sheet-title: 0 0% 92%;
   }
 
+  .sheet-screen {
+    --sheet-box: color-mix(in srgb, hsl(var(--muted)) 45%, hsl(var(--sheet-paper)));
+    --sheet-box-active: color-mix(in srgb, hsl(var(--primary)) 12%, hsl(var(--sheet-paper)));
+  }
+
+  /* The sheet's own edge is the frame on screen. */
+  .sheet-screen [data-static="frame"] {
+    display: none;
+  }
+
+  .sheet-screen [data-static="title"] rect {
+    fill: color-mix(in srgb, hsl(var(--primary)) 10%, hsl(var(--sheet-paper)));
+    stroke: hsl(var(--primary) / 0.45);
+  }
+
+  .sheet-screen .sheet-field rect {
+    fill: var(--sheet-box);
+  }
+
+  .sheet-screen .sheet-field rect,
+  .sheet-screen .sheet-field line {
+    transition:
+      fill 150ms,
+      stroke 150ms;
+  }
+
+  /* Values sit on top of the boxes; clicks go through to the box. */
+  .sheet-screen [data-field] {
+    pointer-events: none;
+  }
+
+  .sheet-screen .is-editable {
+    cursor: pointer;
+  }
+
+  .sheet-screen .is-editable:hover rect,
+  .sheet-screen .is-editable:hover line {
+    stroke: hsl(var(--primary) / 0.7);
+  }
+
+  .sheet-screen .is-active rect {
+    fill: var(--sheet-box-active);
+  }
+
+  .sheet-screen .is-active rect,
+  .sheet-screen .is-active line {
+    stroke: hsl(var(--primary));
+    stroke-width: 2;
+  }
+
+  .sheet-screen .is-active .sheet-label {
+    fill: hsl(var(--primary));
+  }
+
   .sheet-screen .sheet-paper {
     fill: hsl(var(--sheet-paper));
   }
