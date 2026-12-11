@@ -12,11 +12,18 @@ import {
   readStoredPayer,
   writeStoredPayer,
 } from '@/lib/payer-storage';
+import { presetFromPath, presetPagePath } from '@/lib/preset-pages';
 import { BLANK_PRESET_ID } from '@/lib/presets';
-import { baseOrderFor, orderFromSearch, PRESET_PARAM } from '@/lib/share';
+import { baseOrderFor, orderFromSearch } from '@/lib/share';
 
 const initialState = () => {
-  const { order, presetId } = orderFromSearch(location.search);
+  // A share link's ?preset= wins; otherwise the page (/iksa/) names it.
+  const fromSearch = orderFromSearch(location.search);
+  const presetId = fromSearch.presetId ?? presetFromPath(location.pathname);
+  const order =
+    presetId !== null && fromSearch.presetId === null
+      ? orderFromSearch(`?preset=${presetId}`).order
+      : fromSearch.order;
   const stored = readStoredPayer();
 
   return {
@@ -41,10 +48,11 @@ export const useOrderState = () => {
     setPresetId(id);
     setOrder((current) => withPresetValues(current, baseOrderFor(id)));
 
-    // Only the preset id goes into the address bar, never a field value.
+    // Only the preset's page goes into the address bar, never a field value.
     const url = new URL(location.href);
 
-    url.search = new URLSearchParams({ [PRESET_PARAM]: id }).toString();
+    url.pathname = presetPagePath(id);
+    url.search = '';
     history.replaceState(null, '', url);
     trackPresetSelected(id);
   };

@@ -1,10 +1,11 @@
-import type { KtbFieldId } from '@/lib/forms/ktb-order';
+import type { KtbFieldId } from './forms/ktb-order';
 
-import { LANGUAGE_STORAGE_KEY } from '@/lib/constants';
-import { en } from '@/lib/locales/en';
-import { sq } from '@/lib/locales/sq';
-import { tr } from '@/lib/locales/tr';
-import { readStorage, writeStorage } from '@/lib/safe-storage';
+// Relative imports: vite.config.js loads this file to write the preset pages.
+import { LANGUAGE_STORAGE_KEY } from './constants';
+import { en } from './locales/en';
+import { sq } from './locales/sq';
+import { tr } from './locales/tr';
+import { readStorage, writeStorage } from './safe-storage';
 
 // Every UI string lives here and in locales/, in the dictionary shape used by
 // homepage and courses-listing: Macedonian, English, Albanian and Turkish.
@@ -107,6 +108,9 @@ const mk = {
   metadata: {
     description:
       'Пополнете и испечатете уплатница за ФИНКИ или УКИМ, на пример за ИКСА, Е-УКИМ или партиципација.',
+    presetDescription:
+      'Уплатница за {title} кон {owner} ({amount}). Пополнете ја и испечатете ја или копирајте ги податоците за е-банкарство.',
+    presetTitle: 'Уплатница за {title}',
     title: 'ФИНКИ Хаб / Уплатници',
   },
   presets: {

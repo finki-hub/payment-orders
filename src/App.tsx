@@ -1,5 +1,5 @@
 import { PrinterIcon } from 'lucide-react';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { EbankingPanel } from '@/components/EbankingPanel';
 import { Footer } from '@/components/Footer';
@@ -26,6 +26,7 @@ import { editorLabel } from '@/lib/forms/ktb-fields';
 import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
 import { previewAriaLabel } from '@/lib/order-summary';
+import { updatePageMetadata } from '@/lib/page-metadata';
 import { findPreset, presetAmountHint, presetsData } from '@/lib/presets';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
@@ -40,6 +41,10 @@ const App = () => {
   const printSheet = usePrintTracking(presetId);
 
   const preset = findPreset(presetId);
+
+  useEffect(() => {
+    updatePageMetadata(language, presetId, document);
+  }, [language, presetId]);
   const { previewModel, printModel, values, warnings, warningsByField } =
     useOrderModels(order, language);
 

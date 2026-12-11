@@ -9,6 +9,7 @@ A static, client-side-only generator for the new Macedonian КТБ payment order
 - **Live preview**: the official form drawn as SVG from [`docs/spec/ktb-layout.json`](docs/spec/ktb-layout.json), updated on every keystroke, with a full-size view
 - **Participation calculator**: enter the credits and the kind of study (state quota 205 ден., co-financing 410 ден., Стручни студии за програмирање 615 ден. per credit) and the amount fills in; the prices live in `creditPrices` in `src/data/finki-presets.json`
 - **Four languages**: Macedonian, English, Albanian and Turkish, picked in the header and remembered like on the other FINKI Hub sites (`finki-hub-lang`). The payment order itself always stays Macedonian
+- **A page per payment**: `/iksa/`, `/participation/` and the other presets are built as their own pages with their own title, description and canonical URL, and listed in the generated `sitemap.xml`. Picking a preset moves to its page; share links keep using `?preset=`
 - **Printing**: one Печати button next to the preview prints just the form on one A4 landscape page
 - **E-banking values**: every value e-banking asks for, each with a copy button
 - **Share links**: a link to the template with any edited non-personal fields; an edited description is included only after an explicit opt-in, since it may hold a name or index number

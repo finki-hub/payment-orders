@@ -20,13 +20,15 @@ type Preset = {
 };
 
 const presets = presetsJson.presets as Preset[];
+const PRESET_TITLE = / · ФИНКИ Хаб \/ Уплатници$/u;
 
 test.describe('presets', () => {
   for (const preset of presets) {
     test(`${preset.id} fills the preview`, async ({ page }) => {
       await openPage(page);
       await chooseRadio(page, preset.title);
-      expect(new URL(page.url()).search).toBe(`?preset=${preset.id}`);
+      expect(new URL(page.url()).pathname).toBe(`/${preset.id}/`);
+      await expect(page).toHaveTitle(PRESET_TITLE);
 
       expect(await fieldText(page, 'payeeAccount')).toBe('MK07100000000063095');
       expect(await fieldText(page, 'budgetUserAccount')).toBe(

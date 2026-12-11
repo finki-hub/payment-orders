@@ -15,7 +15,9 @@ test.describe('language', () => {
       page.getByRole('heading', { level: 1, name: 'Payments' }),
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('FINKI Hub / Payments');
+    await expect(page).toHaveTitle(
+      'Payment slip for Participation · FINKI Hub / Payments',
+    );
     await expect(page.getByLabel('Payer name')).toBeVisible();
     await expect(
       page.getByRole('radio', { name: PARTICIPATION }),

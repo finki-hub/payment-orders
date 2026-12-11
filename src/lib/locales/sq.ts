@@ -1,4 +1,4 @@
-import type { Translations } from '@/lib/i18n';
+import type { Translations } from '../i18n';
 
 export const sq: Translations = {
   actions: {
@@ -143,6 +143,9 @@ export const sq: Translations = {
   metadata: {
     description:
       'Plotëso dhe printo fletëpagesën për tarifat e FINKI-t ose UKIM-it, si IKSA, E-UKIM ose participimi.',
+    presetDescription:
+      'Fletëpagesë për {title} te {owner} ({amount}). Plotësoje dhe printoje ose kopjo të dhënat për e-banking.',
+    presetTitle: 'Fletëpagesë për {title}',
     title: 'FINKI Hub / Pagesat',
   },
   presets: {
