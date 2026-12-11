@@ -65,7 +65,7 @@ export const fieldText = async (
 export const openPage = async (page: Page, path = '/') => {
   await page.goto(path);
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Уплатници' }),
+    page.getByRole('heading', { exact: true, level: 2, name: 'Уплатници' }),
   ).toBeVisible();
 };
 

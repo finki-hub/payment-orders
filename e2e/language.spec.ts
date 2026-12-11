@@ -12,7 +12,7 @@ test.describe('language', () => {
     await page.getByTestId('language-select').selectOption('en');
 
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Payments' }),
+      page.getByRole('heading', { exact: true, level: 2, name: 'Payments' }),
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle(
@@ -46,7 +46,7 @@ test.describe('language', () => {
     await page.reload();
 
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Pagesat' }),
+      page.getByRole('heading', { exact: true, level: 2, name: 'Pagesat' }),
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'sq');
   });

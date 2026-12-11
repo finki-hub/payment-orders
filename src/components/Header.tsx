@@ -24,28 +24,24 @@ type HeaderProps = {
 };
 
 export const Header = ({ language, onLanguageChange }: HeaderProps) => (
-  <header className="border-b print:hidden">
-    <div className="container mx-auto flex h-14 items-center gap-3">
+  <header className="border-b bg-card print:hidden">
+    <div className="container mx-auto flex min-h-16 items-center gap-3 py-2">
       <a
         className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         href={HUB_URL}
       >
         <img
           alt={t.header.home}
-          className="block h-9 w-9 object-contain"
+          className="block h-10 w-10 object-contain sm:h-11 sm:w-11"
           height={36}
           src="/logo.png"
           width={36}
         />
       </a>
-      <p className="min-w-0 flex-1 truncate text-base font-bold tracking-tight sm:text-lg">
+      <h1 className="min-w-0 flex-1 text-[15px] leading-tight font-bold tracking-tight wrap-break-word sm:text-lg">
         {t.metadata.title}
-      </p>
-      <div className="ml-auto flex shrink-0 items-center gap-2">
-        <LanguageSelect
-          language={language}
-          onChange={onLanguageChange}
-        />
+      </h1>
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <IconLink
           href={REPO_URL}
           rel="noopener noreferrer"
@@ -54,6 +50,10 @@ export const Header = ({ language, onLanguageChange }: HeaderProps) => (
         >
           <GitHubIcon />
         </IconLink>
+        <LanguageSelect
+          language={language}
+          onChange={onLanguageChange}
+        />
         <ThemeToggle />
       </div>
     </div>
