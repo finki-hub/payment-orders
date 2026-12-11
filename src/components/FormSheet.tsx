@@ -31,6 +31,7 @@ const Rect = ({
   stroke?: number;
 }) => (
   <rect
+    className={color === renderStyle.color ? 'sheet-line' : 'sheet-line-soft'}
     fill="none"
     height={box[3] - box[1]}
     stroke={color}
@@ -54,6 +55,7 @@ const Cells = ({ box, cells }: { box: Box; cells: number }) => {
 
         return (
           <line
+            className="sheet-line"
             key={x}
             stroke={renderStyle.color}
             strokeWidth={renderStyle.stroke}
@@ -146,6 +148,7 @@ const StaticPart = ({
   if (element.kind === 'text') {
     return (
       <text
+        className="sheet-label"
         fontSize={element.size ?? fonts.label.size}
         fontWeight={element.bold ? 700 : 400}
         textAnchor={element.align === 'right' ? 'end' : 'start'}
@@ -167,6 +170,7 @@ const StaticPart = ({
       />
       {element.text && element.textAt ? (
         <text
+          className="sheet-hint"
           fill={element.color ?? renderStyle.color}
           fontSize={element.textSize ?? fonts.label.size}
           x={element.textAt[0]}
@@ -177,6 +181,7 @@ const StaticPart = ({
       ) : null}
       {element.lines?.map((line, index) => (
         <text
+          className="sheet-title"
           fontSize={fonts.title.size}
           fontWeight={element.bold ? fonts.title.weight : 400}
           key={line}
@@ -216,6 +221,7 @@ export const FormSheet = ({
       xmlns="http://www.w3.org/2000/svg"
     >
       <rect
+        className="sheet-paper"
         fill="#ffffff"
         height={layout.canvas.height}
         width={layout.canvas.width}
@@ -235,6 +241,7 @@ export const FormSheet = ({
           <FieldFrame field={field} />
           {field.label !== null && field.labelAt ? (
             <text
+              className="sheet-label"
               fontSize={fonts.label.size}
               fontWeight={fonts.label.weight}
               x={field.labelAt[0]}
@@ -252,6 +259,7 @@ export const FormSheet = ({
         >
           {(byField.get(field.id) ?? []).map((run) => (
             <text
+              className={run.placeholder ? 'sheet-placeholder' : 'sheet-value'}
               data-placeholder={run.placeholder ? 'true' : undefined}
               fill={
                 run.placeholder

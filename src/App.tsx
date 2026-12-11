@@ -167,12 +167,12 @@ const App = () => {
                 </div>
               </div>
               <div
-                className="overflow-hidden rounded-md border border-neutral-300 bg-white p-1 shadow-inner sm:p-2"
+                className="rounded-lg border bg-muted/50 p-1.5 sm:p-3"
                 data-testid="preview"
               >
                 <FormSheet
                   ariaLabel={ariaLabel}
-                  className="block h-auto w-full"
+                  className="sheet-screen block h-auto w-full rounded-md shadow-sm ring-1 ring-border"
                   layout={ktbLayout}
                   runs={previewModel.runs}
                 />

@@ -70,10 +70,10 @@ export const PreviewZoom = ({ ariaLabel, layout, runs }: PreviewZoomProps) => {
           // Keyboard users can scroll the wide form with the arrow keys.
           tabIndex={0} // NOSONAR: a scrollable region must be focusable (WCAG 2.1.1).
         >
-          <div className="min-w-[900px] bg-white p-2">
+          <div className="min-w-[900px] rounded-lg bg-muted/50 p-3">
             <FormSheet
               ariaLabel={ariaLabel}
-              className="block h-auto w-full"
+              className="sheet-screen block h-auto w-full rounded-md shadow-sm ring-1 ring-border"
               layout={layout}
               runs={runs}
             />

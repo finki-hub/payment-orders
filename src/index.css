@@ -187,3 +187,55 @@
     break-inside: avoid;
   }
 }
+
+/* The on-screen preview follows the site's theme; the printout (no
+   .sheet-screen) keeps the black-on-white presentation attributes. */
+@layer components {
+  .sheet-screen {
+    --sheet-paper: 0 0% 100%;
+    --sheet-line: 0 0% 62%;
+    --sheet-line-soft: 0 0% 80%;
+    --sheet-label: 0 0% 38%;
+    --sheet-title: 0 0% 12%;
+  }
+
+  [data-kb-theme="dark"] .sheet-screen {
+    --sheet-paper: 0 0% 9%;
+    --sheet-line: 0 0% 34%;
+    --sheet-line-soft: 0 0% 24%;
+    --sheet-label: 0 0% 62%;
+    --sheet-title: 0 0% 92%;
+  }
+
+  .sheet-screen .sheet-paper {
+    fill: hsl(var(--sheet-paper));
+  }
+
+  .sheet-screen .sheet-line {
+    stroke: hsl(var(--sheet-line));
+  }
+
+  .sheet-screen .sheet-line-soft {
+    stroke: hsl(var(--sheet-line-soft));
+  }
+
+  .sheet-screen .sheet-label {
+    fill: hsl(var(--sheet-label));
+  }
+
+  .sheet-screen .sheet-hint {
+    fill: hsl(var(--sheet-label) / 0.7);
+  }
+
+  .sheet-screen .sheet-title {
+    fill: hsl(var(--sheet-title));
+  }
+
+  .sheet-screen .sheet-value {
+    fill: hsl(var(--primary));
+  }
+
+  .sheet-screen .sheet-placeholder {
+    fill: hsl(var(--muted-foreground) / 0.8);
+  }
+}
