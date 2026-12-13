@@ -31,6 +31,10 @@ export const displayDeni = (deni: number): string => {
   return `${groups.join('.')},${fraction}`;
 };
 
+// Whole denars drop the ",00", for lists that should be quick to scan.
+export const shortDeni = (deni: number): string =>
+  deni % 100 === 0 ? displayDeni(deni).slice(0, -3) : displayDeni(deni);
+
 export const findChoice = (
   preset: Preset,
   choiceId: null | string,

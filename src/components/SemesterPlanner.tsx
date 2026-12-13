@@ -2,7 +2,7 @@ import type { CreditChoice } from '@/lib/credits';
 
 import { CreditInputs } from '@/components/CreditInputs';
 import { t } from '@/lib/i18n';
-import { displayDeni, type Season } from '@/lib/preset-amounts';
+import { type Season, shortDeni } from '@/lib/preset-amounts';
 
 type SemesterPlannerProps = {
   choice: CreditChoice;
@@ -69,7 +69,7 @@ export const SemesterPlanner = ({
         <span className="text-muted-foreground">{t.presets.totalPending}</span>
       ) : (
         <strong className="font-semibold">
-          {`${t.presets.total} ${displayDeni(totalDeni)} ${t.presets.currency}`}
+          {`${t.presets.total} ${shortDeni(totalDeni)} ${t.presets.currency}`}
         </strong>
       )}
     </p>

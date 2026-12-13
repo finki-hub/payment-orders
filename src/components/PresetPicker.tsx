@@ -4,10 +4,10 @@ import { SemesterPlanner } from '@/components/SemesterPlanner';
 import { Panel } from '@/components/ui/card';
 import { t } from '@/lib/i18n';
 import {
-  displayDeni,
   type PlanItem,
   type Season,
   semesterPlan,
+  shortDeni,
   variantDeni,
 } from '@/lib/preset-amounts';
 import {
@@ -22,8 +22,9 @@ import {
 import { cn } from '@/lib/utils';
 
 type Option = {
+  amount?: string;
+  detail: string;
   id: string;
-  meta: string;
   muted?: boolean;
   title: string;
 };
@@ -37,7 +38,7 @@ type PresetPickerProps = {
   selectedId: string;
 };
 
-const money = (deni: number) => `${displayDeni(deni)} ${t.presets.currency}`;
+const money = (deni: number) => `${shortDeni(deni)} ${t.presets.currency}`;
 
 // The amount a tile shows: a range when the variants differ, or a hint when
 // the student types it in.
@@ -52,7 +53,7 @@ const amountText = (preset: Preset): string => {
 
   if (amounts.length === 0) return t.presets.amountHintDefault;
 
-  return low === high ? money(low) : `${displayDeni(low)}–${money(high)}`;
+  return low === high ? money(low) : `${shortDeni(low)}–${money(high)}`;
 };
 
 const presetOption = (preset: Preset, plan: PlanItem | undefined): Option => {
@@ -60,8 +61,9 @@ const presetOption = (preset: Preset, plan: PlanItem | undefined): Option => {
 
   if (plan === undefined) {
     return {
+      amount: amountText(preset),
+      detail: owner,
       id: preset.id,
-      meta: `${owner}, ${amountText(preset)}`,
       title: presetTitle(preset),
     };
   }
@@ -70,18 +72,17 @@ const presetOption = (preset: Preset, plan: PlanItem | undefined): Option => {
     plan.deni === null ? t.presets.amountHintDefault : money(plan.deni);
 
   return {
+    amount: plan.due ? amount : t.presets.winterOnly,
+    detail: owner,
     id: preset.id,
-    meta: plan.due
-      ? `${owner}, ${amount}`
-      : `${owner}, ${t.presets.winterOnly}`,
     muted: !plan.due,
     title: presetTitle(preset),
   };
 };
 
 const BLANK_OPTION = (): Option => ({
+  detail: t.presets.blankDescription,
   id: BLANK_PRESET_ID,
-  meta: t.presets.blankDescription,
   title: t.presets.blankTitle,
 });
 
@@ -101,7 +102,10 @@ const OptionTile = ({
     )}
   >
     <input
-      aria-describedby={`preset-${option.id}-details`}
+      aria-describedby={cn(
+        `preset-${option.id}-details`,
+        option.amount !== undefined && `preset-${option.id}-amount`,
+      )}
       aria-labelledby={`preset-${option.id}-title`}
       checked={selected}
       className="sr-only"
@@ -127,9 +131,20 @@ const OptionTile = ({
         className="text-xs text-muted-foreground"
         id={`preset-${option.id}-details`}
       >
-        {option.meta}
+        {option.detail}
       </span>
     </span>
+    {option.amount === undefined ? null : (
+      <span
+        className={cn(
+          'shrink-0 text-right text-sm font-medium tabular-nums',
+          option.muted && 'max-w-28 text-xs font-normal text-muted-foreground',
+        )}
+        id={`preset-${option.id}-amount`}
+      >
+        {option.amount}
+      </span>
+    )}
   </label>
 );
 
@@ -176,7 +191,7 @@ export const PresetPicker = (props: PresetPickerProps) => {
                   totalDeni={plan.totalDeni}
                 />
               ) : null}
-              <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <div className="grid gap-1.5">
                 {options.map((option) => (
                   <OptionTile
                     key={option.id}

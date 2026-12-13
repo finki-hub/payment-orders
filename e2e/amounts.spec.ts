@@ -64,18 +64,18 @@ test.describe('amounts', () => {
     await planner.getByText('Зимски').click();
     await planner.getByLabel(CREDITS).fill('30');
     await expect(page.getByTestId('semester-total')).toHaveText(
-      'Вкупно за семестарот: 8.350,00 ден.',
+      'Вкупно за семестарот: 8.350 ден.',
     );
-    await expect(page.locator('#preset-participation-details')).toHaveText(
-      'ФИНКИ, 6.150,00 ден.',
+    await expect(page.locator('#preset-participation-amount')).toHaveText(
+      '6.150 ден.',
     );
 
     await planner.getByText('Летен').click();
     await expect(page.getByTestId('semester-total')).toHaveText(
-      'Вкупно за семестарот: 7.600,00 ден.',
+      'Вкупно за семестарот: 7.600 ден.',
     );
-    await expect(page.locator('#preset-iksa-details')).toHaveText(
-      'УКИМ, само во зимски семестар',
+    await expect(page.locator('#preset-iksa-amount')).toHaveText(
+      'само во зимски семестар',
     );
 
     // The planner and the calculator share the credits.

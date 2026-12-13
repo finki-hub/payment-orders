@@ -5,7 +5,11 @@ import { Select } from '@/components/ui/field';
 import { type CreditChoice, participationTotal } from '@/lib/credits';
 import { fieldId, hintId } from '@/lib/field-ids';
 import { format, t } from '@/lib/i18n';
-import { amountFromDeni, participationDeni } from '@/lib/preset-amounts';
+import {
+  amountFromDeni,
+  displayDeni,
+  participationDeni,
+} from '@/lib/preset-amounts';
 import { presetsData } from '@/lib/presets';
 
 type CreditCalculatorProps = {
@@ -47,14 +51,14 @@ export const CreditCalculator = ({
 
   return (
     <div
-      className="grid gap-3 rounded-lg border p-3 sm:grid-cols-[8rem_minmax(0,1fr)_9rem]"
+      className="grid gap-3 rounded-lg border p-3 grid-cols-[7rem_minmax(0,1fr)]"
       data-testid="credit-calculator"
     >
       <CreditInputs
         choice={choice}
         onChoice={onChoice}
       />
-      <div className="grid gap-1.5">
+      <div className="col-span-2 grid gap-1.5">
         <label
           className="text-sm font-medium"
           htmlFor={fieldId('instalments')}
@@ -82,13 +86,13 @@ export const CreditCalculator = ({
       </div>
       {total === null || price === undefined ? null : (
         <p
-          className="text-sm text-muted-foreground sm:col-span-3"
+          className="col-span-2 text-sm text-muted-foreground"
           id={hintId('credits')}
         >
           {format(t.editor.creditsFormula, {
             credits: choice.credits.trim(),
             price: price.price,
-            total,
+            total: displayDeni(Math.round(total * 100)),
           })}
           {instalments > 1
             ? ` ${format(t.presets.instalmentNote, { count: instalments })}`
