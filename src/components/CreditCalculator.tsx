@@ -1,121 +1,98 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { Input, Select } from '@/components/ui/field';
-import {
-  participationTotal,
-  readCreditChoice,
-  writeCreditChoice,
-} from '@/lib/credits';
+import { CreditInputs } from '@/components/CreditInputs';
+import { Select } from '@/components/ui/field';
+import { type CreditChoice, participationTotal } from '@/lib/credits';
 import { fieldId, hintId } from '@/lib/field-ids';
 import { format, t } from '@/lib/i18n';
-import { type CreditPrice, creditPriceLabel } from '@/lib/presets';
+import { amountFromDeni, participationDeni } from '@/lib/preset-amounts';
+import { presetsData } from '@/lib/presets';
 
 type CreditCalculatorProps = {
-  // The amount now on the order; an empty one is filled from the saved choice.
+  // The amount now on the order; an empty one is filled from the choice.
   amount: string;
+  choice: CreditChoice;
   onAmount: (amount: string) => void;
-  prices: readonly CreditPrice[];
+  onChoice: (choice: CreditChoice) => void;
 };
 
-const amountText = (total: number) => `${total},00`;
+const INSTALMENTS = [1, 2, 3] as const;
 
-// Fills the amount from the number of credits and the kind of study.
+// Fills the amount from the credits and kind of study, whole or as one of up
+// to three instalments.
 export const CreditCalculator = ({
   amount,
+  choice,
   onAmount,
-  prices,
+  onChoice,
 }: CreditCalculatorProps) => {
-  const [saved] = useState(readCreditChoice);
-  const [credits, setCredits] = useState(saved?.credits ?? '');
-  const [quotaId, setQuotaId] = useState(
-    prices.some((entry) => entry.id === saved?.quotaId)
-      ? (saved?.quotaId ?? '')
-      : (prices[0]?.id ?? ''),
-  );
-  const price = prices.find((entry) => entry.id === quotaId);
-  const total = participationTotal(credits, price);
+  const [instalments, setInstalments] = useState(1);
+  const deni = participationDeni(choice, instalments);
+  const firstRunRef = useRef(true);
 
-  // Opening participation again fills the amount from last time.
+  // On first appearance only an empty amount is filled, so an amount from a
+  // share link stays; after that every change of the inputs refills it.
   useEffect(() => {
-    if (total !== null && amount.trim().length === 0) {
-      onAmount(amountText(total));
-    }
-    // Only when the calculator first appears.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- Runs once on mount.
-  }, []);
+    const fill = !firstRunRef.current || amount.trim().length === 0;
 
-  const update = (nextCredits: string, nextQuotaId: string) => {
-    writeCreditChoice({ credits: nextCredits, quotaId: nextQuotaId });
+    firstRunRef.current = false;
+    if (fill && deni !== null) onAmount(amountFromDeni(deni));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Follows the inputs, not the amount.
+  }, [deni]);
 
-    const next = participationTotal(
-      nextCredits,
-      prices.find((entry) => entry.id === nextQuotaId),
-    );
-
-    if (next !== null) onAmount(amountText(next));
-  };
+  const price = presetsData.creditPrices.find(
+    (entry) => entry.id === choice.quotaId,
+  );
+  const total = participationTotal(choice.credits, price);
 
   return (
     <div
-      className="grid gap-3 rounded-lg border p-3 sm:grid-cols-[8rem_minmax(0,1fr)]"
+      className="grid gap-3 rounded-lg border p-3 sm:grid-cols-[8rem_minmax(0,1fr)_9rem]"
       data-testid="credit-calculator"
     >
+      <CreditInputs
+        choice={choice}
+        onChoice={onChoice}
+      />
       <div className="grid gap-1.5">
         <label
           className="text-sm font-medium"
-          htmlFor={fieldId('credits')}
+          htmlFor={fieldId('instalments')}
         >
-          {t.editor.credits}
-        </label>
-        <Input
-          aria-describedby={total === null ? undefined : hintId('credits')}
-          className="font-mono tabular-nums"
-          id={fieldId('credits')}
-          inputMode="numeric"
-          maxLength={3}
-          onChange={(event) => {
-            setCredits(event.target.value);
-            update(event.target.value, quotaId);
-          }}
-          placeholder="30"
-          value={credits}
-        />
-      </div>
-      <div className="grid gap-1.5">
-        <label
-          className="text-sm font-medium"
-          htmlFor={fieldId('quota')}
-        >
-          {t.editor.creditsQuota}
+          {t.presets.instalments}
         </label>
         <Select
-          id={fieldId('quota')}
+          id={fieldId('instalments')}
           onChange={(event) => {
-            setQuotaId(event.target.value);
-            update(credits, event.target.value);
+            setInstalments(Number(event.target.value));
           }}
-          value={quotaId}
+          value={String(instalments)}
         >
-          {prices.map((entry) => (
+          {INSTALMENTS.map((count) => (
             <option
-              key={entry.id}
-              value={entry.id}
+              key={count}
+              value={count}
             >
-              {creditPriceLabel(entry)}
+              {count === 1
+                ? t.presets.instalmentsWhole
+                : format(t.presets.instalmentsCount, { count })}
             </option>
           ))}
         </Select>
       </div>
       {total === null || price === undefined ? null : (
         <p
-          className="text-sm text-muted-foreground sm:col-span-2"
+          className="text-sm text-muted-foreground sm:col-span-3"
           id={hintId('credits')}
         >
           {format(t.editor.creditsFormula, {
-            credits: credits.trim(),
+            credits: choice.credits.trim(),
             price: price.price,
             total,
           })}
+          {instalments > 1
+            ? ` ${format(t.presets.instalmentNote, { count: instalments })}`
+            : null}
         </p>
       )}
     </div>

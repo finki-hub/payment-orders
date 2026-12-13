@@ -117,7 +117,23 @@ const mk = {
     blankDescription: 'Сè пополнувате сами.',
     blankTitle: 'Празен налог',
     currency: 'ден.',
+    decrease: 'Еден помалку',
+    increase: 'Еден повеќе',
+    instalmentNote:
+      'Една од {count} еднакви рати. За рати ви треба одобрена молба.',
+    instalments: 'Плаќање',
+    instalmentsCount: '{count} рати',
+    instalmentsWhole: 'Целиот износ',
+    notDue: 'не се плаќа во летен',
+    planTitle: 'Колку чини семестарот?',
+    season: 'Семестар',
+    summer: 'Летен',
     title: 'Изберете уплата',
+    total: 'Вкупно за семестарот:',
+    totalPending: 'Внесете ги кредитите за да го видите вкупниот износ.',
+    variant: 'Уплата за',
+    winter: 'Зимски',
+    winterOnly: 'само во зимски семестар',
   },
   preview: {
     ariaLabel:
@@ -180,8 +196,17 @@ export type Translations = Localized<typeof mk> & {
 type DataTranslations = {
   readonly budgetUsers: Readonly<Record<string, string>>;
   readonly creditPrices: Readonly<Record<string, string>>;
+  readonly groups: Readonly<Record<string, string>>;
   readonly presets: Readonly<
-    Record<string, { readonly amountHint?: string; readonly title: string }>
+    Record<
+      string,
+      {
+        readonly amountHint?: string;
+        readonly choices?: Readonly<Record<string, string>>;
+        readonly perItem?: string;
+        readonly title: string;
+      }
+    >
   >;
   readonly revenueCodes: Readonly<Record<string, string>>;
 };

@@ -1,6 +1,7 @@
 import { PrinterIcon } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
+import { AmountTools } from '@/components/AmountTools';
 import { EbankingPanel } from '@/components/EbankingPanel';
 import { Footer } from '@/components/Footer';
 import { FormSheet } from '@/components/FormSheet';
@@ -15,7 +16,8 @@ import { SharePanel } from '@/components/SharePanel';
 import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
 import { useAdvancedMode } from '@/hooks/use-advanced-mode';
-import { useLanguage } from '@/hooks/use-language';
+import { usePlanner } from '@/hooks/use-credit-choice';
+import { useLanguage, usePageMetadata } from '@/hooks/use-language';
 import { useOrderModels } from '@/hooks/use-order-models';
 import { useOrderState } from '@/hooks/use-order-state';
 import { usePreviewLinks } from '@/hooks/use-preview-links';
@@ -27,7 +29,6 @@ import { editorLabel } from '@/lib/forms/ktb-fields';
 import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
 import { previewAriaLabel } from '@/lib/order-summary';
-import { updatePageMetadata } from '@/lib/page-metadata';
 import { findPreset, presetAmountHint, presetsData } from '@/lib/presets';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
@@ -37,19 +38,15 @@ const App = () => {
   const { order, presetId } = state;
   const [announcement, setAnnouncement] = useState('');
   const [shareDescription, setShareDescription] = useState(false);
-  const { advanced, advancedForced, base, revealField, setAdvanced } =
+  const { advanced, advancedForced, base, revealField, setAdvanced, view } =
     useAdvancedMode(presetId);
   const printSheet = usePrintTracking(presetId);
 
   const preset = findPreset(presetId);
-  const { editableFields, focusedField, previewRef } = usePreviewLinks(
-    advanced,
-    base,
-  );
+  const planner = usePlanner();
+  const { editableFields, focusedField, previewRef } = usePreviewLinks(view);
 
-  useEffect(() => {
-    updatePageMetadata(language, presetId, document);
-  }, [language, presetId]);
+  usePageMetadata(language, presetId);
   const { previewModel, printModel, values, warnings, warningsByField } =
     useOrderModels(order, language);
 
@@ -114,6 +111,7 @@ const App = () => {
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1">
             <PresetPicker
+              {...planner}
               onSelect={state.selectPreset}
               selectedId={presetId}
             />
@@ -121,10 +119,15 @@ const App = () => {
               advanced={advanced}
               advancedForced={advancedForced}
               amountHint={(preset && presetAmountHint(preset)) ?? null}
-              base={base}
-              creditPrices={
-                preset?.creditCalculator ? presetsData.creditPrices : null
+              amountTools={
+                <AmountTools
+                  amount={order.amount}
+                  {...planner}
+                  onChange={state.updateField}
+                  preset={preset}
+                />
               }
+              base={base}
               onAdvancedChange={setAdvanced}
               onChange={state.updateField}
               onClearPayer={state.forgetPayer}
@@ -135,6 +138,7 @@ const App = () => {
               suggestedPurposeCode={
                 preset ? presetsData.defaults.purposeCode : null
               }
+              view={view}
               warnings={warningsByField}
             />
           </div>

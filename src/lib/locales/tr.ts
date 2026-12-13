@@ -21,26 +21,79 @@ export const tr: Translations = {
     budgetUsers: { finki: 'FINKI', ukim: 'UKIM (Rektörlük)' },
     creditPrices: {
       cofinanced: 'Ortak finansman',
+      masters: 'Yüksek lisans',
       ssp: 'Programlama meslek yüksekokulu',
       state: 'Devlet kontenjanı',
+    },
+    groups: {
+      documents: 'Belgeler',
+      exams: 'Sınavlar',
+      other: 'Diğer',
+      semester: 'Dönem kaydı',
+      studies: 'Öğrenim durumu ve değişiklikler',
     },
     presets: {
       'e-enrollment': {
         title: 'Elektronik dönem kaydı ve onayı',
       },
       'e-ukim': { title: 'E-UKIM' },
-      'graduation-documents': {
-        amountHint: 'Tutar FINKI ücret listesinde yer alır.',
-        title: 'Mezuniyet belgeleri',
+      'exam-annulment': {
+        perItem: 'Sınav sayısı',
+        title: 'Sınav iptali veya tekrarı',
       },
+      'graduation-documents': { title: 'Mezuniyet belgeleri' },
       iksa: { title: 'IKSA' },
-      'other-finki': { title: 'FINKI’ye diğer ödeme' },
+      index: {
+        choices: {
+          duplicate: 'Kopya karne',
+          extension: 'Ek karne',
+        },
+        title: 'Öğrenci karnesi (indeks)',
+      },
+      'late-enrollment': {
+        choices: {
+          enrollment: 'Geç kayıt',
+          payment: 'Dönemin geç ödenmesi',
+        },
+        title: 'Geç dönem kaydı veya ödemesi',
+      },
+      'late-exam-registration': {
+        perItem: 'Sınav sayısı',
+        title: 'Geç sınav kaydı',
+      },
+      'other-finki': {
+        choices: {
+          'administrative-semester': 'İdari dönem kaydı',
+          'committee-exam': 'Komisyon önünde sınav',
+          custom: 'Kendiniz girin',
+          'elective-change': 'Seçmeli ders değişikliği',
+          'name-change': 'Belgede ad değişikliği',
+          'thesis-topic': 'Bitirme tezi konusu değişikliği',
+          withdrawal: 'Kayıt sildirme',
+        },
+        title: 'FINKI’ye diğer ödeme',
+      },
       participation: {
         amountHint:
           'Kredilerinize göre hesaplanır. Kendiniz de yazabilirsiniz.',
         title: 'Katkı payı',
       },
+      'program-change': {
+        choices: {
+          newer: 'Daha yeni akreditasyona',
+          same: 'Aynı akreditasyon içinde',
+        },
+        perItem: 'Tanınan sınav sayısı',
+        title: 'Program değişikliği',
+      },
       'program-specifics': { title: 'Öğretim programı özel giderleri' },
+      'study-freeze': {
+        choices: {
+          freeze: 'Dondurma',
+          resume: 'Dondurmadan sonra devam',
+        },
+        title: 'Kayıt dondurma',
+      },
     },
     revenueCodes: {
       '723011': 'Mezuniyet belgeleri',
@@ -151,7 +204,23 @@ export const tr: Translations = {
     blankDescription: 'Her şeyi kendiniz doldurursunuz.',
     blankTitle: 'Boş ödeme emri',
     currency: 'den.',
+    decrease: 'Bir azalt',
+    increase: 'Bir artır',
+    instalmentNote:
+      '{count} eşit taksitten biri. Taksitler için onaylanmış bir dilekçe gerekir.',
+    instalments: 'Ödeme',
+    instalmentsCount: '{count} taksit',
+    instalmentsWhole: 'Tamamı',
+    notDue: 'baharda ödenmez',
+    planTitle: 'Dönem ne kadar tutuyor?',
+    season: 'Dönem',
+    summer: 'Bahar',
     title: 'Bir ödeme seçin',
+    total: 'Dönem toplamı:',
+    totalPending: 'Toplamı görmek için kredilerinizi girin.',
+    variant: 'Ödeme türü',
+    winter: 'Güz',
+    winterOnly: 'yalnızca güz döneminde',
   },
   preview: {
     ariaLabel:

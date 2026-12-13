@@ -78,6 +78,7 @@ describe('finki-presets.json schema', () => {
       ['Државна квота', 205],
       ['Кофинансирање', 410],
       ['Стручни студии за програмирање', 615],
+      ['Магистерски студии', 1_845],
     ]);
   });
 
@@ -94,10 +95,14 @@ describe('finki-presets.json schema', () => {
       'account',
       'amount',
       'amountHint',
+      'choices',
       'creditCalculator',
       'description',
+      'group',
       'id',
       'needsVerification',
+      'perItem',
+      'perSemester',
       'revenueCode',
       'source',
       'title',
@@ -134,6 +139,45 @@ describe('finki-presets.json schema', () => {
     }
 
     expect(ids.has('blank')).toBe(false);
+  });
+
+  it('puts every preset in a known group', () => {
+    const groups = new Set(presetsData.groups.map((group) => group.id));
+
+    expect(groups.size).toBe(presetsData.groups.length);
+    for (const preset of presetsData.presets) {
+      expect(groups.has(preset.group)).toBe(true);
+    }
+  });
+
+  it('has variants whose first one is the preset default', () => {
+    for (const preset of presetsData.presets) {
+      const [first] = preset.choices ?? [];
+
+      if (first) {
+        expect(first.amount).toBe(preset.amount);
+        expect(first.description).toBe(preset.description);
+      }
+
+      const choices = preset.choices ?? [];
+
+      for (const choice of choices) {
+        expect(choice.label.length).toBeGreaterThan(0);
+        if (choice.amount !== null) {
+          expect(parseAmount(choice.amount)).toMatchObject({ ok: true });
+        }
+        if (choice.description !== null) {
+          expect(charCount(choice.description)).toBeLessThanOrEqual(140);
+        }
+      }
+
+      if (!first && preset.perItem) {
+        expect(parseAmount(preset.amount ?? '')).toMatchObject({
+          deni: preset.perItem.amount * preset.perItem.default * 100,
+          ok: true,
+        });
+      }
+    }
   });
 });
 

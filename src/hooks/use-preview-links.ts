@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { focusField } from '@/lib/focus-field';
-import { isVisibleField } from '@/lib/forms/ktb-fields';
+import { type EditorView, isVisibleField } from '@/lib/forms/ktb-fields';
 import {
   isKtbFieldId,
   KTB_FIELD_IDS,
   type KtbFieldId,
-  type KtbOrder,
 } from '@/lib/forms/ktb-order';
 
 const FIELD_ID = /^field-(?<id>[A-Za-z]+)$/u;
@@ -52,15 +51,13 @@ const useFocusedField = (): KtbFieldId | null => {
 // Links the preview to the editor: the focused field's box lights up, and
 // clicking a box of a field on screen jumps to it. The click is a mouse
 // shortcut only: keyboard users already move through the form itself.
-export const usePreviewLinks = (advanced: boolean, base: KtbOrder) => {
+export const usePreviewLinks = (view: EditorView) => {
   const previewRef = useRef<HTMLDivElement>(null);
   const focusedField = useFocusedField();
   const editableFields = useMemo(
     () =>
-      new Set<string>(
-        KTB_FIELD_IDS.filter((id) => isVisibleField(id, advanced, base)),
-      ),
-    [advanced, base],
+      new Set<string>(KTB_FIELD_IDS.filter((id) => isVisibleField(id, view))),
+    [view.advanced, view.amountVaries, view.base],
   );
 
   useEffect(() => {

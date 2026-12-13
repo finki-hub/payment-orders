@@ -1,6 +1,6 @@
 {
-  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known.",
-  "updated": "2026-12-09",
+  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known. Groups sort the presets in the picker. perSemester marks the payments due every semester (or only in winter) for the semester planner. choices offer fixed variants (amount and description); perItem multiplies a fee by a count; amount and description are the first choice (and one item).",
+  "updated": "2026-12-13",
   "defaults": {
     "payeeName": "Трезор на Министерството за финансии",
     "payeeAccount": "100000000063095",
@@ -10,8 +10,14 @@
     "collectionAccount": null
   },
   "budgetUserAccounts": {
-    "finki": { "label": "ФИНКИ", "number": "160016170078813" },
-    "ukim": { "label": "УКИМ (Ректорат)", "number": "160010368978818" }
+    "finki": {
+      "label": "ФИНКИ",
+      "number": "160016170078813"
+    },
+    "ukim": {
+      "label": "УКИМ (Ректорат)",
+      "number": "160010368978818"
+    }
   },
   "revenueCodes": {
     "723011": "Документи по дипломирање",
@@ -20,41 +26,28 @@
     "723019": "Е-УКИМ, запишување семестар и друго"
   },
   "creditPrices": [
-    { "id": "state", "label": "Државна квота", "price": 205 },
-    { "id": "cofinanced", "label": "Кофинансирање", "price": 410 },
-    { "id": "ssp", "label": "Стручни студии за програмирање", "price": 615 }
+    {
+      "id": "state",
+      "label": "Државна квота",
+      "price": 205
+    },
+    {
+      "id": "cofinanced",
+      "label": "Кофинансирање",
+      "price": 410
+    },
+    {
+      "id": "ssp",
+      "label": "Стручни студии за програмирање",
+      "price": 615
+    },
+    {
+      "id": "masters",
+      "label": "Магистерски студии",
+      "price": 1845
+    }
   ],
   "presets": [
-    {
-      "id": "iksa",
-      "title": "ИКСА",
-      "account": "ukim",
-      "revenueCode": "723012",
-      "amount": "750,00",
-      "description": "Одлука на УКИМ за ИКСА, ФИНКИ",
-      "needsVerification": false,
-      "source": "FINKI slip finki-uplatnica-pp50-750-ukim_0.png (2026-08); amount and code also confirmed by Филолошки and Медицински факултет instructions"
-    },
-    {
-      "id": "e-ukim",
-      "title": "Е-УКИМ",
-      "account": "ukim",
-      "revenueCode": "723019",
-      "amount": "350,00",
-      "description": "Е-УКИМ",
-      "needsVerification": false,
-      "source": "FINKI slip e-ukim.png (2026-08); amount 350 den. on FINKI's fee page (item 24); code 723019 per maintainer"
-    },
-    {
-      "id": "e-enrollment",
-      "title": "Електронско запишување и заверување на семестар",
-      "account": "ukim",
-      "revenueCode": "723019",
-      "amount": "100,00",
-      "description": "Електронско заверување и запишување на семестар",
-      "needsVerification": false,
-      "source": "Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. Confirmed by the maintainer (Dec 2026)."
-    },
     {
       "id": "participation",
       "title": "Партиципација",
@@ -65,7 +58,45 @@
       "creditCalculator": true,
       "description": "Партиципација",
       "needsVerification": false,
-      "source": "FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer"
+      "source": "FINKI slip finki-uplatnica-pp50.png (2025-12) had blank amount, code and description; code 723012 per maintainer",
+      "group": "semester",
+      "perSemester": "every"
+    },
+    {
+      "id": "iksa",
+      "title": "ИКСА",
+      "account": "ukim",
+      "revenueCode": "723012",
+      "amount": "750,00",
+      "description": "Одлука на УКИМ за ИКСА, ФИНКИ",
+      "needsVerification": false,
+      "source": "FINKI slip finki-uplatnica-pp50-750-ukim_0.png (2026-08); amount and code also confirmed by Филолошки and Медицински факултет instructions",
+      "group": "semester",
+      "perSemester": "winter"
+    },
+    {
+      "id": "e-ukim",
+      "title": "Е-УКИМ",
+      "account": "ukim",
+      "revenueCode": "723019",
+      "amount": "350,00",
+      "description": "Е-УКИМ",
+      "needsVerification": false,
+      "source": "FINKI slip e-ukim.png (2026-08); amount 350 den. on FINKI's fee page (item 24); code 723019 per maintainer",
+      "group": "semester",
+      "perSemester": "every"
+    },
+    {
+      "id": "e-enrollment",
+      "title": "Електронско запишување и заверување на семестар",
+      "account": "ukim",
+      "revenueCode": "723019",
+      "amount": "100,00",
+      "description": "Електронско заверување и запишување на семестар",
+      "needsVerification": false,
+      "source": "Slip from oldsite.finki.ukim.mk; FINKI's current fee page counts e-enrollment under Е-УКИМ, so confirm this payment still exists and costs 100 den. Confirmed by the maintainer (Dec 2026).",
+      "group": "semester",
+      "perSemester": "every"
     },
     {
       "id": "program-specifics",
@@ -75,18 +106,157 @@
       "amount": "1000,00",
       "description": "Трошоци од специфика на студиската програма",
       "needsVerification": false,
-      "source": "FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount. Confirmed by the maintainer (Dec 2026)."
+      "source": "FINKI slip trosoci_za_specifika_na_studiska_programa_0.jpg (2026-08, which used 723012); 723014 per maintainer; confirm amount. Confirmed by the maintainer (Dec 2026).",
+      "group": "semester",
+      "perSemester": "every"
+    },
+    {
+      "id": "late-enrollment",
+      "group": "semester",
+      "title": "Задоцнето запишување или плаќање на семестар",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "1500,00",
+      "description": "Казна за задоцнето запишување на семестар",
+      "choices": [
+        {
+          "id": "enrollment",
+          "label": "Задоцнето запишување",
+          "amount": "1500,00",
+          "description": "Казна за задоцнето запишување на семестар"
+        },
+        {
+          "id": "payment",
+          "label": "Задоцнето плаќање на семестарот",
+          "amount": "1500,00",
+          "description": "Казна за задоцнето плаќање на семестар"
+        }
+      ],
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 2, ред. 2."
+    },
+    {
+      "id": "late-exam-registration",
+      "group": "exams",
+      "title": "Задоцнето пријавување испит",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "1000,00",
+      "description": "Задоцнето пријавување на испит",
+      "perItem": {
+        "label": "Број на испити",
+        "amount": 1000,
+        "default": 1
+      },
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 2, ред. 8: 1.000 den. per exam."
+    },
+    {
+      "id": "exam-annulment",
+      "group": "exams",
+      "title": "Поништување или повторување испит",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "2000,00",
+      "description": "Поништување на испит",
+      "perItem": {
+        "label": "Број на испити",
+        "amount": 2000,
+        "default": 1
+      },
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 2, ред. 10: 2.000 den. per exam, within 4 months."
+    },
+    {
+      "id": "study-freeze",
+      "group": "studies",
+      "title": "Мирување на студиите",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "2000,00",
+      "description": "Мирување на студиите",
+      "choices": [
+        {
+          "id": "freeze",
+          "label": "Мирување",
+          "amount": "2000,00",
+          "description": "Мирување на студиите"
+        },
+        {
+          "id": "resume",
+          "label": "Продолжување по мирување",
+          "amount": "2000,00",
+          "description": "Продолжување на студиите по мирување"
+        }
+      ],
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 4, ред. 1 и 2."
+    },
+    {
+      "id": "program-change",
+      "group": "studies",
+      "title": "Промена на студиска програма",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "2000,00",
+      "description": "Промена на студиска програма",
+      "choices": [
+        {
+          "id": "same",
+          "label": "Од иста акредитација",
+          "amount": "2000,00",
+          "description": "Промена на студиска програма"
+        },
+        {
+          "id": "newer",
+          "label": "Од понова акредитација",
+          "amount": "3000,00",
+          "description": "Промена на студиска програма од понова акредитација"
+        }
+      ],
+      "perItem": {
+        "label": "Број на признаени испити",
+        "amount": 200,
+        "default": 0
+      },
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 2, ред. 11-13: 2.000 or 3.000 den. plus 200 den. per recognised exam."
     },
     {
       "id": "graduation-documents",
       "title": "Документи по дипломирање",
       "account": "finki",
       "revenueCode": "723011",
-      "amount": null,
-      "amountHint": "Износот е во ценовникот на ФИНКИ.",
-      "description": null,
+      "amount": "6200,00",
+      "description": "Пакет документи за дипломирање",
       "needsVerification": false,
-      "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student. Confirmed by the maintainer (Dec 2026)."
+      "source": "Revenue code per maintainer; no slip exists yet, so the description and amount are left to the student. Confirmed by the maintainer (Dec 2026). Amount 6.200 den. from FINKI's price list (Чл. 5, ред. 27) and the FAQ (Dec 2026).",
+      "group": "documents"
+    },
+    {
+      "id": "index",
+      "group": "documents",
+      "title": "Индекс",
+      "account": "finki",
+      "revenueCode": "723019",
+      "amount": "300,00",
+      "description": "Индекс-продолжение",
+      "choices": [
+        {
+          "id": "extension",
+          "label": "Индекс-продолжение",
+          "amount": "300,00",
+          "description": "Индекс-продолжение"
+        },
+        {
+          "id": "duplicate",
+          "label": "Дупликат индекс",
+          "amount": "1500,00",
+          "description": "Дупликат индекс"
+        }
+      ],
+      "needsVerification": false,
+      "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 5, ред. 2 и 3."
     },
     {
       "id": "other-finki",
@@ -96,7 +266,74 @@
       "amount": null,
       "description": null,
       "needsVerification": false,
-      "source": "Per maintainer: everything else goes to 723019 on FINKI's account"
+      "source": "Per maintainer: everything else goes to 723019 on FINKI's account; the listed variants come from FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else).",
+      "group": "other",
+      "choices": [
+        {
+          "id": "custom",
+          "label": "Внесете сами",
+          "amount": null,
+          "description": null
+        },
+        {
+          "id": "withdrawal",
+          "label": "Испишување",
+          "amount": "3000,00",
+          "description": "Испишување"
+        },
+        {
+          "id": "elective-change",
+          "label": "Промена на изборен предмет",
+          "amount": "1500,00",
+          "description": "Промена на изборен предмет"
+        },
+        {
+          "id": "committee-exam",
+          "label": "Комисиско полагање испит",
+          "amount": "2000,00",
+          "description": "Комисиско полагање испит"
+        },
+        {
+          "id": "administrative-semester",
+          "label": "Административно запишување семестар",
+          "amount": "1000,00",
+          "description": "Административно запишување семестар"
+        },
+        {
+          "id": "thesis-topic",
+          "label": "Промена на тема на дипломска работа",
+          "amount": "1000,00",
+          "description": "Промена на тема на дипломска работа"
+        },
+        {
+          "id": "name-change",
+          "label": "Промена на лично име во документ",
+          "amount": "100,00",
+          "description": "Промена на лично име во документ"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "semester",
+      "title": "Запишување семестар"
+    },
+    {
+      "id": "exams",
+      "title": "Испити"
+    },
+    {
+      "id": "studies",
+      "title": "Статус и промени на студиите"
+    },
+    {
+      "id": "documents",
+      "title": "Документи"
+    },
+    {
+      "id": "other",
+      "title": "Друго"
     }
   ]
 }

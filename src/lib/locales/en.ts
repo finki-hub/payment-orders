@@ -21,25 +21,78 @@ export const en: Translations = {
     budgetUsers: { finki: 'FCSE', ukim: 'UKIM (Rectorate)' },
     creditPrices: {
       cofinanced: 'Co-financing',
+      masters: "Master's studies",
       ssp: 'Professional studies in programming',
       state: 'State quota',
+    },
+    groups: {
+      documents: 'Documents',
+      exams: 'Exams',
+      other: 'Other',
+      semester: 'Semester enrolment',
+      studies: 'Study status and changes',
     },
     presets: {
       'e-enrollment': {
         title: 'Electronic semester enrolment and certification',
       },
       'e-ukim': { title: 'E-UKIM' },
-      'graduation-documents': {
-        amountHint: 'The amount is in the FCSE price list.',
-        title: 'Graduation documents',
+      'exam-annulment': {
+        perItem: 'Number of exams',
+        title: 'Exam annulment or retake',
       },
+      'graduation-documents': { title: 'Graduation documents' },
       iksa: { title: 'IKSA' },
-      'other-finki': { title: 'Other payment to FCSE' },
+      index: {
+        choices: {
+          duplicate: 'Duplicate',
+          extension: 'Extension book',
+        },
+        title: 'Student record book (index)',
+      },
+      'late-enrollment': {
+        choices: {
+          enrollment: 'Late enrolment',
+          payment: 'Late payment of the semester',
+        },
+        title: 'Late semester enrolment or payment',
+      },
+      'late-exam-registration': {
+        perItem: 'Number of exams',
+        title: 'Late exam registration',
+      },
+      'other-finki': {
+        choices: {
+          'administrative-semester': 'Administrative semester enrolment',
+          'committee-exam': 'Exam before a committee',
+          custom: 'Enter it yourself',
+          'elective-change': 'Change of an elective course',
+          'name-change': 'Name change on a document',
+          'thesis-topic': 'Change of thesis topic',
+          withdrawal: 'Withdrawal from studies',
+        },
+        title: 'Other payment to FCSE',
+      },
       participation: {
         amountHint: 'Worked out from your credits. You can also type it in.',
         title: 'Participation',
       },
+      'program-change': {
+        choices: {
+          newer: 'To a newer accreditation',
+          same: 'Within the same accreditation',
+        },
+        perItem: 'Number of recognised exams',
+        title: 'Change of study programme',
+      },
       'program-specifics': { title: 'Study programme specifics' },
+      'study-freeze': {
+        choices: {
+          freeze: 'Freezing',
+          resume: 'Resuming after a freeze',
+        },
+        title: 'Freezing studies',
+      },
     },
     revenueCodes: {
       '723011': 'Graduation documents',
@@ -151,7 +204,23 @@ export const en: Translations = {
     blankDescription: 'You fill in everything.',
     blankTitle: 'Blank order',
     currency: 'MKD',
+    decrease: 'One fewer',
+    increase: 'One more',
+    instalmentNote:
+      'One of {count} equal instalments. Instalments need an approved request.',
+    instalments: 'Paying',
+    instalmentsCount: '{count} instalments',
+    instalmentsWhole: 'In full',
+    notDue: 'not paid in summer',
+    planTitle: 'What does the semester cost?',
+    season: 'Semester',
+    summer: 'Summer',
     title: 'Choose a payment',
+    total: 'Semester total:',
+    totalPending: 'Enter your credits to see the total.',
+    variant: 'Payment for',
+    winter: 'Winter',
+    winterOnly: 'winter semester only',
   },
   preview: {
     ariaLabel:

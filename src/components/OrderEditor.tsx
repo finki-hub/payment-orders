@@ -3,11 +3,10 @@ import {
   RotateCcwIcon,
   TriangleAlertIcon,
 } from 'lucide-react';
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 import type { KtbFieldId, KtbOrder } from '@/lib/forms/ktb-order';
 
-import { CreditCalculator } from '@/components/CreditCalculator';
 import { PurposeCodeCombobox } from '@/components/PurposeCodeCombobox';
 import { Button } from '@/components/ui/button';
 import { Panel, PanelTitle } from '@/components/ui/card';
@@ -24,16 +23,12 @@ import {
   type EditorField,
   editorLabel,
   type EditorSection,
+  type EditorView,
   PAYMENT_SYSTEMS,
   visibleEditorSections,
 } from '@/lib/forms/ktb-fields';
 import { format, t } from '@/lib/i18n';
-import {
-  budgetUserLabel,
-  type CreditPrice,
-  presetsData,
-  revenueCodeLabel,
-} from '@/lib/presets';
+import { budgetUserLabel, presetsData, revenueCodeLabel } from '@/lib/presets';
 import { cn } from '@/lib/utils';
 import {
   DESCRIPTION_MAX_LENGTH,
@@ -48,9 +43,10 @@ type OrderEditorProps = {
   // Advanced mode is forced on (blank КТБ), so the switch is hidden.
   advancedForced: boolean;
   amountHint: null | string;
+  // Shown above the amount: the participation calculator or a preset's
+  // variants, or null.
+  amountTools: ReactNode;
   base: KtbOrder;
-  // Price per credit for the participation calculator, or null to hide it.
-  creditPrices: null | readonly CreditPrice[];
   onAdvancedChange: (advanced: boolean) => void;
   onChange: (id: KtbFieldId, value: string) => void;
   onClearPayer: () => void;
@@ -59,6 +55,7 @@ type OrderEditorProps = {
   order: KtbOrder;
   remember: boolean;
   suggestedPurposeCode: null | string;
+  view: EditorView;
   warnings: ReadonlyMap<KtbFieldId, readonly string[]>;
 };
 
@@ -367,15 +364,7 @@ const SectionBody = ({
 
       return (
         <Fragment key={field.id}>
-          {field.id === 'amount' && props.creditPrices ? (
-            <CreditCalculator
-              amount={props.order.amount}
-              onAmount={(amount) => {
-                props.onChange('amount', amount);
-              }}
-              prices={props.creditPrices}
-            />
-          ) : null}
+          {field.id === 'amount' ? props.amountTools : null}
           <Field
             hint={hint.length > 0 ? hint : undefined}
             id={field.id}
@@ -432,7 +421,7 @@ export const OrderEditor = (props: OrderEditorProps) => (
       </p>
     )}
     <div className="grid gap-6">
-      {visibleEditorSections(props.advanced, props.base).map((section) =>
+      {visibleEditorSections(props.view).map((section) =>
         section.collapsible ? (
           <details
             className="group rounded-lg border"

@@ -1,0 +1,108 @@
+import { expect } from '@playwright/test';
+
+import {
+  amountInput,
+  chooseRadio,
+  fieldText,
+  openPage,
+  test,
+} from './fixtures';
+
+const CREDITS = 'Број на кредити';
+const QUOTA = 'Студирате во';
+
+test.describe('amounts', () => {
+  test('participation is calculated from the credits', async ({ page }) => {
+    await openPage(page, '/?preset=participation');
+    const calculator = page.getByTestId('credit-calculator');
+
+    await calculator.getByLabel(CREDITS).fill('30');
+    await expect(amountInput(page)).toHaveValue('6150,00');
+    expect(await fieldText(page, 'amount')).toBe('MKD**6150,00');
+
+    await calculator.getByLabel(QUOTA).selectOption({
+      label: 'Кофинансирање',
+    });
+    await expect(amountInput(page)).toHaveValue('12300,00');
+    await calculator.getByLabel(QUOTA).selectOption({
+      label: 'Стручни студии за програмирање',
+    });
+    await expect(amountInput(page)).toHaveValue('18450,00');
+    await expect(calculator).toContainText('30 × 615 ден.');
+
+    await calculator.getByLabel('Плаќање').selectOption({ label: '3 рати' });
+    await expect(amountInput(page)).toHaveValue('6150,00');
+    await expect(calculator).toContainText('Една од 3 еднакви рати');
+
+    // Other presets have no calculator.
+    await chooseRadio(page, 'ИКСА');
+    await expect(calculator).toHaveCount(0);
+  });
+
+  test('the calculator remembers the credits and kind of study', async ({
+    page,
+  }) => {
+    await openPage(page, '/?preset=participation');
+    const calculator = page.getByTestId('credit-calculator');
+
+    await calculator.getByLabel(CREDITS).fill('24');
+    await calculator.getByLabel(QUOTA).selectOption({
+      label: 'Кофинансирање',
+    });
+    await chooseRadio(page, 'ИКСА');
+    await chooseRadio(page, 'Партиципација');
+
+    await expect(calculator.getByLabel(CREDITS)).toHaveValue('24');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
+    await expect(amountInput(page)).toHaveValue('9840,00');
+  });
+
+  test('the semester planner adds up the semester', async ({ page }) => {
+    await openPage(page);
+    const planner = page.getByTestId('semester-planner');
+
+    await planner.getByText('Зимски').click();
+    await planner.getByLabel(CREDITS).fill('30');
+    await expect(page.getByTestId('semester-total')).toHaveText(
+      'Вкупно за семестарот: 8.350,00 ден.',
+    );
+    await expect(page.locator('#preset-participation-details')).toHaveText(
+      'ФИНКИ, 6.150,00 ден.',
+    );
+
+    await planner.getByText('Летен').click();
+    await expect(page.getByTestId('semester-total')).toHaveText(
+      'Вкупно за семестарот: 7.600,00 ден.',
+    );
+    await expect(page.locator('#preset-iksa-details')).toHaveText(
+      'УКИМ, само во зимски семестар',
+    );
+
+    // The planner and the calculator share the credits.
+    await chooseRadio(page, 'Партиципација');
+    await expect(amountInput(page)).toHaveValue('6150,00');
+    await planner.getByLabel(CREDITS).fill('36');
+    await expect(amountInput(page)).toHaveValue('7380,00');
+  });
+
+  test.describe('in simple mode', () => {
+    test.use({ advanced: false });
+
+    test('a count and a variant fill the amount and description', async ({
+      page,
+    }) => {
+      await openPage(page, '/program-change/');
+      await page.getByRole('button', { name: 'Еден повеќе' }).click();
+      await page.getByRole('button', { name: 'Еден повеќе' }).click();
+      await expect(amountInput(page)).toHaveValue('2400,00');
+
+      await page.getByLabel('Уплата за').selectOption({
+        label: 'Од понова акредитација',
+      });
+      await expect(amountInput(page)).toHaveValue('3400,00');
+      expect(await fieldText(page, 'description', ' ')).toBe(
+        'Промена на студиска програма од понова акредитација',
+      );
+    });
+  });
+});

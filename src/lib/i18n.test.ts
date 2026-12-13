@@ -29,10 +29,20 @@ describe('translations', () => {
       );
 
       for (const preset of presetsData.presets) {
-        expect(t.data?.presets[preset.id]?.amountHint === undefined).toBe(
+        const names = t.data?.presets[preset.id];
+
+        expect(names?.amountHint === undefined).toBe(
           preset.amountHint === undefined,
         );
+        expect(Object.keys(names?.choices ?? {}).toSorted(byText)).toEqual(
+          (preset.choices ?? []).map((choice) => choice.id).toSorted(byText),
+        );
+        expect(names?.perItem === undefined).toBe(preset.perItem === undefined);
       }
+
+      expect(Object.keys(t.data?.groups ?? {}).toSorted(byText)).toEqual(
+        presetsData.groups.map((group) => group.id).toSorted(byText),
+      );
 
       expect(Object.keys(t.data?.budgetUsers ?? {}).toSorted(byText)).toEqual(
         Object.keys(presetsData.budgetUserAccounts).toSorted(byText),

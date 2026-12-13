@@ -21,26 +21,79 @@ export const sq: Translations = {
     budgetUsers: { finki: 'FINKI', ukim: 'UKIM (Rektorati)' },
     creditPrices: {
       cofinanced: 'Bashkëfinancim',
+      masters: 'Studime master',
       ssp: 'Studime profesionale për programim',
       state: 'Kuota shtetërore',
+    },
+    groups: {
+      documents: 'Dokumentet',
+      exams: 'Provimet',
+      other: 'Të tjera',
+      semester: 'Regjistrimi i semestrit',
+      studies: 'Statusi dhe ndryshimet e studimeve',
     },
     presets: {
       'e-enrollment': {
         title: 'Regjistrimi dhe vërtetimi elektronik i semestrit',
       },
       'e-ukim': { title: 'E-UKIM' },
-      'graduation-documents': {
-        amountHint: 'Shuma është në listën e çmimeve të FINKI-t.',
-        title: 'Dokumentet pas diplomimit',
+      'exam-annulment': {
+        perItem: 'Numri i provimeve',
+        title: 'Anulim ose përsëritje e provimit',
       },
+      'graduation-documents': { title: 'Dokumentet pas diplomimit' },
       iksa: { title: 'IKSA' },
-      'other-finki': { title: 'Pagesë tjetër për FINKI-n' },
+      index: {
+        choices: {
+          duplicate: 'Dublikatë',
+          extension: 'Indeks vazhdim',
+        },
+        title: 'Indeksi',
+      },
+      'late-enrollment': {
+        choices: {
+          enrollment: 'Regjistrim i vonuar',
+          payment: 'Pagesë e vonuar e semestrit',
+        },
+        title: 'Regjistrim ose pagesë e vonuar e semestrit',
+      },
+      'late-exam-registration': {
+        perItem: 'Numri i provimeve',
+        title: 'Paraqitje e vonuar e provimit',
+      },
+      'other-finki': {
+        choices: {
+          'administrative-semester': 'Regjistrim administrativ i semestrit',
+          'committee-exam': 'Provim para komisionit',
+          custom: 'Shkruaje vetë',
+          'elective-change': 'Ndryshim i lëndës zgjedhore',
+          'name-change': 'Ndryshim i emrit në dokument',
+          'thesis-topic': 'Ndryshim i temës së diplomës',
+          withdrawal: 'Çregjistrim nga studimet',
+        },
+        title: 'Pagesë tjetër për FINKI-n',
+      },
       participation: {
         amountHint:
           'Llogaritet nga kreditet e tua. Mund ta shkruash edhe vetë.',
         title: 'Participimi',
       },
+      'program-change': {
+        choices: {
+          newer: 'Në akreditim më të ri',
+          same: 'Brenda të njëjtit akreditim',
+        },
+        perItem: 'Numri i provimeve të njohura',
+        title: 'Ndryshim i programit të studimit',
+      },
       'program-specifics': { title: 'Specifikat e programit të studimit' },
+      'study-freeze': {
+        choices: {
+          freeze: 'Pezullim',
+          resume: 'Vazhdim pas pezullimit',
+        },
+        title: 'Pezullimi i studimeve',
+      },
     },
     revenueCodes: {
       '723011': 'Dokumentet pas diplomimit',
@@ -152,7 +205,23 @@ export const sq: Translations = {
     blankDescription: 'Gjithçka e plotëson vetë.',
     blankTitle: 'Urdhëresë bosh',
     currency: 'den.',
+    decrease: 'Një më pak',
+    increase: 'Një më shumë',
+    instalmentNote:
+      'Një nga {count} këste të barabarta. Këstet kërkojnë kërkesë të miratuar.',
+    instalments: 'Pagesa',
+    instalmentsCount: '{count} këste',
+    instalmentsWhole: 'E plotë',
+    notDue: 'nuk paguhet në verë',
+    planTitle: 'Sa kushton semestri?',
+    season: 'Semestri',
+    summer: 'Veror',
     title: 'Zgjidh pagesën',
+    total: 'Gjithsej për semestrin:',
+    totalPending: 'Shkruaj kreditet për të parë shumën totale.',
+    variant: 'Pagesa për',
+    winter: 'Dimëror',
+    winterOnly: 'vetëm në semestrin dimëror',
   },
   preview: {
     ariaLabel:

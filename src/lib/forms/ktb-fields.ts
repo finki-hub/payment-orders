@@ -191,31 +191,44 @@ export const PAYMENT_SYSTEMS = ['КИБС', 'МИПС'] as const;
 export const editorLabel = (id: KtbFieldId): string =>
   t.fieldLabels?.[id] ?? editorLabelOverride(id) ?? fieldLabel(ktbLayout, id);
 
-const isSimpleField = (field: EditorField, base: KtbOrder): boolean =>
+// amountVaries: the preset works the amount out from choices the student
+// makes, so simple mode keeps the amount (and those choices) in view.
+const isSimpleField = (
+  field: EditorField,
+  base: KtbOrder,
+  amountVaries: boolean,
+): boolean =>
   field.simple === 'always' ||
-  (field.simple === 'whenPresetEmpty' && base[field.id].trim() === '');
+  (field.simple === 'whenPresetEmpty' &&
+    (base[field.id].trim() === '' || (field.id === 'amount' && amountVaries)));
 
 // The sections and fields the editor shows. Without advanced mode only what
 // the student has to type is left; the preset (base) fills in the rest.
-export const visibleEditorSections = (
-  advanced: boolean,
-  base: KtbOrder,
-): EditorSection[] =>
+// What decides which fields the editor shows.
+export type EditorView = {
+  advanced: boolean;
+  amountVaries?: boolean;
+  base: KtbOrder;
+};
+
+export const visibleEditorSections = ({
+  advanced,
+  amountVaries = false,
+  base,
+}: EditorView): EditorSection[] =>
   advanced
     ? [...ktbEditorSections()]
     : ktbEditorSections()
         .map((section) => ({
           ...section,
           collapsible: false,
-          fields: section.fields.filter((field) => isSimpleField(field, base)),
+          fields: section.fields.filter((field) =>
+            isSimpleField(field, base, amountVaries),
+          ),
         }))
         .filter((section) => section.fields.length > 0);
 
-export const isVisibleField = (
-  id: KtbFieldId,
-  advanced: boolean,
-  base: KtbOrder,
-): boolean =>
-  visibleEditorSections(advanced, base).some((section) =>
+export const isVisibleField = (id: KtbFieldId, view: EditorView): boolean =>
+  visibleEditorSections(view).some((section) =>
     section.fields.some((field) => field.id === id),
   );
