@@ -16,6 +16,6 @@ jobs:
     with:
       # Keep the image tag equal to @playwright/test in package-lock.json;
       # src/lib/repo-config.test.ts fails when they drift.
-      container-image: mcr.microsoft.com/playwright:v1.65.2-noble
+      container-image: mcr.microsoft.com/playwright:v1.66.0-noble
       playwright-install-command: npx --no-install playwright install chromium firefox
       test-command: npm run test:e2e
