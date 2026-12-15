@@ -124,6 +124,12 @@ const mk = {
     instalments: 'Плаќање',
     instalmentsCount: '{count} рати',
     instalmentsWhole: 'Целиот износ',
+    municipality: 'Општина каде што живеете',
+    municipalityAccount: 'Уплатна сметка: {account}',
+    municipalityHint:
+      'Таксата оди во буџетот на општината каде што живеете, па уплатната сметка зависи од неа.',
+    municipalityOwner: 'Општина',
+    municipalityPick: 'Изберете општина',
     notDue: 'не се плаќа во летен',
     planTitle: 'Колку чини семестарот?',
     season: 'Семестар',
@@ -166,6 +172,8 @@ const mk = {
     budgetUserAccount: 'Сметката на буџетскиот корисник треба да има 15 цифри.',
     budgetUserAccountEmpty: 'Недостасува сметката на буџетскиот корисник.',
     collectionAccount: 'Уплатната сметка треба да има 11 цифри.',
+    collectionAccountEmpty:
+      'Недостасува уплатната сметка. Изберете ја општината каде што живеете.',
     date: 'Внесете датум како 09122026.',
     description: 'Описот има {count} знаци, а дозволени се {max}.',
     descriptionOverflow: 'Описот не собира на налогот.',

@@ -1,5 +1,5 @@
 {
-  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known. Groups sort the presets in the picker. perSemester marks the payments due every semester (or only in winter) for the semester planner. choices offer fixed variants (amount and description); perItem multiplies a fee by a count; amount and description are the first choice (and one item).",
+  "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known. Groups sort the presets in the picker. perSemester marks the payments due every semester (or only in winter) for the semester planner. choices offer fixed variants (amount and description); perItem multiplies a fee by a count; amount and description are the first choice (and one item). The administrative fee (таксена марка) is a public revenue: it goes to the payer's municipality through the collection account 840-XXX-03161 (account \"municipality\", XXX from municipalities.json), with no budget-user account, its own programme and no purpose code.",
   "updated": "2026-12-13",
   "defaults": {
     "payeeName": "Трезор на Министерството за финансии",
@@ -23,7 +23,8 @@
     "723011": "Документи по дипломирање",
     "723012": "Партиципација и ИКСА",
     "723014": "Специфики на студиска програма",
-    "723019": "Е-УКИМ, запишување семестар и друго"
+    "723019": "Е-УКИМ, запишување семестар и друго",
+    "722313": "Административни такси"
   },
   "creditPrices": [
     {
@@ -221,6 +222,19 @@
       },
       "needsVerification": false,
       "source": "FINKI price list (finki.ukim.mk, финансии, ценовник 2024/25) and the FINKI Hub FAQ (Dec 2026); code 723019 per maintainer (everything else). Чл. 2, ред. 11-13: 2.000 or 3.000 den. plus 200 den. per recognised exam."
+    },
+    {
+      "id": "administrative-fee",
+      "group": "documents",
+      "title": "Административна такса",
+      "account": "municipality",
+      "revenueCode": "722313",
+      "programme": "00",
+      "purposeCode": null,
+      "amount": "50,00",
+      "description": "Административна такса",
+      "needsVerification": false,
+      "source": "FINKI Hub FAQ „Административна такса / Таксена марка“ (Dec 2026); municipality accounts from ujp.gov.mk. Paid on enrolment, for paper requests and for a surname change."
     },
     {
       "id": "graduation-documents",

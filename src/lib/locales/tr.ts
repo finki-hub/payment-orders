@@ -33,6 +33,7 @@ export const tr: Translations = {
       studies: 'Öğrenim durumu ve değişiklikler',
     },
     presets: {
+      'administrative-fee': { title: 'İdari harç (harç pulu)' },
       'e-enrollment': {
         title: 'Elektronik dönem kaydı ve onayı',
       },
@@ -96,6 +97,7 @@ export const tr: Translations = {
       },
     },
     revenueCodes: {
+      '722313': 'İdari harçlar',
       '723011': 'Mezuniyet belgeleri',
       '723012': 'Katkı payı ve IKSA',
       '723014': 'Öğretim programı özel giderleri',
@@ -211,6 +213,12 @@ export const tr: Translations = {
     instalments: 'Ödeme',
     instalmentsCount: '{count} taksit',
     instalmentsWhole: 'Tamamı',
+    municipality: 'Yaşadığınız belediye',
+    municipalityAccount: 'Tahsilat hesabı: {account}',
+    municipalityHint:
+      'Harç, yaşadığınız belediyenin bütçesine gider; bu yüzden tahsilat hesabı belediyeye göre değişir.',
+    municipalityOwner: 'Belediye',
+    municipalityPick: 'Belediye seçin',
     notDue: 'baharda ödenmez',
     planTitle: 'Dönem ne kadar tutuyor?',
     season: 'Dönem',
@@ -253,6 +261,8 @@ export const tr: Translations = {
     budgetUserAccount: 'Bütçe kullanıcısı hesabı 15 rakam olmalıdır.',
     budgetUserAccountEmpty: 'Bütçe kullanıcısı hesabı eksik.',
     collectionAccount: 'Tahsilat hesabı 11 rakam olmalıdır.',
+    collectionAccountEmpty:
+      'Tahsilat hesabı eksik. Yaşadığınız belediyeyi seçin.',
     date: 'Tarihi 09122026 şeklinde girin.',
     description: 'Açıklama {count} karakter, izin verilen {max}.',
     descriptionOverflow: 'Açıklama ödeme emrine sığmıyor.',

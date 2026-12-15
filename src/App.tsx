@@ -29,7 +29,11 @@ import { editorLabel } from '@/lib/forms/ktb-fields';
 import { ktbLayout } from '@/lib/forms/ktb-layout';
 import { format, t } from '@/lib/i18n';
 import { previewAriaLabel } from '@/lib/order-summary';
-import { findPreset, presetAmountHint, presetsData } from '@/lib/presets';
+import {
+  findPreset,
+  presetAmountHint,
+  suggestedPurposeCode,
+} from '@/lib/presets';
 import { buildShareUrl, changedShareFields } from '@/lib/share';
 
 const App = () => {
@@ -121,7 +125,7 @@ const App = () => {
               amountHint={(preset && presetAmountHint(preset)) ?? null}
               amountTools={
                 <AmountTools
-                  amount={order.amount}
+                  order={order}
                   {...planner}
                   onChange={state.updateField}
                   preset={preset}
@@ -135,9 +139,7 @@ const App = () => {
               onReset={state.resetToPreset}
               order={order}
               remember={state.remember}
-              suggestedPurposeCode={
-                preset ? presetsData.defaults.purposeCode : null
-              }
+              suggestedPurposeCode={suggestedPurposeCode(preset)}
               view={view}
               warnings={warningsByField}
             />

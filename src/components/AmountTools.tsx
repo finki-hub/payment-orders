@@ -1,31 +1,43 @@
 import type { CreditChoice } from '@/lib/credits';
-import type { KtbFieldId } from '@/lib/forms/ktb-order';
+import type { KtbFieldId, KtbOrder } from '@/lib/forms/ktb-order';
 import type { Preset } from '@/lib/presets';
 
 import { CreditCalculator } from '@/components/CreditCalculator';
+import { MunicipalityPicker } from '@/components/MunicipalityPicker';
 import { PresetVariants } from '@/components/PresetVariants';
 
 type AmountToolsProps = {
-  amount: string;
   creditChoice: CreditChoice;
   onChange: (id: KtbFieldId, value: string) => void;
   onCreditChoice: (choice: CreditChoice) => void;
+  order: KtbOrder;
   preset: Preset | undefined;
 };
 
 // What sits above the amount: the participation calculator, a preset's
-// variants and count, or nothing.
+// variants and count, the payer's municipality, or nothing.
 export const AmountTools = ({
-  amount,
   creditChoice,
   onChange,
   onCreditChoice,
+  order,
   preset,
 }: AmountToolsProps) => {
+  if (preset?.account === 'municipality') {
+    return (
+      <MunicipalityPicker
+        collectionAccount={order.collectionAccount}
+        onCollectionAccount={(value) => {
+          onChange('collectionAccount', value);
+        }}
+      />
+    );
+  }
+
   if (preset?.creditCalculator) {
     return (
       <CreditCalculator
-        amount={amount}
+        amount={order.amount}
         choice={creditChoice}
         onAmount={(value) => {
           onChange('amount', value);

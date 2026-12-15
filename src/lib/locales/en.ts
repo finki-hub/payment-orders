@@ -33,6 +33,7 @@ export const en: Translations = {
       studies: 'Study status and changes',
     },
     presets: {
+      'administrative-fee': { title: 'Administrative fee (revenue stamp)' },
       'e-enrollment': {
         title: 'Electronic semester enrolment and certification',
       },
@@ -95,6 +96,7 @@ export const en: Translations = {
       },
     },
     revenueCodes: {
+      '722313': 'Administrative fees',
       '723011': 'Graduation documents',
       '723012': 'Participation and IKSA',
       '723014': 'Study programme specifics',
@@ -211,6 +213,12 @@ export const en: Translations = {
     instalments: 'Paying',
     instalmentsCount: '{count} instalments',
     instalmentsWhole: 'In full',
+    municipality: 'Municipality you live in',
+    municipalityAccount: 'Collection account: {account}',
+    municipalityHint:
+      'The fee goes to the budget of the municipality you live in, so the collection account depends on it.',
+    municipalityOwner: 'Municipality',
+    municipalityPick: 'Choose a municipality',
     notDue: 'not paid in summer',
     planTitle: 'What does the semester cost?',
     season: 'Semester',
@@ -253,6 +261,8 @@ export const en: Translations = {
     budgetUserAccount: 'The budget user account needs 15 digits.',
     budgetUserAccountEmpty: 'The budget user account is missing.',
     collectionAccount: 'The collection account needs 11 digits.',
+    collectionAccountEmpty:
+      'The collection account is missing. Choose the municipality you live in.',
     date: 'Enter a date like 09122026.',
     description:
       'The description has {count} characters and {max} are allowed.',

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { presetsData } from '@/lib/presets';
+import { municipalities, presetsData } from '@/lib/presets';
 import { purposeCodesData } from '@/lib/purpose-codes';
 import { charCount } from '@/lib/text';
 import {
@@ -103,6 +103,8 @@ describe('finki-presets.json schema', () => {
       'needsVerification',
       'perItem',
       'perSemester',
+      'programme',
+      'purposeCode',
       'revenueCode',
       'source',
       'title',
@@ -116,9 +118,10 @@ describe('finki-presets.json schema', () => {
       expect(ids.has(preset.id)).toBe(false);
       ids.add(preset.id);
       expect(preset.title.length).toBeGreaterThan(0);
-      expect(Object.keys(presetsData.budgetUserAccounts)).toContain(
-        preset.account,
-      );
+      expect([
+        ...Object.keys(presetsData.budgetUserAccounts),
+        'municipality',
+      ]).toContain(preset.account);
       expect(Object.keys(presetsData.revenueCodes)).toContain(
         preset.revenueCode,
       );
@@ -206,5 +209,20 @@ describe('purpose-codes.json schema', () => {
     }
 
     expect(seen.has('STDY')).toBe(true);
+  });
+});
+
+const MUNICIPALITY_CODE = /^\d{3}$/u;
+
+describe('municipalities.json', () => {
+  it('has unique three-digit codes and names', () => {
+    const codes = municipalities.map((municipality) => municipality.code);
+
+    expect(municipalities.length).toBeGreaterThan(80);
+    expect(new Set(codes).size).toBe(codes.length);
+    for (const municipality of municipalities) {
+      expect(municipality.code).toMatch(MUNICIPALITY_CODE);
+      expect(municipality.name.length).toBeGreaterThan(0);
+    }
   });
 });

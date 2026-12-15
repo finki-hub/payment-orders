@@ -33,6 +33,7 @@ export const sq: Translations = {
       studies: 'Statusi dhe ndryshimet e studimeve',
     },
     presets: {
+      'administrative-fee': { title: 'Taksë administrative (pullë takse)' },
       'e-enrollment': {
         title: 'Regjistrimi dhe vërtetimi elektronik i semestrit',
       },
@@ -96,6 +97,7 @@ export const sq: Translations = {
       },
     },
     revenueCodes: {
+      '722313': 'Taksa administrative',
       '723011': 'Dokumentet pas diplomimit',
       '723012': 'Participimi dhe IKSA',
       '723014': 'Specifikat e programit të studimit',
@@ -212,6 +214,12 @@ export const sq: Translations = {
     instalments: 'Pagesa',
     instalmentsCount: '{count} këste',
     instalmentsWhole: 'E plotë',
+    municipality: 'Komuna ku jetoni',
+    municipalityAccount: 'Llogaria e arkëtimit: {account}',
+    municipalityHint:
+      'Taksa shkon në buxhetin e komunës ku jetoni, prandaj llogaria e arkëtimit varet prej saj.',
+    municipalityOwner: 'Komuna',
+    municipalityPick: 'Zgjidhni komunën',
     notDue: 'nuk paguhet në verë',
     planTitle: 'Sa kushton semestri?',
     season: 'Semestri',
@@ -255,6 +263,8 @@ export const sq: Translations = {
       'Llogaria e përdoruesit buxhetor duhet të ketë 15 shifra.',
     budgetUserAccountEmpty: 'Mungon llogaria e përdoruesit buxhetor.',
     collectionAccount: 'Llogaria e arkëtimit duhet të ketë 11 shifra.',
+    collectionAccountEmpty:
+      'Mungon llogaria e arkëtimit. Zgjidhni komunën ku jetoni.',
     date: 'Shkruaj datën si 09122026.',
     description: 'Përshkrimi ka {count} shenja, kurse lejohen {max}.',
     descriptionOverflow: 'Përshkrimi nuk nxë në urdhëresë.',

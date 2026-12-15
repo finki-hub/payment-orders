@@ -1,5 +1,6 @@
 import { type KtbFieldId, type KtbOrder } from '@/lib/forms/ktb-order';
 import { format, t } from '@/lib/i18n';
+import { presets } from '@/lib/presets';
 import {
   DESCRIPTION_MAX_LENGTH,
   descriptionLength,
@@ -56,6 +57,44 @@ const overflowing =
   (field: KtbFieldId, message: string): Check =>
   (_order, overflow) =>
     overflow.has(field) ? warning(field, message) : [];
+
+// Public revenues (such as the administrative fee) go to a collection
+// account and need no budget-user account; everything else needs one.
+const PUBLIC_REVENUE_CODES = new Set(
+  presets
+    .filter((preset) => preset.account === 'municipality')
+    .map((preset) => preset.revenueCode),
+);
+
+const checkDestination: Check = (order, overflow) => {
+  const collection = optional(
+    'collectionAccount',
+    isValidCollectionAccount,
+    t.validation.collectionAccount,
+  )(order, overflow);
+
+  if (PUBLIC_REVENUE_CODES.has(order.revenueCode.trim())) {
+    if (!filled(order.collectionAccount))
+      return warning('collectionAccount', t.validation.collectionAccountEmpty);
+
+    return [
+      ...collection,
+      ...optional(
+        'budgetUserAccount',
+        isValidBudgetUserAccount,
+        t.validation.budgetUserAccount,
+      )(order, overflow),
+    ];
+  }
+
+  return [
+    ...collection,
+    ...required('budgetUserAccount', isValidBudgetUserAccount, {
+      empty: t.validation.budgetUserAccountEmpty,
+      invalid: t.validation.budgetUserAccount,
+    })(order, overflow),
+  ];
+};
 
 const checkTaxId: Check = ({ payerTaxId }) => {
   if (!filled(payerTaxId)) return [];
@@ -116,15 +155,7 @@ const checks = (): readonly Check[] => [
     invalid: t.validation.payeeAccount,
   }),
   checkAmount,
-  optional(
-    'collectionAccount',
-    isValidCollectionAccount,
-    t.validation.collectionAccount,
-  ),
-  required('budgetUserAccount', isValidBudgetUserAccount, {
-    empty: t.validation.budgetUserAccountEmpty,
-    invalid: t.validation.budgetUserAccount,
-  }),
+  checkDestination,
   required('revenueCode', isValidRevenueCode, {
     empty: t.validation.revenueCodeEmpty,
     invalid: t.validation.revenueCode,

@@ -93,14 +93,21 @@ export const presetToOrder = (
 ): KtbOrder => ({
   ...emptyOrder(),
   amount: preset.amount ?? '',
-  budgetUserAccount: data.budgetUserAccounts[preset.account].number,
+  // A municipality's account waits for the payer to pick one.
+  budgetUserAccount:
+    preset.account === 'municipality'
+      ? ''
+      : data.budgetUserAccounts[preset.account].number,
   collectionAccount: data.defaults.collectionAccount ?? '',
   description: preset.description ?? '',
   payeeAccount: data.defaults.payeeAccount,
   payeeName: data.defaults.payeeName,
   paymentSystem: data.defaults.paymentSystem ?? '',
-  programme: data.defaults.programme,
-  purposeCode: data.defaults.purposeCode,
+  programme: preset.programme ?? data.defaults.programme,
+  purposeCode:
+    preset.purposeCode === undefined
+      ? data.defaults.purposeCode
+      : (preset.purposeCode ?? ''),
   revenueCode: preset.revenueCode,
 });
 

@@ -13,6 +13,7 @@ const FIELD_ID = /^field-(?<id>[A-Za-z]+)$/u;
 // The calculator's inputs fill in the amount.
 const ALIASES: Record<string, KtbFieldId> = {
   credits: 'amount',
+  municipality: 'collectionAccount',
   quota: 'amount',
 };
 

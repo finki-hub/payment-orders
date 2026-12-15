@@ -78,5 +78,9 @@ export const ebankingValues = (order: KtbOrder): EbankingValue[] => {
     });
   }
 
-  return values;
+  // Public revenues go to the collection account alone: no empty row.
+  return collection.length > 0 &&
+    displayValue(order, 'budgetUserAccount') === ''
+    ? values.filter((value) => value.id !== 'budgetUserAccount')
+    : values;
 };

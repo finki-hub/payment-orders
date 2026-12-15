@@ -81,7 +81,11 @@ describe('preset → order', () => {
     },
   );
 
-  it.each(presets.map((preset) => [preset.id, preset] as const))(
+  const budgetPresets = presets.filter(
+    (preset) => preset.account !== 'municipality',
+  );
+
+  it.each(budgetPresets.map((preset) => [preset.id, preset] as const))(
     '%s maps every field',
     (_id, preset) => {
       const order = presetToOrder(preset);
@@ -235,6 +239,29 @@ describe('warnings', () => {
     expect(
       validateKtbOrder(blankOrder()).map((warning) => warning.field),
     ).toEqual(['budgetUserAccount', 'revenueCode']);
+  });
+
+  it('sends the administrative fee to the municipality', () => {
+    const preset = findPreset('administrative-fee');
+
+    expect(preset).toBeDefined();
+    if (!preset) return;
+    const order = presetToOrder(preset);
+
+    expect(order).toMatchObject({
+      amount: '50,00',
+      budgetUserAccount: '',
+      collectionAccount: '',
+      programme: '00',
+      purposeCode: '',
+      revenueCode: '722313',
+    });
+    expect(validateKtbOrder(order).map((warning) => warning.field)).toEqual([
+      'collectionAccount',
+    ]);
+    expect(
+      validateKtbOrder({ ...order, collectionAccount: '84018203161' }),
+    ).toEqual([]);
   });
 
   it('warns above 140 characters', () => {

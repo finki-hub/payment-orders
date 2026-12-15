@@ -10,6 +10,7 @@ import {
 
 const CREDITS = 'Број на кредити';
 const QUOTA = 'Студирате во';
+const MUNICIPALITY = 'Општина каде што живеете';
 
 test.describe('amounts', () => {
   test('participation is calculated from the credits', async ({ page }) => {
@@ -104,5 +105,23 @@ test.describe('amounts', () => {
         'Промена на студиска програма од понова акредитација',
       );
     });
+  });
+
+  test('the administrative fee goes to the chosen municipality', async ({
+    page,
+  }) => {
+    await openPage(page, '/administrative-fee/');
+    const picker = page.getByTestId('municipality-picker');
+
+    await expect(amountInput(page)).toHaveValue('50,00');
+    await picker.getByLabel(MUNICIPALITY).selectOption({ label: 'Центар' });
+    expect(await fieldText(page, 'collectionAccount')).toBe('84018203161');
+    expect(await fieldText(page, 'revenueCode')).toBe('722313');
+    expect(await fieldText(page, 'programme')).toBe('00');
+    await expect(picker).toContainText('840-182-03161');
+
+    await page.reload();
+    await expect(picker.getByLabel(MUNICIPALITY)).toHaveValue('182');
+    expect(await fieldText(page, 'collectionAccount')).toBe('84018203161');
   });
 });

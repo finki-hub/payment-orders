@@ -1,4 +1,5 @@
 import presetsJson from '@/data/finki-presets.json';
+import municipalitiesJson from '@/data/municipalities.json';
 import { t } from '@/lib/i18n';
 
 export type BudgetUserKey = 'finki' | 'ukim';
@@ -6,8 +7,10 @@ export type BudgetUserKey = 'finki' | 'ukim';
 // Participation per ECTS credit, in denars, for each kind of study.
 export type CreditPrice = { id: string; label: string; price: number };
 
+export type Municipality = { code: string; name: string };
+
 export type Preset = {
-  account: BudgetUserKey;
+  account: PresetAccount;
   amount: null | string;
   amountHint?: string;
   // Variants that fill the amount and description; the first is the default.
@@ -21,10 +24,17 @@ export type Preset = {
   perItem?: PresetPerItem;
   // Due every semester, or only in the winter one (the semester planner).
   perSemester?: 'every' | 'winter';
+  // Overrides the defaults; null leaves the field empty.
+  programme?: string;
+  purposeCode?: null | string;
   revenueCode: string;
   source: string;
   title: string;
 };
+
+// Who receives a preset's money: a budget user, or the payer's municipality
+// (public revenues such as the administrative fee).
+export type PresetAccount = 'municipality' | BudgetUserKey;
 
 // A fixed variant of a preset, such as "Дупликат индекс" for the index.
 export type PresetChoice = {
@@ -59,6 +69,30 @@ export type PresetsFile = {
 export const presetsData = presetsJson as PresetsFile;
 export const presets: readonly Preset[] = presetsData.presets;
 
+export const municipalities: readonly Municipality[] =
+  municipalitiesJson.municipalities;
+
+// The public-revenue account for administrative fees: 840-XXX-03161, where
+// the three digits are the payer's municipality.
+export const municipalityAccount = (code: string): string => `840${code}03161`;
+
+export const findMunicipality = (
+  code: null | string | undefined,
+): Municipality | undefined =>
+  municipalities.find((municipality) => municipality.code === code);
+
+// The purpose code to suggest: the preset's own, else the default for study
+// costs. Null when there is nothing to suggest.
+export const suggestedPurposeCode = (
+  preset: Preset | undefined,
+): null | string => {
+  if (preset === undefined) return null;
+
+  return preset.purposeCode === undefined
+    ? presetsData.defaults.purposeCode
+    : preset.purposeCode;
+};
+
 // The "Празен налог" choice: only the Treasury defaults.
 export const BLANK_PRESET_ID = 'blank';
 
@@ -89,8 +123,14 @@ export const creditPriceLabel = (price: CreditPrice): string =>
   t.data?.creditPrices[price.id] ?? price.label;
 
 // The amount follows choices on the page: credits, a variant or a count.
+// A municipality also has to be picked, next to the amount.
 export const amountVaries = (preset: Preset | undefined): boolean =>
-  Boolean(preset?.creditCalculator ?? preset?.choices ?? preset?.perItem);
+  Boolean(
+    preset?.creditCalculator ??
+    preset?.choices ??
+    preset?.perItem ??
+    preset?.account === 'municipality',
+  );
 
 export const groupTitle = (group: PresetGroup): string =>
   t.data?.groups[group.id] ?? group.title;
@@ -102,7 +142,9 @@ export const perItemLabel = (preset: Preset, perItem: PresetPerItem): string =>
   t.data?.presets[preset.id]?.perItem ?? perItem.label;
 
 // "ФИНКИ" / "УКИМ": the account owner without the parenthesised detail.
-export const ownerShortLabel = (key: BudgetUserKey): string => {
+export const ownerShortLabel = (key: PresetAccount): string => {
+  if (key === 'municipality') return t.presets.municipalityOwner;
+
   const label = budgetUserLabel(key);
   const end = label.indexOf(' (');
 

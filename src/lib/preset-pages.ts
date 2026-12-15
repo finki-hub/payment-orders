@@ -27,6 +27,9 @@ export type PageMeta = { description: string; title: string; url: string };
 
 const ownerLabel = (preset: PresetEntry, t: Translations): string => {
   const key = preset.account;
+
+  if (key === 'municipality') return t.presets.municipalityOwner;
+
   const label =
     t.data?.budgetUsers[key] ??
     (ownerKeys.has(key)

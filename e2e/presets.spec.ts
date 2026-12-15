@@ -11,10 +11,12 @@ import {
 } from './fixtures';
 
 type Preset = {
-  account: 'finki' | 'ukim';
+  account: 'finki' | 'municipality' | 'ukim';
   amount: null | string;
   description: null | string;
   id: string;
+  programme?: string;
+  purposeCode?: null | string;
   revenueCode: string;
   title: string;
 };
@@ -32,13 +34,17 @@ test.describe('presets', () => {
 
       expect(await fieldText(page, 'payeeAccount')).toBe('MK07100000000063095');
       expect(await fieldText(page, 'budgetUserAccount')).toBe(
-        presetsJson.budgetUserAccounts[preset.account].number
-          .split('')
-          .join(' '),
+        preset.account === 'municipality'
+          ? ''
+          : presetsJson.budgetUserAccounts[preset.account].number
+              .split('')
+              .join(' '),
       );
       expect(await fieldText(page, 'revenueCode')).toBe(preset.revenueCode);
-      expect(await fieldText(page, 'programme')).toBe('41');
-      expect(await fieldText(page, 'purposeCode')).toBe('STDY');
+      expect(await fieldText(page, 'programme')).toBe(preset.programme ?? '41');
+      expect(await fieldText(page, 'purposeCode')).toBe(
+        preset.purposeCode === null ? '' : 'STDY',
+      );
       expect(await fieldText(page, 'amount')).toBe(
         preset.amount === null ? 'MKD' : `MKD**${preset.amount}`,
       );
