@@ -205,6 +205,7 @@ export const tr: Translations = {
     amountHintDefault: 'tutarı siz girersiniz',
     blankDescription: 'Her şeyi kendiniz doldurursunuz.',
     blankTitle: 'Boş ödeme emri',
+    continue: 'Devam',
     currency: 'den.',
     decrease: 'Bir azalt',
     increase: 'Bir artır',

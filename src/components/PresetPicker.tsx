@@ -1,5 +1,8 @@
+import { useState } from 'react';
+
 import type { CreditChoice } from '@/lib/credits';
 
+import { ContinueBar } from '@/components/ContinueBar';
 import { SemesterPlanner } from '@/components/SemesterPlanner';
 import { Panel } from '@/components/ui/card';
 import { t } from '@/lib/i18n';
@@ -24,6 +27,8 @@ import { cn } from '@/lib/utils';
 type Option = {
   amount?: string;
   detail: string;
+  // The amount is a hint (the student types it in), not a sum.
+  hint?: boolean;
   id: string;
   muted?: boolean;
   title: string;
@@ -63,6 +68,7 @@ const presetOption = (preset: Preset, plan: PlanItem | undefined): Option => {
     return {
       amount: amountText(preset),
       detail: owner,
+      hint: amountText(preset) === t.presets.amountHintDefault,
       id: preset.id,
       title: presetTitle(preset),
     };
@@ -74,6 +80,7 @@ const presetOption = (preset: Preset, plan: PlanItem | undefined): Option => {
   return {
     amount: plan.due ? amount : t.presets.winterOnly,
     detail: owner,
+    hint: plan.due && plan.deni === null,
     id: preset.id,
     muted: !plan.due,
     title: presetTitle(preset),
@@ -138,7 +145,9 @@ const OptionTile = ({
       <span
         className={cn(
           'shrink-0 text-right text-sm font-medium tabular-nums',
-          option.muted && 'max-w-28 text-xs font-normal text-muted-foreground',
+          option.muted && 'text-xs font-normal text-muted-foreground',
+          option.hint && 'text-xs font-normal text-muted-foreground',
+          'max-w-[40%]',
         )}
         id={`preset-${option.id}-amount`}
       >
@@ -150,8 +159,39 @@ const OptionTile = ({
 
 // The payments, grouped by what they are for. The semester group carries
 // the planner, so each semester payment shows its amount and their total.
+const groupOptions = (
+  groupId: string,
+  plan: ReturnType<typeof semesterPlan>,
+) => {
+  const options = presets
+    .filter((preset) => preset.group === groupId)
+    .map((preset) =>
+      presetOption(
+        preset,
+        plan.items.find((item) => item.preset.id === preset.id),
+      ),
+    );
+
+  if (groupId === 'other') options.push(BLANK_OPTION());
+
+  return options;
+};
+
 export const PresetPicker = (props: PresetPickerProps) => {
   const plan = semesterPlan(props.season, props.creditChoice);
+  // The bar shows only after a pick here, not for the page's own preset.
+  const [picked, setPicked] = useState(false);
+  const groups = presetsData.groups.map((group) => ({
+    group,
+    options: groupOptions(group.id, plan),
+  }));
+  const selected = groups
+    .flatMap((entry) => entry.options)
+    .find((option) => option.id === props.selectedId);
+  const onSelect = (id: string) => {
+    setPicked(true);
+    props.onSelect(id);
+  };
 
   return (
     <Panel aria-labelledby="presets-title">
@@ -162,49 +202,42 @@ export const PresetPicker = (props: PresetPickerProps) => {
         {t.presets.title}
       </h2>
       <div className="grid gap-5">
-        {presetsData.groups.map((group) => {
-          const options = presets
-            .filter((preset) => preset.group === group.id)
-            .map((preset) =>
-              presetOption(
-                preset,
-                plan.items.find((item) => item.preset.id === preset.id),
-              ),
-            );
-
-          if (group.id === 'other') options.push(BLANK_OPTION());
-
-          return (
-            <fieldset
-              className="grid gap-2"
-              key={group.id}
-            >
-              <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                {groupTitle(group)}
-              </legend>
-              {group.id === 'semester' ? (
-                <SemesterPlanner
-                  choice={props.creditChoice}
-                  onChoice={props.onCreditChoice}
-                  onSeason={props.onSeason}
-                  season={props.season}
-                  totalDeni={plan.totalDeni}
+        {groups.map(({ group, options }) => (
+          <fieldset
+            className="grid gap-2"
+            key={group.id}
+          >
+            <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              {groupTitle(group)}
+            </legend>
+            {group.id === 'semester' ? (
+              <SemesterPlanner
+                choice={props.creditChoice}
+                onChoice={props.onCreditChoice}
+                onSeason={props.onSeason}
+                season={props.season}
+                totalDeni={plan.totalDeni}
+              />
+            ) : null}
+            <div className="grid gap-1.5">
+              {options.map((option) => (
+                <OptionTile
+                  key={option.id}
+                  onSelect={onSelect}
+                  option={option}
+                  selected={props.selectedId === option.id}
                 />
-              ) : null}
-              <div className="grid gap-1.5">
-                {options.map((option) => (
-                  <OptionTile
-                    key={option.id}
-                    onSelect={props.onSelect}
-                    option={option}
-                    selected={props.selectedId === option.id}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          );
-        })}
+              ))}
+            </div>
+          </fieldset>
+        ))}
       </div>
+      {picked && selected ? (
+        <ContinueBar
+          amount={selected.hint ? undefined : selected.amount}
+          title={selected.title}
+        />
+      ) : null}
     </Panel>
   );
 };

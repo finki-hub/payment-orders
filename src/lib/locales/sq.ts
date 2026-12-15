@@ -206,6 +206,7 @@ export const sq: Translations = {
     amountHintDefault: 'shumën e shkruan ti',
     blankDescription: 'Gjithçka e plotëson vetë.',
     blankTitle: 'Urdhëresë bosh',
+    continue: 'Vazhdo',
     currency: 'den.',
     decrease: 'Një më pak',
     increase: 'Një më shumë',

@@ -205,6 +205,7 @@ export const en: Translations = {
     amountHintDefault: 'you enter the amount',
     blankDescription: 'You fill in everything.',
     blankTitle: 'Blank order',
+    continue: 'Continue',
     currency: 'MKD',
     decrease: 'One fewer',
     increase: 'One more',

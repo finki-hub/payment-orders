@@ -141,4 +141,16 @@ test.describe('presets', () => {
 
     expect(after?.height).toBe(before?.height);
   });
+
+  test('after a pick, a bar leads down to the form', async ({ page }) => {
+    await openPage(page);
+    const bar = page.getByTestId('continue-bar');
+
+    await expect(bar).toHaveCount(0);
+    await chooseRadio(page, 'ИКСА');
+    await expect(bar).toContainText('750 ден.');
+    await bar.getByRole('button', { name: 'Продолжи' }).click();
+    await expect(page.getByLabel('Наименување на плаќачот')).toBeFocused();
+    await expect(bar).toHaveCount(0);
+  });
 });

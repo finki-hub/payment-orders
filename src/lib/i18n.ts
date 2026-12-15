@@ -116,6 +116,7 @@ const mk = {
     amountHintDefault: 'износот го внесувате вие',
     blankDescription: 'Сè пополнувате сами.',
     blankTitle: 'Празен налог',
+    continue: 'Продолжи',
     currency: 'ден.',
     decrease: 'Еден помалку',
     increase: 'Еден повеќе',
