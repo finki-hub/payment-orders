@@ -17,7 +17,7 @@ export const hubFooter = {
       'ФИНКИ Хаб е независна студентска организација која не е поврзана со ФИНКИ или УКИМ.',
     otherPlatforms: 'Други платформи',
     platforms: {
-      chat: 'Чет',
+      chat: 'Чат',
       courses: 'Предмети',
       recordings: 'Снимки',
       shell: 'Школка',

@@ -18,7 +18,7 @@ test.describe('language', () => {
       'Распореди',
       'Снимки',
       'Трудови',
-      'Чет',
+      'Чат',
       'Школка',
     ]);
     await page.getByTestId('language-select').selectOption('en');
