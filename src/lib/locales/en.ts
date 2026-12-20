@@ -186,7 +186,6 @@ export const en: Translations = {
     platforms: {
       chat: 'Chat',
       courses: 'Courses',
-      learnify: 'Learnify',
       recordings: 'Recordings',
       shell: 'Shell',
       theses: 'Theses',

@@ -1,4 +1,4 @@
-import { HeartIcon } from 'lucide-react';
+import { HeartIcon, type LucideIcon } from 'lucide-react';
 import { siDiscord, siGithub } from 'simple-icons';
 
 type HubFooterProps = {
@@ -11,7 +11,7 @@ type HubFooterProps = {
   note?: string;
   platforms?: {
     label: string;
-    links: ReadonlyArray<{ href: string; label: string }>;
+    links: ReadonlyArray<{ href: string; icon?: LucideIcon; label: string }>;
   };
 };
 
@@ -95,15 +95,21 @@ export const HubFooter = ({
           className="col-span-full grid gap-y-1 lg:grid-cols-subgrid lg:items-center"
         >
           <span className="font-medium">{platforms.label}</span>
-          <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-foreground min-[22rem]:gap-x-4 sm:gap-x-6 lg:col-span-2 lg:ps-5">
-            {platforms.links.map(({ href, label }) => (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-foreground min-[23rem]:grid-cols-3 md:flex md:flex-wrap md:gap-x-6 lg:col-span-2 lg:ps-5">
+            {platforms.links.map(({ href, icon: Icon, label }) => (
               <a
-                className="rounded-sm py-1.5 font-medium underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm py-1.5 font-medium underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 href={href}
                 key={href}
                 rel="noopener noreferrer"
                 target="_blank"
               >
+                {Icon ? (
+                  <Icon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-primary"
+                  />
+                ) : null}
                 {label}
               </a>
             ))}

@@ -187,7 +187,6 @@ export const sq: Translations = {
     platforms: {
       chat: 'Biseda',
       courses: 'Lëndët',
-      learnify: 'Learnify',
       recordings: 'Regjistrimet',
       shell: 'Terminali',
       theses: 'Punime diplome',

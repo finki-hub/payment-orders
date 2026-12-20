@@ -35,10 +35,14 @@ test.describe('language', () => {
     const platforms = footer.getByRole('navigation', {
       name: 'Other platforms',
     });
-    await expect(platforms.getByRole('link')).toHaveCount(7);
-    await expect(platforms.getByRole('link', { name: 'Payments' })).toHaveCount(
-      0,
-    );
+    await expect(platforms.getByRole('link')).toHaveText([
+      'Courses',
+      'Theses',
+      'Recordings',
+      'Schedules',
+      'Shell',
+      'Chat',
+    ]);
     await expect(
       platforms.getByRole('link', { name: 'Schedules' }),
     ).toHaveAttribute('href', 'https://timetables.finki-hub.com');

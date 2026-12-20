@@ -97,7 +97,6 @@ const mk = {
     platforms: {
       chat: 'Чет',
       courses: 'Предмети',
-      learnify: 'Learnify',
       recordings: 'Снимки',
       shell: 'Школка',
       theses: 'Трудови',

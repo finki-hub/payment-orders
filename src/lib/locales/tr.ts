@@ -186,7 +186,6 @@ export const tr: Translations = {
     platforms: {
       chat: 'Sohbet',
       courses: 'Dersler',
-      learnify: 'Learnify',
       recordings: 'Kayıtlar',
       shell: 'Terminal',
       theses: 'Tezler',
