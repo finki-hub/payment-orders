@@ -1,5 +1,8 @@
 import type { Translations } from '../i18n';
 
+import { hubFooter } from './hub-footer';
+import { paymentHints } from './payment-hints';
+
 export const sq: Translations = {
   actions: {
     copied: 'U kopjua: {label}',
@@ -146,7 +149,7 @@ export const sq: Translations = {
     purposeCodeHintEmpty: 'Mund ta lësh bosh, e plotëson banka.',
     purposeCodeSuggestions: 'Sugjerime për kodin',
     rememberDelete: 'Fshiji',
-    rememberHint: 'Ruhen vetëm në këtë shfletues.',
+    rememberHint: paymentHints.sq.privacy,
     rememberLabel: 'Mbaj mend të dhënat e mia në këtë pajisje',
     resetPreset: 'Rikthe shabllonin',
     revenueCodeOther: 'Kod tjetër',
@@ -179,15 +182,7 @@ export const sq: Translations = {
     revenueCode: 'Kodi i të ardhurave',
     submissionDate: 'Data e dorëzimit',
   },
-  footer: {
-    disclaimer:
-      'FINKI Hub është projekt studentor dhe nuk lidhet me FINKI-n, UKIM-in ose BPRMV-në. Kontrollo shumën dhe llogarinë para se të paguash.',
-    privacy: 'Gjithçka që shkruan mbetet në shfletuesin tënd.',
-    sources: 'Burimet',
-    sourcesKb: 'Udhëzuesi i Komercijalna Banka',
-    sourcesNbrm: 'Udhëzimi i BPRMV-së',
-    sourcesNlb: 'Kodet e qëllimit të pagesës, NLB',
-  },
+  footer: hubFooter.sq,
   header: {
     github: 'Depoja në GitHub',
     home: 'FINKI Hub',
@@ -236,6 +231,7 @@ export const sq: Translations = {
     ariaLabel:
       'Urdhërpagesë КТБ. Paguesi: {payer}. Marrësi: {payee}, llogaria {payeeAccount}. Përdoruesi buxhetor: {budget}. Kodi i të ardhurave {revenueCode}, programi {programme}. Shuma: {amount}. Përshkrimi: {description}.',
     empty: 'pa plotësuar',
+    reminder: paymentHints.sq.reminder,
     title: 'Pamja',
     zoom: 'Zmadho',
     zoomClose: 'Mbyll',
@@ -243,7 +239,7 @@ export const sq: Translations = {
   },
   print: {
     button: 'Printo',
-    note: 'Ky është një shembull që ndjek urdhëresën e vërtetë. Përdore për të paguar me mobile banking ose për të plotësuar urdhëresën në bankë. Printo në A4 pa zvogëlim.',
+    note: paymentHints.sq.instructions,
     title: 'Printo',
   },
   share: {

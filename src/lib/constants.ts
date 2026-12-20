@@ -8,6 +8,9 @@ export const NPM_NAME = 'finki-hub-payment-orders';
 export const CANONICAL_URL = 'https://payments.finki-hub.com';
 export const ALIAS_URL = 'https://uplatnici.finki-hub.com';
 export const HUB_URL = 'https://finki-hub.com';
+export const GITHUB_URL = 'https://github.com/finki-hub';
+export const DISCORD_URL =
+  'https://discord.gg/finki-studenti-810997107376914444';
 export const CLOUDFLARE_PROJECT = 'finki-hub-payment-orders';
 export const DOCKER_IMAGE = 'ghcr.io/finki-hub/payment-orders';
 export const SONAR_KEY = 'finki-hub-payment-orders';
@@ -25,11 +28,3 @@ export const LANGUAGE_STORAGE_KEY = 'finki-hub-lang';
 export const TREASURY_ACCOUNT = '100000000063095';
 export const IBAN_PREFIX = 'MK07';
 export const CURRENCY = 'MKD';
-
-export const SOURCES = {
-  kbGuide: 'https://www.kb.mk/content/Vodic-novi-platni-nalozi.pdf',
-  nbrmInstruction:
-    'https://mchamber.mk/Upload/Documents/Упатство%20за%20хартиената%20форма%20на%20платните%20налози,%20согласноста%20за%20директно%20задолжување%20и%20овластувањето%20за%20пренесување.pdf',
-  nlbCodes:
-    'https://www.nlb.mk/pravni-lica/sekojdnevno-bankarstvo/platen-promet/informacija-za-regulatornite-promeni-vo-plateznite-uslugi',
-} as const;

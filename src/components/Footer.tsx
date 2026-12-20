@@ -1,32 +1,57 @@
-import { SOURCES } from '@/lib/constants';
-import { t } from '@/lib/i18n';
+import {
+  BookOpenIcon,
+  CalendarDaysIcon,
+  GraduationCapIcon,
+  MessagesSquareIcon,
+  TerminalIcon,
+  VideoIcon,
+} from 'lucide-react';
+import { useMemo } from 'react';
 
-// Built on each render, so the labels follow the current language.
-const sourceLinks = () => [
-  { href: SOURCES.nbrmInstruction, label: t.footer.sourcesNbrm },
-  { href: SOURCES.kbGuide, label: t.footer.sourcesKb },
-  { href: SOURCES.nlbCodes, label: t.footer.sourcesNlb },
-];
+import { HubFooter } from '@/components/HubFooter';
+import { DISCORD_URL, GITHUB_URL, HUB_URL } from '@/lib/constants';
+import { currentLanguage, t, translations } from '@/lib/i18n';
 
-export const Footer = () => (
-  <footer className="mt-8 border-t print:hidden">
-    <div className="container mx-auto grid gap-3 py-6 text-xs text-muted-foreground">
-      <p className="max-w-3xl">{t.footer.disclaimer}</p>
-      <p>{t.footer.privacy}</p>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="font-medium text-foreground">{t.footer.sources}:</span>
-        {sourceLinks().map((link) => (
-          <a
-            className="inline-block py-1 underline underline-offset-2 hover:text-foreground"
-            href={link.href}
-            key={link.href}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </div>
-  </footer>
-);
+const platforms = [
+  { href: 'https://courses.finki-hub.com', icon: BookOpenIcon, id: 'courses' },
+  {
+    href: 'https://theses.finki-hub.com',
+    icon: GraduationCapIcon,
+    id: 'theses',
+  },
+  {
+    href: 'https://recordings.finki-hub.com',
+    icon: VideoIcon,
+    id: 'recordings',
+  },
+  {
+    href: 'https://timetables.finki-hub.com',
+    icon: CalendarDaysIcon,
+    id: 'timetables',
+  },
+  { href: 'https://shell.finki-hub.com', icon: TerminalIcon, id: 'shell' },
+  { href: 'https://chat.finki-hub.com', icon: MessagesSquareIcon, id: 'chat' },
+] as const;
+
+export const Footer = () => {
+  const language = currentLanguage();
+  const links = useMemo(() => {
+    const collator = new Intl.Collator(language);
+    const labels = translations[language].footer.platforms;
+
+    return platforms
+      .map(({ href, icon, id }) => ({ href, icon, label: labels[id] }))
+      .sort((a, b) => collator.compare(a.label, b.label));
+  }, [language]);
+
+  return (
+    <HubFooter
+      disclaimer={t.footer.disclaimer}
+      discordUrl={DISCORD_URL}
+      githubUrl={GITHUB_URL}
+      homeLabel={t.header.home}
+      homeUrl={HUB_URL}
+      platforms={{ label: t.footer.otherPlatforms, links }}
+    />
+  );
+};

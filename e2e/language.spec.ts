@@ -9,6 +9,18 @@ test.describe('language', () => {
     page,
   }) => {
     await openPage(page, '/?preset=participation');
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Други платформи' })
+        .getByRole('link'),
+    ).toHaveText([
+      'Предмети',
+      'Распореди',
+      'Снимки',
+      'Трудови',
+      'Чат',
+      'Школка',
+    ]);
     await page.getByTestId('language-select').selectOption('en');
 
     await expect(
@@ -20,9 +32,44 @@ test.describe('language', () => {
     await expect(
       page.getByRole('radio', { name: PARTICIPATION }),
     ).toBeChecked();
-    await expect(page.getByRole('contentinfo')).toContainText(
-      'NBRM instructions',
+    const footer = page.getByRole('contentinfo');
+    await expect(
+      footer.getByRole('link', { name: 'FINKI Hub' }),
+    ).toHaveAttribute('href', 'https://finki-hub.com');
+    await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/finki-hub',
     );
+    await expect(footer.getByRole('link', { name: 'Discord' })).toHaveAttribute(
+      'href',
+      'https://discord.gg/finki-studenti-810997107376914444',
+    );
+    const platforms = footer.getByRole('navigation', {
+      name: 'Other platforms',
+    });
+    await expect(platforms.getByRole('link')).toHaveText([
+      'Chat',
+      'Courses',
+      'Recordings',
+      'Schedules',
+      'Shell',
+      'Theses',
+    ]);
+    await expect(
+      platforms.getByRole('link', { name: 'Schedules' }),
+    ).toHaveAttribute('href', 'https://timetables.finki-hub.com');
+    await expect(footer).toContainText('independent student organization');
+    const reminder = 'Check the amount and account before you pay.';
+    const privacy = 'Everything you enter stays in your browser.';
+
+    await expect(page.getByRole('region', { name: 'Preview' })).toContainText(
+      reminder,
+    );
+    await expect(
+      page.getByLabel('Remember my details on this device'),
+    ).toHaveAccessibleDescription(privacy);
+    await expect(footer).not.toContainText(reminder);
+    await expect(footer).not.toContainText(privacy);
 
     // Warnings follow the language too.
     await page

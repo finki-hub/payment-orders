@@ -3,6 +3,8 @@ import type { KtbFieldId } from './forms/ktb-order';
 // Relative imports: vite.config.js loads this file to write the preset pages.
 import { LANGUAGE_STORAGE_KEY } from './constants';
 import { en } from './locales/en';
+import { hubFooter } from './locales/hub-footer';
+import { paymentHints } from './locales/payment-hints';
 import { sq } from './locales/sq';
 import { tr } from './locales/tr';
 import { readStorage, writeStorage } from './safe-storage';
@@ -73,7 +75,7 @@ const mk = {
     purposeCodeHintEmpty: 'Може да остане празно, банката ја пополнува.',
     purposeCodeSuggestions: 'Предлози за шифра',
     rememberDelete: 'Избриши ги',
-    rememberHint: 'Се чуваат само во овој прелистувач.',
+    rememberHint: paymentHints.mk.privacy,
     rememberLabel: 'Запомни ги моите податоци на овој уред',
     resetPreset: 'Врати го шаблонот',
     revenueCodeOther: 'Друга шифра',
@@ -89,15 +91,7 @@ const mk = {
     today: 'Денес',
     todayFor: 'Денес за {label}',
   },
-  footer: {
-    disclaimer:
-      'ФИНКИ Хаб е студентски проект и не е поврзан со ФИНКИ, УКИМ или НБРМ. Проверете ги износот и сметката пред да платите.',
-    privacy: 'Сè што внесувате останува во вашиот прелистувач.',
-    sources: 'Извори',
-    sourcesKb: 'Водич на Комерцијална банка',
-    sourcesNbrm: 'Упатство на НБРМ',
-    sourcesNlb: 'Шифри за целта на плаќањето, НЛБ',
-  },
+  footer: hubFooter.mk,
   header: {
     github: 'GitHub репозиториум',
     home: 'ФИНКИ Хаб',
@@ -146,6 +140,7 @@ const mk = {
     ariaLabel:
       'Платен налог КТБ. Плаќач: {payer}. Примач: {payee}, сметка {payeeAccount}. Буџетски корисник: {budget}. Приходна шифра {revenueCode}, програма {programme}. Износ: {amount}. Опис: {description}.',
     empty: 'непополнето',
+    reminder: paymentHints.mk.reminder,
     title: 'Преглед',
     zoom: 'Зголеми',
     zoomClose: 'Затвори',
@@ -153,7 +148,7 @@ const mk = {
   },
   print: {
     button: 'Печати',
-    note: 'Ова е пример што го следи вистинскиот налог. Со него платете преку мобилно банкарство или пополнете налог во банка. Печатете на A4 без смалување.',
+    note: paymentHints.mk.instructions,
     title: 'Печати',
   },
   share: {

@@ -83,6 +83,7 @@ Pushes to `main` deploy to the Cloudflare Pages project `finki-hub-payment-order
 | `src/lib/text-fit.ts` | Wrapping and shrink-to-fit behind an injectable `measure` function |
 | `src/lib/i18n.ts` | Every UI string (Macedonian for now) |
 | `src/components/FormSheet.tsx` | Draws any layout file as one SVG |
+| [`src/components/HubFooter.tsx`](src/components/HubFooter.tsx) | Reusable FINKI Hub footer with [usage examples and translations](docs/hub-footer.md) |
 
 A new form (КТД, ВГ, ПГ) needs a new `*-layout.json`, a field config like `src/lib/forms/ktb-fields.ts` and an order type.
 

@@ -1,5 +1,8 @@
 import type { Translations } from '../i18n';
 
+import { hubFooter } from './hub-footer';
+import { paymentHints } from './payment-hints';
+
 export const en: Translations = {
   actions: {
     copied: 'Copied: {label}',
@@ -145,7 +148,7 @@ export const en: Translations = {
     purposeCodeHintEmpty: 'You can leave it empty, the bank fills it in.',
     purposeCodeSuggestions: 'Purpose code suggestions',
     rememberDelete: 'Delete them',
-    rememberHint: 'They are kept only in this browser.',
+    rememberHint: paymentHints.en.privacy,
     rememberLabel: 'Remember my details on this device',
     resetPreset: 'Restore the template',
     revenueCodeOther: 'Other code',
@@ -178,15 +181,7 @@ export const en: Translations = {
     revenueCode: 'Revenue code',
     submissionDate: 'Submission date',
   },
-  footer: {
-    disclaimer:
-      'FINKI Hub is a student project and is not affiliated with FCSE, UKIM or the NBRM. Check the amount and account before you pay.',
-    privacy: 'Everything you enter stays in your browser.',
-    sources: 'Sources',
-    sourcesKb: 'Komercijalna Banka guide',
-    sourcesNbrm: 'NBRM instructions',
-    sourcesNlb: 'Payment purpose codes, NLB',
-  },
+  footer: hubFooter.en,
   header: {
     github: 'GitHub repository',
     home: 'FINKI Hub',
@@ -235,6 +230,7 @@ export const en: Translations = {
     ariaLabel:
       'КТБ payment order. Payer: {payer}. Recipient: {payee}, account {payeeAccount}. Budget user: {budget}. Revenue code {revenueCode}, programme {programme}. Amount: {amount}. Description: {description}.',
     empty: 'not filled in',
+    reminder: paymentHints.en.reminder,
     title: 'Preview',
     zoom: 'Enlarge',
     zoomClose: 'Close',
@@ -242,7 +238,7 @@ export const en: Translations = {
   },
   print: {
     button: 'Print',
-    note: 'This is an example that follows the real order. Use it to pay through mobile banking or to fill in an order at the bank. Print on A4 without scaling.',
+    note: paymentHints.en.instructions,
     title: 'Print',
   },
   share: {
