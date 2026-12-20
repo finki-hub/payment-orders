@@ -20,9 +20,32 @@ test.describe('language', () => {
     await expect(
       page.getByRole('radio', { name: PARTICIPATION }),
     ).toBeChecked();
-    await expect(page.getByRole('contentinfo')).toContainText(
-      'NBRM instructions',
+    const footer = page.getByRole('contentinfo');
+    await expect(
+      footer.getByRole('link', { name: 'FINKI Hub' }),
+    ).toHaveAttribute('href', 'https://finki-hub.com');
+    await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/finki-hub',
     );
+    await expect(footer.getByRole('link', { name: 'Discord' })).toHaveAttribute(
+      'href',
+      'https://discord.gg/finki-studenti-810997107376914444',
+    );
+    await expect(footer.getByRole('link')).toHaveCount(3);
+    await expect(footer).toContainText('independent student organization');
+    await expect(footer).toContainText('Made with ❤️ for students of FCSE');
+    const reminder = 'Check the amount and account before you pay.';
+    const privacy = 'Everything you enter stays in your browser.';
+
+    await expect(page.getByRole('region', { name: 'Preview' })).toContainText(
+      reminder,
+    );
+    await expect(
+      page.getByLabel('Remember my details on this device'),
+    ).toHaveAccessibleDescription(privacy);
+    await expect(footer).not.toContainText(reminder);
+    await expect(footer).not.toContainText(privacy);
 
     // Warnings follow the language too.
     await page

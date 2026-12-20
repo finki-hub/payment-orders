@@ -146,7 +146,7 @@ export const sq: Translations = {
     purposeCodeHintEmpty: 'Mund ta lësh bosh, e plotëson banka.',
     purposeCodeSuggestions: 'Sugjerime për kodin',
     rememberDelete: 'Fshiji',
-    rememberHint: 'Ruhen vetëm në këtë shfletues.',
+    rememberHint: 'Gjithçka që shkruan mbetet në shfletuesin tënd.',
     rememberLabel: 'Mbaj mend të dhënat e mia në këtë pajisje',
     resetPreset: 'Rikthe shabllonin',
     revenueCodeOther: 'Kod tjetër',
@@ -181,12 +181,8 @@ export const sq: Translations = {
   },
   footer: {
     disclaimer:
-      'FINKI Hub është projekt studentor dhe nuk lidhet me FINKI-n, UKIM-in ose BPRMV-në. Kontrollo shumën dhe llogarinë para se të paguash.',
-    privacy: 'Gjithçka që shkruan mbetet në shfletuesin tënd.',
-    sources: 'Burimet',
-    sourcesKb: 'Udhëzuesi i Komercijalna Banka',
-    sourcesNbrm: 'Udhëzimi i BPRMV-së',
-    sourcesNlb: 'Kodet e qëllimit të pagesës, NLB',
+      'FINKI Hub është një organizatë e pavarur studentore që nuk ka lidhje me FINKI-n ose UKIM-in.',
+    madeWith: 'Krijuar me ❤️ për studentët e FINKI-t',
   },
   header: {
     github: 'Depoja në GitHub',
@@ -236,6 +232,7 @@ export const sq: Translations = {
     ariaLabel:
       'Urdhërpagesë КТБ. Paguesi: {payer}. Marrësi: {payee}, llogaria {payeeAccount}. Përdoruesi buxhetor: {budget}. Kodi i të ardhurave {revenueCode}, programi {programme}. Shuma: {amount}. Përshkrimi: {description}.',
     empty: 'pa plotësuar',
+    reminder: 'Kontrollo shumën dhe llogarinë para se të paguash.',
     title: 'Pamja',
     zoom: 'Zmadho',
     zoomClose: 'Mbyll',
@@ -243,7 +240,7 @@ export const sq: Translations = {
   },
   print: {
     button: 'Printo',
-    note: 'Ky është një shembull që ndjek urdhëresën e vërtetë. Përdore për të paguar me mobile banking ose për të plotësuar urdhëresën në bankë. Printo në A4 pa zvogëlim.',
+    note: 'Plotëso urdhërpagesën këtu, pastaj paguaj përmes e-banking ose në bankë.',
     title: 'Printo',
   },
   share: {

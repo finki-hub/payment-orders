@@ -17,12 +17,15 @@ export const PrintOptions = (props: PrintOptionsProps) => (
       onReveal={props.onRevealField}
       warnings={props.warnings}
     />
-    <p className="flex items-start gap-2 text-xs text-muted-foreground">
+    <div className="flex items-start gap-2">
       <InfoIcon
         aria-hidden="true"
-        className="mt-px size-3.5 shrink-0"
+        className="mt-0.5 size-4 shrink-0 text-muted-foreground"
       />
-      {t.print.note}
-    </p>
+      <div className="grid gap-1">
+        <p className="text-sm font-medium">{t.preview.reminder}</p>
+        <p className="text-xs text-muted-foreground">{t.print.note}</p>
+      </div>
+    </div>
   </div>
 );

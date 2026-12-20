@@ -145,7 +145,7 @@ export const tr: Translations = {
     purposeCodeHintEmpty: 'Boş bırakabilirsiniz, banka doldurur.',
     purposeCodeSuggestions: 'Amaç kodu önerileri',
     rememberDelete: 'Sil',
-    rememberHint: 'Yalnızca bu tarayıcıda saklanır.',
+    rememberHint: 'Girdiğiniz her şey tarayıcınızda kalır.',
     rememberLabel: 'Bilgilerimi bu cihazda hatırla',
     resetPreset: 'Şablonu geri yükle',
     revenueCodeOther: 'Diğer kod',
@@ -180,12 +180,8 @@ export const tr: Translations = {
   },
   footer: {
     disclaimer:
-      'FINKI Hub bir öğrenci projesidir ve FINKI, UKIM veya NBRM ile bağlantılı değildir. Ödemeden önce tutarı ve hesabı kontrol edin.',
-    privacy: 'Girdiğiniz her şey tarayıcınızda kalır.',
-    sources: 'Kaynaklar',
-    sourcesKb: 'Komercijalna Banka rehberi',
-    sourcesNbrm: 'NBRM talimatı',
-    sourcesNlb: 'Ödeme amacı kodları, NLB',
+      'FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir.',
+    madeWith: 'FINKI öğrencileri için ❤️ ile hazırlandı',
   },
   header: {
     github: 'GitHub deposu',
@@ -235,6 +231,7 @@ export const tr: Translations = {
     ariaLabel:
       'КТБ ödeme emri. Ödeyen: {payer}. Alıcı: {payee}, hesap {payeeAccount}. Bütçe kullanıcısı: {budget}. Gelir kodu {revenueCode}, program {programme}. Tutar: {amount}. Açıklama: {description}.',
     empty: 'doldurulmadı',
+    reminder: 'Ödemeden önce tutarı ve hesabı kontrol edin.',
     title: 'Önizleme',
     zoom: 'Büyüt',
     zoomClose: 'Kapat',
@@ -242,7 +239,7 @@ export const tr: Translations = {
   },
   print: {
     button: 'Yazdır',
-    note: 'Bu, gerçek ödeme emrini izleyen bir örnektir. Mobil bankacılıkla ödemek veya bankada ödeme emri doldurmak için kullanın. A4 kâğıda ölçeklemeden yazdırın.',
+    note: 'Ödeme emrini burada doldurun, ardından internet bankacılığı üzerinden veya bankada ödeme yapın.',
     title: 'Yazdır',
   },
   share: {
