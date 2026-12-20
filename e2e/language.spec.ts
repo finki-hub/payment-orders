@@ -47,7 +47,6 @@ test.describe('language', () => {
       platforms.getByRole('link', { name: 'Schedules' }),
     ).toHaveAttribute('href', 'https://timetables.finki-hub.com');
     await expect(footer).toContainText('independent student organization');
-    await expect(footer).toContainText('Made with ❤️ for students of FCSE');
     const reminder = 'Check the amount and account before you pay.';
     const privacy = 'Everything you enter stays in your browser.';
 

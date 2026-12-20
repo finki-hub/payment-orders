@@ -1,4 +1,5 @@
-import { HeartIcon, type LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
 import { siDiscord, siGithub } from 'simple-icons';
 
 type HubFooterProps = {
@@ -7,33 +8,11 @@ type HubFooterProps = {
   githubUrl: string;
   homeLabel: string;
   homeUrl: string;
-  madeWith: string;
   note?: string;
   platforms?: {
     label: string;
     links: ReadonlyArray<{ href: string; icon?: LucideIcon; label: string }>;
   };
-};
-
-const MadeWith = ({ text }: { text: string }) => {
-  const heart = '❤️';
-  const [before, after] = text.split(heart);
-
-  return (
-    <p className="col-span-full mt-1 border-t pt-5 text-center text-balance">
-      {before}
-      {after === undefined ? null : (
-        <span className="mx-0.5 inline-flex align-middle">
-          <HeartIcon
-            aria-hidden="true"
-            className="size-3.5 fill-current text-destructive"
-          />
-          <span className="sr-only">{heart}</span>
-        </span>
-      )}
-      {after}
-    </p>
-  );
 };
 
 export const HubFooter = ({
@@ -42,7 +21,6 @@ export const HubFooter = ({
   githubUrl,
   homeLabel,
   homeUrl,
-  madeWith,
   note,
   platforms,
 }: HubFooterProps) => (
@@ -116,7 +94,6 @@ export const HubFooter = ({
           </div>
         </nav>
       ) : null}
-      <MadeWith text={madeWith} />
     </div>
   </footer>
 );

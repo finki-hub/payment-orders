@@ -181,7 +181,6 @@ export const tr: Translations = {
   footer: {
     disclaimer:
       'FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir.',
-    madeWith: 'FINKI öğrencileri için ❤️ ile hazırlandı',
     otherPlatforms: 'Diğer platformlar',
     platforms: {
       chat: 'Sohbet',

@@ -40,7 +40,6 @@ export const Footer = () => (
     githubUrl={GITHUB_URL}
     homeLabel={t.header.home}
     homeUrl={HUB_URL}
-    madeWith={t.footer.madeWith}
     platforms={{
       label: t.footer.otherPlatforms,
       links: platforms.map(({ href, icon, id }) => ({

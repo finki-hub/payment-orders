@@ -181,7 +181,6 @@ export const en: Translations = {
   footer: {
     disclaimer:
       'FINKI Hub is an independent student organization unaffiliated with FCSE or UKIM.',
-    madeWith: 'Made with ❤️ for students of FCSE',
     otherPlatforms: 'Other platforms',
     platforms: {
       chat: 'Chat',

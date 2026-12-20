@@ -13,18 +13,17 @@ Use the Hub logo and name as a link home. Use the same GitHub organization and F
   githubUrl="https://github.com/finki-hub"
   homeLabel="ФИНКИ Хаб"
   homeUrl="https://finki-hub.com"
-  madeWith="Направено со ❤️ за студентите на ФИНКИ"
 />
 ```
 
-Pass the active home label, disclaimer and closing line on each render so the footer follows language changes.
+Pass the active home label and disclaimer on each render so the footer follows language changes.
 
-| Language | Home | Suggested statement | Closing line |
-| --- | --- | --- | --- |
-| MK | ФИНКИ Хаб | ФИНКИ Хаб е независна студентска организација која не е поврзана со ФИНКИ или УКИМ. | Направено со ❤️ за студентите на ФИНКИ |
-| EN | FINKI Hub | FINKI Hub is an independent student organization unaffiliated with FCSE or UKIM. | Made with ❤️ for students of FCSE |
-| SQ | FINKI Hub | FINKI Hub është një organizatë e pavarur studentore që nuk ka lidhje me FINKI-n ose UKIM-in. | Krijuar me ❤️ për studentët e FINKI-t |
-| TR | FINKI Hub | FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir. | FINKI öğrencileri için ❤️ ile hazırlandı |
+| Language | Home | Suggested statement |
+| --- | --- | --- |
+| MK | ФИНКИ Хаб | ФИНКИ Хаб е независна студентска организација која не е поврзана со ФИНКИ или УКИМ. |
+| EN | FINKI Hub | FINKI Hub is an independent student organization unaffiliated with FCSE or UKIM. |
+| SQ | FINKI Hub | FINKI Hub është një organizatë e pavarur studentore që nuk ka lidhje me FINKI-n ose UKIM-in. |
+| TR | FINKI Hub | FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir. |
 
 ## Site-specific content
 

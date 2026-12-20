@@ -182,7 +182,6 @@ export const sq: Translations = {
   footer: {
     disclaimer:
       'FINKI Hub është një organizatë e pavarur studentore që nuk ka lidhje me FINKI-n ose UKIM-in.',
-    madeWith: 'Krijuar me ❤️ për studentët e FINKI-t',
     otherPlatforms: 'Platforma të tjera',
     platforms: {
       chat: 'Biseda',
