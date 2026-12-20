@@ -7,6 +7,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 import { CANONICAL_URL } from './src/lib/constants.ts';
 import { translations } from './src/lib/i18n.ts';
+import { paymentsIndex } from './src/lib/payments-index.ts';
 import {
   pageMeta,
   PRESET_PAGE_IDS,
@@ -101,6 +102,11 @@ const presetPages = {
     writeFileSync(
       join(options.dir, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+    );
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- Vite's own output directory.
+    writeFileSync(
+      join(options.dir, 'payments.json'),
+      `${JSON.stringify(paymentsIndex())}\n`,
     );
   },
 };
