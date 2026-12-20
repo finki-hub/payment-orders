@@ -27,6 +27,6 @@ Pass the active home label and disclaimer on each render so the footer follows l
 
 ## Site-specific content
 
-Use the optional `platforms` prop for links to the other Hub services. Pass a translated navigation `label` and a `links` array of `{ href, icon, label }` entries in homepage order. Each optional `icon` is a Lucide component. Keep the translated name visible beside it. Exclude the current site and Learnify. The links open in new tabs to preserve work on the current page. Omit `platforms` or pass an empty list for the original compact footer.
+Use the optional `platforms` prop for links to the other Hub services. Pass a translated navigation `label` and a `links` array of `{ href, icon, label }` entries sorted alphabetically by the displayed label in the active language. Each optional `icon` is a Lucide component. Keep the translated name visible beside it. Exclude the current site and Learnify. The links open in new tabs to preserve work on the current page. Omit `platforms` or pass an empty list for the original compact footer.
 
 An optional `note` can appear below the disclaimer. [Payment Orders](../src/components/Footer.tsx) keeps its payment reminder below the order preview and its privacy note beside the option to remember payer details.

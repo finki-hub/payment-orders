@@ -9,6 +9,18 @@ test.describe('language', () => {
     page,
   }) => {
     await openPage(page, '/?preset=participation');
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Други платформи' })
+        .getByRole('link'),
+    ).toHaveText([
+      'Предмети',
+      'Распореди',
+      'Снимки',
+      'Трудови',
+      'Чет',
+      'Школка',
+    ]);
     await page.getByTestId('language-select').selectOption('en');
 
     await expect(
@@ -36,12 +48,12 @@ test.describe('language', () => {
       name: 'Other platforms',
     });
     await expect(platforms.getByRole('link')).toHaveText([
+      'Chat',
       'Courses',
-      'Theses',
       'Recordings',
       'Schedules',
       'Shell',
-      'Chat',
+      'Theses',
     ]);
     await expect(
       platforms.getByRole('link', { name: 'Schedules' }),
