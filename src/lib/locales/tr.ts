@@ -1,5 +1,8 @@
 import type { Translations } from '../i18n';
 
+import { hubFooter } from './hub-footer';
+import { paymentHints } from './payment-hints';
+
 export const tr: Translations = {
   actions: {
     copied: 'Kopyalandı: {label}',
@@ -145,7 +148,7 @@ export const tr: Translations = {
     purposeCodeHintEmpty: 'Boş bırakabilirsiniz, banka doldurur.',
     purposeCodeSuggestions: 'Amaç kodu önerileri',
     rememberDelete: 'Sil',
-    rememberHint: 'Girdiğiniz her şey tarayıcınızda kalır.',
+    rememberHint: paymentHints.tr.privacy,
     rememberLabel: 'Bilgilerimi bu cihazda hatırla',
     resetPreset: 'Şablonu geri yükle',
     revenueCodeOther: 'Diğer kod',
@@ -178,19 +181,7 @@ export const tr: Translations = {
     revenueCode: 'Gelir kodu',
     submissionDate: 'Teslim tarihi',
   },
-  footer: {
-    disclaimer:
-      'FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir.',
-    otherPlatforms: 'Diğer platformlar',
-    platforms: {
-      chat: 'Sohbet',
-      courses: 'Dersler',
-      recordings: 'Kayıtlar',
-      shell: 'Terminal',
-      theses: 'Tezler',
-      timetables: 'Ders programları',
-    },
-  },
+  footer: hubFooter.tr,
   header: {
     github: 'GitHub deposu',
     home: 'FINKI Hub',
@@ -239,7 +230,7 @@ export const tr: Translations = {
     ariaLabel:
       'КТБ ödeme emri. Ödeyen: {payer}. Alıcı: {payee}, hesap {payeeAccount}. Bütçe kullanıcısı: {budget}. Gelir kodu {revenueCode}, program {programme}. Tutar: {amount}. Açıklama: {description}.',
     empty: 'doldurulmadı',
-    reminder: 'Ödemeden önce tutarı ve hesabı kontrol edin.',
+    reminder: paymentHints.tr.reminder,
     title: 'Önizleme',
     zoom: 'Büyüt',
     zoomClose: 'Kapat',
@@ -247,7 +238,7 @@ export const tr: Translations = {
   },
   print: {
     button: 'Yazdır',
-    note: 'Ödeme emrini burada doldurun, ardından internet bankacılığı üzerinden veya bankada ödeme yapın.',
+    note: paymentHints.tr.instructions,
     title: 'Yazdır',
   },
   share: {

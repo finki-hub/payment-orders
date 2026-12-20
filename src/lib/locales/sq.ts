@@ -1,5 +1,8 @@
 import type { Translations } from '../i18n';
 
+import { hubFooter } from './hub-footer';
+import { paymentHints } from './payment-hints';
+
 export const sq: Translations = {
   actions: {
     copied: 'U kopjua: {label}',
@@ -146,7 +149,7 @@ export const sq: Translations = {
     purposeCodeHintEmpty: 'Mund ta lësh bosh, e plotëson banka.',
     purposeCodeSuggestions: 'Sugjerime për kodin',
     rememberDelete: 'Fshiji',
-    rememberHint: 'Gjithçka që shkruan mbetet në shfletuesin tënd.',
+    rememberHint: paymentHints.sq.privacy,
     rememberLabel: 'Mbaj mend të dhënat e mia në këtë pajisje',
     resetPreset: 'Rikthe shabllonin',
     revenueCodeOther: 'Kod tjetër',
@@ -179,19 +182,7 @@ export const sq: Translations = {
     revenueCode: 'Kodi i të ardhurave',
     submissionDate: 'Data e dorëzimit',
   },
-  footer: {
-    disclaimer:
-      'FINKI Hub është një organizatë e pavarur studentore që nuk ka lidhje me FINKI-n ose UKIM-in.',
-    otherPlatforms: 'Platforma të tjera',
-    platforms: {
-      chat: 'Biseda',
-      courses: 'Lëndët',
-      recordings: 'Regjistrimet',
-      shell: 'Terminali',
-      theses: 'Punime diplome',
-      timetables: 'Oraret',
-    },
-  },
+  footer: hubFooter.sq,
   header: {
     github: 'Depoja në GitHub',
     home: 'FINKI Hub',
@@ -240,7 +231,7 @@ export const sq: Translations = {
     ariaLabel:
       'Urdhërpagesë КТБ. Paguesi: {payer}. Marrësi: {payee}, llogaria {payeeAccount}. Përdoruesi buxhetor: {budget}. Kodi i të ardhurave {revenueCode}, programi {programme}. Shuma: {amount}. Përshkrimi: {description}.',
     empty: 'pa plotësuar',
-    reminder: 'Kontrollo shumën dhe llogarinë para se të paguash.',
+    reminder: paymentHints.sq.reminder,
     title: 'Pamja',
     zoom: 'Zmadho',
     zoomClose: 'Mbyll',
@@ -248,7 +239,7 @@ export const sq: Translations = {
   },
   print: {
     button: 'Printo',
-    note: 'Plotëso urdhërpagesën këtu, pastaj paguaj përmes e-banking ose në bankë.',
+    note: paymentHints.sq.instructions,
     title: 'Printo',
   },
   share: {

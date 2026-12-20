@@ -3,6 +3,8 @@ import type { KtbFieldId } from './forms/ktb-order';
 // Relative imports: vite.config.js loads this file to write the preset pages.
 import { LANGUAGE_STORAGE_KEY } from './constants';
 import { en } from './locales/en';
+import { hubFooter } from './locales/hub-footer';
+import { paymentHints } from './locales/payment-hints';
 import { sq } from './locales/sq';
 import { tr } from './locales/tr';
 import { readStorage, writeStorage } from './safe-storage';
@@ -73,7 +75,7 @@ const mk = {
     purposeCodeHintEmpty: 'Може да остане празно, банката ја пополнува.',
     purposeCodeSuggestions: 'Предлози за шифра',
     rememberDelete: 'Избриши ги',
-    rememberHint: 'Сè што внесувате останува во вашиот прелистувач.',
+    rememberHint: paymentHints.mk.privacy,
     rememberLabel: 'Запомни ги моите податоци на овој уред',
     resetPreset: 'Врати го шаблонот',
     revenueCodeOther: 'Друга шифра',
@@ -89,19 +91,7 @@ const mk = {
     today: 'Денес',
     todayFor: 'Денес за {label}',
   },
-  footer: {
-    disclaimer:
-      'ФИНКИ Хаб е независна студентска организација која не е поврзана со ФИНКИ или УКИМ.',
-    otherPlatforms: 'Други платформи',
-    platforms: {
-      chat: 'Чет',
-      courses: 'Предмети',
-      recordings: 'Снимки',
-      shell: 'Школка',
-      theses: 'Трудови',
-      timetables: 'Распореди',
-    },
-  },
+  footer: hubFooter.mk,
   header: {
     github: 'GitHub репозиториум',
     home: 'ФИНКИ Хаб',
@@ -150,7 +140,7 @@ const mk = {
     ariaLabel:
       'Платен налог КТБ. Плаќач: {payer}. Примач: {payee}, сметка {payeeAccount}. Буџетски корисник: {budget}. Приходна шифра {revenueCode}, програма {programme}. Износ: {amount}. Опис: {description}.',
     empty: 'непополнето',
-    reminder: 'Проверете ги износот и сметката пред да платите.',
+    reminder: paymentHints.mk.reminder,
     title: 'Преглед',
     zoom: 'Зголеми',
     zoomClose: 'Затвори',
@@ -158,7 +148,7 @@ const mk = {
   },
   print: {
     button: 'Печати',
-    note: 'Тука ја пополнувате уплатницата, а плаќате преку е-банкарство или во банка.',
+    note: paymentHints.mk.instructions,
     title: 'Печати',
   },
   share: {

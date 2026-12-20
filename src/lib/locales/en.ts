@@ -1,5 +1,8 @@
 import type { Translations } from '../i18n';
 
+import { hubFooter } from './hub-footer';
+import { paymentHints } from './payment-hints';
+
 export const en: Translations = {
   actions: {
     copied: 'Copied: {label}',
@@ -145,7 +148,7 @@ export const en: Translations = {
     purposeCodeHintEmpty: 'You can leave it empty, the bank fills it in.',
     purposeCodeSuggestions: 'Purpose code suggestions',
     rememberDelete: 'Delete them',
-    rememberHint: 'Everything you enter stays in your browser.',
+    rememberHint: paymentHints.en.privacy,
     rememberLabel: 'Remember my details on this device',
     resetPreset: 'Restore the template',
     revenueCodeOther: 'Other code',
@@ -178,19 +181,7 @@ export const en: Translations = {
     revenueCode: 'Revenue code',
     submissionDate: 'Submission date',
   },
-  footer: {
-    disclaimer:
-      'FINKI Hub is an independent student organization unaffiliated with FCSE or UKIM.',
-    otherPlatforms: 'Other platforms',
-    platforms: {
-      chat: 'Chat',
-      courses: 'Courses',
-      recordings: 'Recordings',
-      shell: 'Shell',
-      theses: 'Theses',
-      timetables: 'Schedules',
-    },
-  },
+  footer: hubFooter.en,
   header: {
     github: 'GitHub repository',
     home: 'FINKI Hub',
@@ -239,7 +230,7 @@ export const en: Translations = {
     ariaLabel:
       'КТБ payment order. Payer: {payer}. Recipient: {payee}, account {payeeAccount}. Budget user: {budget}. Revenue code {revenueCode}, programme {programme}. Amount: {amount}. Description: {description}.',
     empty: 'not filled in',
-    reminder: 'Check the amount and account before you pay.',
+    reminder: paymentHints.en.reminder,
     title: 'Preview',
     zoom: 'Enlarge',
     zoomClose: 'Close',
@@ -247,7 +238,7 @@ export const en: Translations = {
   },
   print: {
     button: 'Print',
-    note: 'Fill in the payment order here, then pay online or at a bank.',
+    note: paymentHints.en.instructions,
     title: 'Print',
   },
   share: {
