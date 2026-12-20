@@ -182,6 +182,16 @@ export const en: Translations = {
     disclaimer:
       'FINKI Hub is an independent student organization unaffiliated with FCSE or UKIM.',
     madeWith: 'Made with ❤️ for students of FCSE',
+    otherPlatforms: 'Other platforms',
+    platforms: {
+      chat: 'Chat',
+      courses: 'Courses',
+      learnify: 'Learnify',
+      recordings: 'Recordings',
+      shell: 'Shell',
+      theses: 'Theses',
+      timetables: 'Schedules',
+    },
   },
   header: {
     github: 'GitHub repository',

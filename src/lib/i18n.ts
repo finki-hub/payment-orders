@@ -93,6 +93,16 @@ const mk = {
     disclaimer:
       'ФИНКИ Хаб е независна студентска организација која не е поврзана со ФИНКИ или УКИМ.',
     madeWith: 'Направено со ❤️ за студентите на ФИНКИ',
+    otherPlatforms: 'Други платформи',
+    platforms: {
+      chat: 'Чет',
+      courses: 'Предмети',
+      learnify: 'Learnify',
+      recordings: 'Снимки',
+      shell: 'Школка',
+      theses: 'Трудови',
+      timetables: 'Распореди',
+    },
   },
   header: {
     github: 'GitHub репозиториум',

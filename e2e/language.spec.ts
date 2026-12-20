@@ -32,7 +32,16 @@ test.describe('language', () => {
       'href',
       'https://discord.gg/finki-studenti-810997107376914444',
     );
-    await expect(footer.getByRole('link')).toHaveCount(3);
+    const platforms = footer.getByRole('navigation', {
+      name: 'Other platforms',
+    });
+    await expect(platforms.getByRole('link')).toHaveCount(7);
+    await expect(platforms.getByRole('link', { name: 'Payments' })).toHaveCount(
+      0,
+    );
+    await expect(
+      platforms.getByRole('link', { name: 'Schedules' }),
+    ).toHaveAttribute('href', 'https://timetables.finki-hub.com');
     await expect(footer).toContainText('independent student organization');
     await expect(footer).toContainText('Made with ❤️ for students of FCSE');
     const reminder = 'Check the amount and account before you pay.';

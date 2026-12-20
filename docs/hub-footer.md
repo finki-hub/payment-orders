@@ -28,4 +28,6 @@ Pass the active home label, disclaimer and closing line on each render so the fo
 
 ## Site-specific content
 
+Use the optional `platforms` prop for links to the other Hub services. Pass a translated navigation `label` and a `links` array of `{ href, label }` entries in homepage order. Exclude the current site. The links open in new tabs to preserve work on the current page. Omit `platforms` or pass an empty list for the original compact footer.
+
 An optional `note` can appear below the disclaimer. [Payment Orders](../src/components/Footer.tsx) keeps its payment reminder below the order preview and its privacy note beside the option to remember payer details.

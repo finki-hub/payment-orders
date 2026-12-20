@@ -182,6 +182,16 @@ export const tr: Translations = {
     disclaimer:
       'FINKI Hub bağımsız bir öğrenci kuruluşudur ve FINKI veya UKIM ile bağlantılı değildir.',
     madeWith: 'FINKI öğrencileri için ❤️ ile hazırlandı',
+    otherPlatforms: 'Diğer platformlar',
+    platforms: {
+      chat: 'Sohbet',
+      courses: 'Dersler',
+      learnify: 'Learnify',
+      recordings: 'Kayıtlar',
+      shell: 'Terminal',
+      theses: 'Tezler',
+      timetables: 'Ders programları',
+    },
   },
   header: {
     github: 'GitHub deposu',
