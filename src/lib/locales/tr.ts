@@ -132,7 +132,7 @@ export const tr: Translations = {
     budgetUserPick: 'Bütçe kullanıcısı',
     clearPurposeCode: 'Temizle',
     credits: 'Kredi sayısı',
-    creditsFormula: '{credits} × {price} den. = {total} den.',
+    creditsFormula: '{credits} × {price} den. {equals} {total} den.',
     creditsQuota: 'Okuduğunuz kontenjan',
     dateHint: 'Örneğin 09122026. Elle yazacaksanız boş bırakın.',
     descriptionCounter: '{count}/{max} karakter',

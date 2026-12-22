@@ -131,7 +131,7 @@ export const en: Translations = {
     budgetUserPick: 'Budget user',
     clearPurposeCode: 'Clear',
     credits: 'Number of credits',
-    creditsFormula: '{credits} × {price} MKD = {total} MKD',
+    creditsFormula: '{credits} × {price} MKD {equals} {total} MKD',
     creditsQuota: 'You study in',
     dateHint: 'For example 09122026. Leave it empty to write it by hand.',
     descriptionCounter: '{count}/{max} characters',

@@ -56,7 +56,7 @@ const mk = {
     budgetUserPick: 'Буџетски корисник',
     clearPurposeCode: 'Исчисти',
     credits: 'Број на кредити',
-    creditsFormula: '{credits} × {price} ден. = {total} ден.',
+    creditsFormula: '{credits} × {price} ден. {equals} {total} ден.',
     creditsQuota: 'Студирате во',
     dateHint: 'На пример 09122026. Оставете празно ако ќе го пишувате рачно.',
     descriptionCounter: '{count}/{max} знаци',

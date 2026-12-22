@@ -49,6 +49,8 @@ export const CreditCalculator = ({
     (entry) => entry.id === choice.quotaId,
   );
   const total = participationTotal(choice.credits, price);
+  const isRounded =
+    price !== undefined && total !== Number(choice.credits) * price.price;
 
   return (
     <div
@@ -92,6 +94,7 @@ export const CreditCalculator = ({
         >
           {format(t.editor.creditsFormula, {
             credits: choice.credits.trim(),
+            equals: isRounded ? '≈' : '=',
             price: shortDeni(Math.round(price.price * 100)),
             total: displayDeni(Math.round(total * 100)),
           })}
