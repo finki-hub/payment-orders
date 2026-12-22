@@ -24,7 +24,8 @@ export const sq: Translations = {
     budgetUsers: { finki: 'FINKI', ukim: 'UKIM (Rektorati)' },
     creditPrices: {
       cofinanced: 'Bashkëfinancim',
-      masters: 'Studime master',
+      masters: 'Studime master njëvjeçare',
+      'masters-two-year': 'Studime master dyvjeçare',
       ssp: 'Studime profesionale për programim',
       state: 'Kuota shtetërore',
     },

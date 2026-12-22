@@ -91,7 +91,7 @@ export const CreditCalculator = ({
         >
           {format(t.editor.creditsFormula, {
             credits: choice.credits.trim(),
-            price: price.price,
+            price: String(price.price).replace('.', ','),
             total: displayDeni(Math.round(total * 100)),
           })}
           {instalments > 1
