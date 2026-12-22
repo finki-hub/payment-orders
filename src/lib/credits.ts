@@ -34,8 +34,8 @@ export const writeCreditChoice = (choice: CreditChoice): void => {
   writeStorage(CREDITS_STORAGE_KEY, JSON.stringify(choice));
 };
 
-// Participation: credits × price per credit, or null while the credits are
-// not a whole number above zero.
+// Participation: credits × price per credit, rounded up to a whole denar, or
+// null while the credits are not a whole number above zero.
 export const participationTotal = (
   credits: string,
   price: CreditPrice | undefined,
@@ -46,5 +46,5 @@ export const participationTotal = (
 
   const count = Number(trimmed);
 
-  return count > 0 ? count * price.price : null;
+  return count > 0 ? Math.ceil(count * price.price) : null;
 };

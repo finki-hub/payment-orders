@@ -65,7 +65,8 @@ export const variantDeni = (
   return fixed + items;
 };
 
-// Participation in deni, split into equal instalments (rounded to the deni).
+// Participation in deni, split into equal instalments, each rounded up to a
+// whole denar.
 export const participationDeni = (
   choice: CreditChoice,
   instalments = 1,
@@ -75,7 +76,7 @@ export const participationDeni = (
     presetsData.creditPrices.find((entry) => entry.id === choice.quotaId),
   );
 
-  return total === null ? null : Math.round((total * 100) / instalments);
+  return total === null ? null : Math.ceil(total / instalments) * 100;
 };
 
 export type Season = 'summer' | 'winter';
