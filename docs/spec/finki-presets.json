@@ -1,6 +1,6 @@
 {
   "$comment": "FINKI / UKIM fee presets for the КТБ form. All of them pay into the Treasury account (MK07 100000000063095) with a budget-user account that says whose money it is. Revenue codes and accounts were confirmed by the maintainer from FINKI's own instructions (Dec 2026). All presets were confirmed by the maintainer (Dec 2026); set needsVerification to true for any new value that still has to be checked. Never invent values: leave a field null when it is not known. Groups sort the presets in the picker. perSemester marks the payments due every semester (or only in winter) for the semester planner. choices offer fixed variants (amount and description); perItem multiplies a fee by a count; amount and description are the first choice (and one item). The administrative fee (таксена марка) is a public revenue: it goes to the payer's municipality through the collection account 840-XXX-03161 (account \"municipality\", XXX from municipalities.json), with no budget-user account, its own programme and no purpose code.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-22",
   "defaults": {
     "payeeName": "Трезор на Министерството за финансии",
     "payeeAccount": "100000000063095",
