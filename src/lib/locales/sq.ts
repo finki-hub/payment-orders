@@ -132,7 +132,7 @@ export const sq: Translations = {
     budgetUserPick: 'Përdoruesi buxhetor',
     clearPurposeCode: 'Pastro',
     credits: 'Numri i krediteve',
-    creditsFormula: '{credits} × {price} den. = {total} den.',
+    creditsFormula: '{credits} × {price} den. {equals} {total} den.',
     creditsQuota: 'Studion në',
     dateHint: 'Për shembull 09122026. Lëre bosh nëse do ta shkruash me dorë.',
     descriptionCounter: '{count}/{max} shenja',

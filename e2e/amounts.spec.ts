@@ -29,12 +29,14 @@ test.describe('amounts', () => {
       label: 'Стручни студии за програмирање',
     });
     await expect(amountInput(page)).toHaveValue('18450,00');
-    await expect(calculator).toContainText('30 × 615 ден.');
+    await expect(calculator).toContainText('30 × 615 ден. = 18.450,00 ден.');
     await calculator.getByLabel(QUOTA).selectOption({
       label: 'Двогодишни магистерски студии',
     });
     await expect(amountInput(page)).toHaveValue('38438,00');
-    await expect(calculator).toContainText('30 × 1.281,25 ден.');
+    await expect(calculator).toContainText(
+      '30 × 1.281,25 ден. ≈ 38.438,00 ден.',
+    );
     await calculator.getByLabel(QUOTA).selectOption({
       label: 'Стручни студии за програмирање',
     });
