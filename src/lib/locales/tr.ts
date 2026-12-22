@@ -24,7 +24,8 @@ export const tr: Translations = {
     budgetUsers: { finki: 'FINKI', ukim: 'UKIM (Rektörlük)' },
     creditPrices: {
       cofinanced: 'Ortak finansman',
-      masters: 'Yüksek lisans',
+      masters: 'Bir yıllık yüksek lisans',
+      'masters-two-year': 'İki yıllık yüksek lisans',
       ssp: 'Programlama meslek yüksekokulu',
       state: 'Devlet kontenjanı',
     },

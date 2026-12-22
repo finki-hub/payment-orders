@@ -24,7 +24,8 @@ export const en: Translations = {
     budgetUsers: { finki: 'FCSE', ukim: 'UKIM (Rectorate)' },
     creditPrices: {
       cofinanced: 'Co-financing',
-      masters: "Master's studies",
+      masters: "One-year master's studies",
+      'masters-two-year': "Two-year master's studies",
       ssp: 'Professional studies in programming',
       state: 'State quota',
     },

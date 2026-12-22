@@ -9,6 +9,7 @@ import {
   amountFromDeni,
   displayDeni,
   participationDeni,
+  shortDeni,
 } from '@/lib/preset-amounts';
 import { presetsData } from '@/lib/presets';
 
@@ -91,7 +92,7 @@ export const CreditCalculator = ({
         >
           {format(t.editor.creditsFormula, {
             credits: choice.credits.trim(),
-            price: price.price,
+            price: shortDeni(Math.round(price.price * 100)),
             total: displayDeni(Math.round(total * 100)),
           })}
           {instalments > 1

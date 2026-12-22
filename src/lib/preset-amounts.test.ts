@@ -42,6 +42,9 @@ describe('preset amounts', () => {
     expect(participationDeni({ credits: '30', quotaId: 'masters' })).toBe(
       5_535_000,
     );
+    expect(
+      participationDeni({ credits: '30', quotaId: 'masters-two-year' }),
+    ).toBe(3_843_750);
     expect(participationDeni({ credits: '', quotaId: 'state' })).toBeNull();
   });
 
