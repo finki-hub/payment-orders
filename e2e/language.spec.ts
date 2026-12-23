@@ -21,7 +21,18 @@ test.describe('language', () => {
       'Чат',
       'Школка',
     ]);
-    await page.getByTestId('language-select').selectOption('en');
+    const trigger = page.getByRole('button', { name: 'Јазик' });
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'Јазик' });
+    await expect(menu.getByRole('menuitemradio')).toHaveCount(4);
+    await expect(
+      menu.getByRole('menuitemradio', { name: 'Македонски' }),
+    ).toHaveAttribute('aria-checked', 'true');
+    await menu.getByRole('menuitemradio', { name: 'English' }).click();
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Language' })).toHaveText(
+      'EN',
+    );
 
     await expect(
       page.getByRole('heading', { exact: true, level: 2, name: 'Payments' }),
@@ -87,7 +98,17 @@ test.describe('language', () => {
 
   test('the choice is remembered', async ({ page }) => {
     await openPage(page);
-    await page.getByTestId('language-select').selectOption('sq');
+    const trigger = page.getByRole('button', { name: 'Јазик' });
+    await trigger.press('Enter');
+    await expect(
+      page.getByRole('menuitemradio', { name: 'Македонски' }),
+    ).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(
+      page.getByRole('menuitemradio', { name: 'Shqip' }),
+    ).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Gjuha' })).toHaveText('SQ');
     await page.reload();
 
     await expect(
