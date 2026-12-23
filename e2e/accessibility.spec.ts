@@ -24,6 +24,14 @@ type Scene = { name: string; setup: (page: Page) => Promise<void> };
 const IKSA = '/?preset=iksa';
 
 const SCENES: Scene[] = [
+  {
+    name: 'language menu open',
+    setup: async (page) => {
+      await openPage(page);
+      await page.getByRole('button', { name: 'Јазик' }).click();
+      await expect(page.getByRole('menu', { name: 'Јазик' })).toBeVisible();
+    },
+  },
   { name: 'blank form', setup: async (page) => openPage(page) },
   { name: 'preset', setup: async (page) => openPage(page, IKSA) },
   {

@@ -153,6 +153,14 @@
   }
 }
 
+/* Use the shared menu accent, with extra contrast for the small code on
+   the tinted selection. Keep the rest of the page on its own theme. */
+[data-kb-theme="light"] .language-picker {
+  --primary: 142 70% 31%;
+  --ring: var(--primary);
+  --language-code: color-mix(in srgb, hsl(var(--primary)) 85%, hsl(var(--foreground)));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
