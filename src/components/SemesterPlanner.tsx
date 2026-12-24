@@ -28,7 +28,7 @@ export const SemesterPlanner = ({
     data-testid="semester-planner"
   >
     <p className="text-sm font-semibold">{t.presets.planTitle}</p>
-    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 max-[359px]:grid-cols-[5.5rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 max-[360px]:grid-cols-[5.5rem_minmax(0,1fr)]">
       <fieldset className="col-span-2 grid gap-1.5">
         <legend className="mb-1.5 text-sm font-medium">
           {t.presets.season}
