@@ -1,6 +1,11 @@
 /* eslint-disable camelcase -- PostHog option and property names are snake_case. */
 import type { CaptureResult, PostHog } from 'posthog-js';
 
+import {
+  exceptionDimensions,
+  observeErrors,
+  pageviewReferrerKind,
+} from '@/lib/browser-telemetry';
 import { ANALYTICS_SERVICE } from '@/lib/constants';
 import { BLANK_PRESET_ID, presets } from '@/lib/presets';
 
@@ -96,8 +101,10 @@ const eventDimensions = (
   input: Properties,
 ): null | Properties => {
   switch (event) {
+    case '$exception':
+      return exceptionDimensions(input, ANALYTICS_SERVICE);
     case '$pageview':
-      return {};
+      return { referrer_kind: pageviewReferrerKind(input['navigation_type']) };
     case '$web_vitals':
       return webVitalsDimensions(input);
     case 'order_printed':
@@ -227,12 +234,21 @@ const captureSafely = (
   }
 };
 
+// Bundled because external scripts are never loaded (see below). A failure
+// only loses web vitals, not the rest of the analytics.
+const loadWebVitals = async () => {
+  try {
+    await import('posthog-js/dist/web-vitals');
+  } catch {
+    // Web vitals are optional.
+  }
+};
+
 const loadPostHog = async () => {
   try {
     const [{ posthog }] = await Promise.all([
       import('posthog-js'),
-      // Bundled because external scripts are never loaded (see below).
-      import('posthog-js/dist/web-vitals'),
+      loadWebVitals(),
     ]);
 
     posthog.init(posthogKey, {
@@ -242,7 +258,7 @@ const loadPostHog = async () => {
       autocapture: false,
       before_send: (event) => sanitizeEvent(event),
       capture_dead_clicks: false,
-      // Exception messages and stacks cannot be sanitized.
+      // The SDK would send messages; browser-telemetry.ts reports errors without.
       capture_exceptions: false,
       capture_heatmaps: false,
       capture_pageleave: false,
@@ -277,15 +293,7 @@ const loadPostHog = async () => {
   }
 };
 
-export const initAnalytics = (): void => {
-  if (posthogKey.length === 0) {
-    return;
-  }
-
-  sdk.loading ??= loadPostHog();
-};
-
-const track = ({ event, properties }: AnalyticsEvent): void => {
+const captureQueued = (event: string, properties: Properties): void => {
   if (posthogKey.length === 0) {
     return;
   }
@@ -298,7 +306,20 @@ const track = ({ event, properties }: AnalyticsEvent): void => {
   }
 };
 
-// The only events the app sends. Each takes ids, never field values.
+const track = ({ event, properties }: AnalyticsEvent): void => {
+  captureQueued(event, properties);
+};
+
+export const initAnalytics = (): void => {
+  if (posthogKey.length === 0 || sdk.loading) {
+    return;
+  }
+
+  sdk.loading = loadPostHog();
+  observeErrors(captureQueued, ANALYTICS_SERVICE);
+};
+
+// The only events the app sends itself. Each takes ids, never field values.
 export const trackPresetSelected = (presetId: string): void => {
   track({ event: 'preset_selected', properties: { preset_id: presetId } });
 };

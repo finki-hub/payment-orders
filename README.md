@@ -55,7 +55,7 @@ Install the Playwright browsers once with `npx playwright install chromium firef
 
 ### Analytics (optional)
 
-Copy `.env.example` to `.env` and set `VITE_POSTHOG_KEY` to enable PostHog. Only an allowlist of events is sent (`$pageview`, `$web_vitals`, `preset_selected`, `order_printed`, `value_copied`, `share_link_copied`), and none of them carries a field value.
+Copy `.env.example` to `.env` and set `VITE_POSTHOG_KEY` to enable PostHog. Only an allowlist of events is sent (`$pageview`, `$web_vitals`, `$exception`, `preset_selected`, `order_printed`, `value_copied`, `share_link_copied`), and none of them carries a field value. `$pageview` says only what kind of site the visit came from (`referrer_kind`), and `$exception` only the error's type and where in the code it happened, never its message.
 
 ### Security headers
 
