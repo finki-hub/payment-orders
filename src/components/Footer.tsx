@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  CalendarClockIcon,
   CalendarDaysIcon,
   GraduationCapIcon,
   MessagesSquareIcon,
@@ -28,6 +29,11 @@ const platforms = [
     href: 'https://timetables.finki-hub.com',
     icon: CalendarDaysIcon,
     id: 'timetables',
+  },
+  {
+    href: 'https://dalieispitna.finki-hub.com',
+    icon: CalendarClockIcon,
+    id: 'exams',
   },
   { href: 'https://shell.finki-hub.com', icon: TerminalIcon, id: 'shell' },
   { href: 'https://chat.finki-hub.com', icon: MessagesSquareIcon, id: 'chat' },

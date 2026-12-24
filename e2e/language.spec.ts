@@ -14,6 +14,7 @@ test.describe('language', () => {
         .getByRole('navigation', { name: 'Други платформи' })
         .getByRole('link'),
     ).toHaveText([
+      'Испити',
       'Предмети',
       'Распореди',
       'Снимки',
@@ -50,6 +51,7 @@ test.describe('language', () => {
     await expect(platforms.getByRole('link')).toHaveText([
       'Chat',
       'Courses',
+      'Exams',
       'Recordings',
       'Schedules',
       'Shell',
