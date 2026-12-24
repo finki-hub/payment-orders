@@ -316,7 +316,7 @@ export const initAnalytics = (): void => {
   }
 
   sdk.loading = loadPostHog();
-  observeErrors(captureQueued, ANALYTICS_SERVICE);
+  observeErrors(captureQueued);
 };
 
 // The only events the app sends itself. Each takes ids, never field values.
