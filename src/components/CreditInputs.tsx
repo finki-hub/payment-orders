@@ -19,7 +19,7 @@ export const CreditInputs = ({
   onChoice,
 }: CreditInputsProps) => (
   <>
-    <div className="grid gap-1.5">
+    <div className="grid content-end gap-1.5">
       <label
         className="text-sm font-medium"
         htmlFor={fieldId(`${idPrefix}credits`)}
@@ -38,7 +38,7 @@ export const CreditInputs = ({
         value={choice.credits}
       />
     </div>
-    <div className="grid gap-1.5">
+    <div className="grid content-end gap-1.5">
       <label
         className="text-sm font-medium"
         htmlFor={fieldId(`${idPrefix}quota`)}
