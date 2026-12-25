@@ -125,6 +125,7 @@ const App = () => {
               amountHint={(preset && presetAmountHint(preset)) ?? null}
               amountTools={
                 <AmountTools
+                  choiceId={state.choiceId}
                   order={order}
                   {...planner}
                   onChange={state.updateField}

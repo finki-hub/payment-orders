@@ -65,6 +65,21 @@ export const variantDeni = (
   return fixed + items;
 };
 
+// What the form takes from a preset's variant and count.
+export const variantValues = (
+  preset: Preset,
+  choiceId: null | string,
+  count: number,
+): { amount: string; description?: string } => {
+  const deni = variantDeni(preset, choiceId, count);
+  const choice = findChoice(preset, choiceId);
+
+  return {
+    amount: deni === null ? '' : amountFromDeni(deni),
+    ...(choice && { description: choice.description ?? '' }),
+  };
+};
+
 // Participation in deni, split into equal instalments, each rounded up to a
 // whole denar.
 export const participationDeni = (

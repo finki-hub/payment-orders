@@ -7,6 +7,7 @@ import { MunicipalityPicker } from '@/components/MunicipalityPicker';
 import { PresetVariants } from '@/components/PresetVariants';
 
 type AmountToolsProps = {
+  choiceId: null | string;
   creditChoice: CreditChoice;
   onChange: (id: KtbFieldId, value: string) => void;
   onCreditChoice: (choice: CreditChoice) => void;
@@ -17,6 +18,7 @@ type AmountToolsProps = {
 // What sits above the amount: the participation calculator, a preset's
 // variants and count, the payer's municipality, or nothing.
 export const AmountTools = ({
+  choiceId,
   creditChoice,
   onChange,
   onCreditChoice,
@@ -50,6 +52,7 @@ export const AmountTools = ({
   if (preset?.choices || preset?.perItem) {
     return (
       <PresetVariants
+        initialChoiceId={choiceId}
         key={preset.id}
         onAmount={(value) => {
           onChange('amount', value);
