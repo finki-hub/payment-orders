@@ -25,12 +25,12 @@ describe('payments index', () => {
 
     expect(prices.filter((price) => 'url' in price)).toMatchObject([
       {
-        amount: 55_350,
+        amount: '55350,00',
         id: 'masters',
         url: 'https://payments.finki-hub.com/participation/?choice=masters',
       },
       {
-        amount: 38_438,
+        amount: '38438,00',
         id: 'masters-two-year',
         url: 'https://payments.finki-hub.com/participation/?choice=masters-two-year',
       },

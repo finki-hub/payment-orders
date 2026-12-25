@@ -16,7 +16,7 @@ export const paymentsIndex = () => ({
       ? entry
       : {
           ...entry,
-          amount: Math.ceil(entry.price * entry.credits),
+          amount: `${String(Math.ceil(entry.price * entry.credits))},00`,
           url: `${CANONICAL_URL}${presetPagePath('participation')}?${CHOICE_PARAM}=${entry.id}`,
         },
   ),
