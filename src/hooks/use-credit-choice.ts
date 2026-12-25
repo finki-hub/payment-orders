@@ -16,7 +16,8 @@ const CREDITS_PARAM = 'credits';
 const LINKED_CREDITS = /^[1-9]\d{0,2}$/u;
 
 // A link to a kind of study: /participation/?choice=masters has one price a
-// semester, /participation/?choice=state&credits=30 depends on the credits.
+// semester, /participation/?choice=state&credits=30 depends on the credits. Without
+// them the saved ones stay.
 const linkedChoice = (): CreditChoice | null => {
   if (!onCalculatorPage()) return null;
 
@@ -29,9 +30,14 @@ const linkedChoice = (): CreditChoice | null => {
       ? (params.get(CREDITS_PARAM) ?? '')
       : String(price.credits);
 
-  return price !== undefined && LINKED_CREDITS.test(credits)
-    ? { credits, quotaId: price.id }
-    : null;
+  return price === undefined
+    ? null
+    : {
+        credits: LINKED_CREDITS.test(credits)
+          ? credits
+          : (readCreditChoice()?.credits ?? ''),
+        quotaId: price.id,
+      };
 };
 
 const initialChoice = (): CreditChoice => {
