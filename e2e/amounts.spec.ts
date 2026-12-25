@@ -159,9 +159,16 @@ test.describe('amounts', () => {
     await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters');
     await expect(amountInput(page)).toHaveValue('55350,00');
 
-    // The other kinds of study depend on the credits, so no link names them.
+    // The other kinds of study depend on the credits, so the link needs both.
+    await openPage(page, '/participation/?choice=cofinanced&credits=24');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
+    await expect(amountInput(page)).toHaveValue('9840,00');
+    await calculator.getByLabel(CREDITS).fill('30');
+    await expect(page).toHaveURL('/participation/');
     await openPage(page, '/participation/?choice=state');
-    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
+    await openPage(page, '/participation/?choice=state&credits=0');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
   });
 
   test('the administrative fee goes to the chosen municipality', async ({
