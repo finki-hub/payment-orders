@@ -5,11 +5,13 @@ import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
 import { fieldId } from '@/lib/field-ids';
 import { t } from '@/lib/i18n';
-import { amountFromDeni, findChoice, variantDeni } from '@/lib/preset-amounts';
+import { findChoice, variantValues } from '@/lib/preset-amounts';
 import { choiceLabel, perItemLabel, type Preset } from '@/lib/presets';
 
 type PresetVariantsProps = {
+  choiceId: null | string;
   onAmount: (amount: string) => void;
+  onChoice: (choiceId: string) => void;
   onDescription: (description: string) => void;
   preset: Preset;
 };
@@ -18,22 +20,23 @@ const MAX_COUNT = 20;
 
 // The variants of a preset (which fee) and how many items, filling in the
 // amount and the description. Rendered with key={preset.id}, so it starts
-// from the preset's defaults each time.
+// from the preset's default count each time.
 export const PresetVariants = ({
+  choiceId: chosenId,
   onAmount,
+  onChoice,
   onDescription,
   preset,
 }: PresetVariantsProps) => {
-  const [choiceId, setChoiceId] = useState(preset.choices?.[0]?.id ?? null);
+  const choiceId = findChoice(preset, chosenId)?.id ?? null;
   const [count, setCount] = useState(preset.perItem?.default ?? 0);
   const perItem = preset.perItem;
 
   const apply = (nextChoiceId: null | string, nextCount: number) => {
-    const deni = variantDeni(preset, nextChoiceId, nextCount);
-    const choice = findChoice(preset, nextChoiceId);
+    const values = variantValues(preset, nextChoiceId, nextCount);
 
-    onAmount(deni === null ? '' : amountFromDeni(deni));
-    if (choice) onDescription(choice.description ?? '');
+    onAmount(values.amount);
+    if (values.description !== undefined) onDescription(values.description);
   };
 
   const changeCount = (next: number) => {
@@ -59,7 +62,7 @@ export const PresetVariants = ({
           <Select
             id={fieldId('variant')}
             onChange={(event) => {
-              setChoiceId(event.target.value);
+              onChoice(event.target.value);
               apply(event.target.value, count);
             }}
             value={choiceId ?? ''}

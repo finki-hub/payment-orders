@@ -117,6 +117,32 @@ test.describe('amounts', () => {
     });
   });
 
+  test('a link opens a payment with its variant chosen', async ({ page }) => {
+    await openPage(page, '/other-finki/?choice=withdrawal');
+    const variant = page.getByLabel('Уплата за');
+
+    await expect(variant).toHaveValue('withdrawal');
+    await expect(amountInput(page)).toHaveValue('3000,00');
+    expect(await fieldText(page, 'description')).toBe('Испишување');
+
+    // The address follows the variant, so a reload keeps it.
+    await variant.selectOption('thesis-topic');
+    await expect(page).toHaveURL('/other-finki/?choice=thesis-topic');
+    await page.reload();
+    await expect(variant).toHaveValue('thesis-topic');
+    await expect(amountInput(page)).toHaveValue('1000,00');
+
+    // Leaving the payment and coming back starts from its defaults.
+    await chooseRadio(page, 'ИКСА');
+    await chooseRadio(page, 'Друга уплата кон ФИНКИ');
+    await expect(variant).toHaveValue('custom');
+    await expect(amountInput(page)).toHaveValue('');
+
+    await openPage(page, '/other-finki/?choice=unknown');
+    await expect(variant).toHaveValue('custom');
+    await expect(amountInput(page)).toHaveValue('');
+  });
+
   test('the administrative fee goes to the chosen municipality', async ({
     page,
   }) => {

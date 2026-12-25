@@ -12,9 +12,14 @@ import {
   readStoredPayer,
   writeStoredPayer,
 } from '@/lib/payer-storage';
-import { presetFromPath, presetPagePath } from '@/lib/preset-pages';
-import { BLANK_PRESET_ID } from '@/lib/presets';
-import { baseOrderFor, orderFromSearch } from '@/lib/share';
+import { variantValues } from '@/lib/preset-amounts';
+import {
+  CHOICE_PARAM,
+  presetFromPath,
+  presetPagePath,
+} from '@/lib/preset-pages';
+import { BLANK_PRESET_ID, findPreset } from '@/lib/presets';
+import { baseOrderFor, decodeShareParams, orderFromSearch } from '@/lib/share';
 
 const initialState = () => {
   // A share link's ?preset= wins; otherwise the page (/iksa/) names it.
@@ -25,8 +30,22 @@ const initialState = () => {
       ? orderFromSearch(`?preset=${presetId}`).order
       : fromSearch.order;
   const stored = readStoredPayer();
+  const preset = findPreset(presetId);
+  const choice = preset?.choices?.find(
+    ({ id }) => id === new URLSearchParams(location.search).get(CHOICE_PARAM),
+  );
+
+  if (preset && choice) {
+    // Values a share link carries win over the variant's.
+    Object.assign(
+      order,
+      variantValues(preset, choice.id, preset.perItem?.default ?? 0),
+      decodeShareParams(location.search).overrides,
+    );
+  }
 
   return {
+    choiceId: choice?.id ?? null,
     order: stored ? { ...order, ...stored } : order,
     presetId: presetId ?? BLANK_PRESET_ID,
     remember: stored !== null,
@@ -38,6 +57,7 @@ export const useOrderState = () => {
   const [initial] = useState(initialState);
   const [order, setOrder] = useState<KtbOrder>(initial.order);
   const [presetId, setPresetId] = useState(initial.presetId);
+  const [choiceId, setChoiceId] = useState(initial.choiceId);
   const [remember, setRemember] = useState(initial.remember);
 
   useEffect(() => {
@@ -46,6 +66,7 @@ export const useOrderState = () => {
 
   const selectPreset = (id: string) => {
     setPresetId(id);
+    setChoiceId(null);
     setOrder((current) => withPresetValues(current, baseOrderFor(id)));
 
     // Only the preset's page goes into the address bar, never a field value.
@@ -57,11 +78,23 @@ export const useOrderState = () => {
     trackPresetSelected(id);
   };
 
+  const selectChoice = (id: string) => {
+    setChoiceId(id);
+
+    // The address keeps naming the variant on screen.
+    const url = new URL(location.href);
+
+    url.search = new URLSearchParams({ [CHOICE_PARAM]: id }).toString();
+    url.pathname = presetPagePath(presetId);
+    history.replaceState(null, '', url);
+  };
+
   const updateField = (id: KtbFieldId, value: string) => {
     setOrder((current) => ({ ...current, [id]: value }));
   };
 
   const resetToPreset = () => {
+    setChoiceId(null);
     setOrder((current) => withPresetValues(current, baseOrderFor(presetId)));
   };
 
@@ -83,11 +116,13 @@ export const useOrderState = () => {
 
   return {
     changeRemember,
+    choiceId,
     forgetPayer,
     order,
     presetId,
     remember,
     resetToPreset,
+    selectChoice,
     selectPreset,
     updateField,
   };
