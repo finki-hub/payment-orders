@@ -19,4 +19,21 @@ describe('payments index', () => {
       presetsJson.budgetUserAccounts.finki.number,
     );
   });
+
+  it("gives the master's prices for a semester with their links", () => {
+    const prices = paymentsIndex().creditPrices;
+
+    expect(prices.filter((price) => 'url' in price)).toMatchObject([
+      {
+        amount: 55_350,
+        id: 'masters',
+        url: 'https://payments.finki-hub.com/participation/?choice=masters',
+      },
+      {
+        amount: 38_438,
+        id: 'masters-two-year',
+        url: 'https://payments.finki-hub.com/participation/?choice=masters-two-year',
+      },
+    ]);
+  });
 });

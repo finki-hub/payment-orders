@@ -4,8 +4,14 @@ import { t } from '@/lib/i18n';
 
 export type BudgetUserKey = 'finki' | 'ukim';
 
-// Participation per ECTS credit, in denars, for each kind of study.
-export type CreditPrice = { id: string; label: string; price: number };
+// Participation per ECTS credit, in denars, for each kind of study. With
+// credits, every semester costs the same and has that many.
+export type CreditPrice = {
+  credits?: number;
+  id: string;
+  label: string;
+  price: number;
+};
 
 export type Municipality = { code: string; name: string };
 
