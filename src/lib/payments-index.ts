@@ -9,7 +9,17 @@ import { CHOICE_PARAM, presetPagePath } from './preset-pages';
 // The maintainers' `source` notes stay out.
 export const paymentsIndex = () => ({
   accounts: presetsJson.budgetUserAccounts,
-  creditPrices: presetsJson.creditPrices,
+  // A kind of study with one price a semester also has that price and a link
+  // that opens participation on it.
+  creditPrices: presetsJson.creditPrices.map((entry) =>
+    entry.credits === undefined
+      ? entry
+      : {
+          ...entry,
+          amount: `${String(Math.ceil(entry.price * entry.credits))},00`,
+          url: `${CANONICAL_URL}${presetPagePath('participation')}?${CHOICE_PARAM}=${entry.id}`,
+        },
+  ),
   defaults: presetsJson.defaults,
   groups: presetsJson.groups,
   // JSON.stringify leaves out the undefined source.

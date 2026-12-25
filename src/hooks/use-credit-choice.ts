@@ -6,9 +6,30 @@ import {
   writeCreditChoice,
 } from '@/lib/credits';
 import { currentSeason } from '@/lib/preset-amounts';
-import { presetsData } from '@/lib/presets';
+import { CHOICE_PARAM, presetFromPath } from '@/lib/preset-pages';
+import { findPreset, presetsData } from '@/lib/presets';
+
+const onCalculatorPage = (): boolean =>
+  findPreset(presetFromPath(location.pathname))?.creditCalculator === true;
+
+// A link to a kind of study with one price a semester:
+// /participation/?choice=masters.
+const linkedChoice = (): CreditChoice | null => {
+  if (!onCalculatorPage()) return null;
+
+  const linked = new URLSearchParams(location.search).get(CHOICE_PARAM);
+  const price = presetsData.creditPrices.find(({ id }) => id === linked);
+
+  return price?.credits === undefined
+    ? null
+    : { credits: String(price.credits), quotaId: price.id };
+};
 
 const initialChoice = (): CreditChoice => {
+  const linked = linkedChoice();
+
+  if (linked) return linked;
+
   const saved = readCreditChoice();
   const known = presetsData.creditPrices.some(
     (entry) => entry.id === saved?.quotaId,
@@ -30,6 +51,16 @@ export const useCreditChoice = () => {
   const changeChoice = (next: CreditChoice) => {
     setChoice(next);
     writeCreditChoice(next);
+
+    // The address no longer names what is on screen; a reload reads the device.
+    const url = new URL(location.href);
+
+    if (!(onCalculatorPage() && url.searchParams.has(CHOICE_PARAM))) {
+      return;
+    }
+
+    url.searchParams.delete(CHOICE_PARAM);
+    history.replaceState(null, '', url);
   };
 
   return [choice, changeChoice] as const;

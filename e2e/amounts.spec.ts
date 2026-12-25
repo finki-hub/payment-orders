@@ -143,6 +143,27 @@ test.describe('amounts', () => {
     await expect(amountInput(page)).toHaveValue('');
   });
 
+  test("a link opens participation with a master's price", async ({ page }) => {
+    await openPage(page, '/participation/?choice=masters-two-year');
+    const calculator = page.getByTestId('credit-calculator');
+
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters-two-year');
+    await expect(calculator.getByLabel(CREDITS)).toHaveValue('30');
+    await expect(amountInput(page)).toHaveValue('38438,00');
+
+    // A change leaves the link behind, so a reload keeps the change.
+    await calculator.getByLabel(QUOTA).selectOption('masters');
+    await expect(amountInput(page)).toHaveValue('55350,00');
+    await expect(page).toHaveURL('/participation/');
+    await page.reload();
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters');
+    await expect(amountInput(page)).toHaveValue('55350,00');
+
+    // The other kinds of study depend on the credits, so no link names them.
+    await openPage(page, '/participation/?choice=state');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters');
+  });
+
   test('the administrative fee goes to the chosen municipality', async ({
     page,
   }) => {
