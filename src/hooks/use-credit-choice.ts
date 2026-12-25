@@ -12,17 +12,32 @@ import { findPreset, presetsData } from '@/lib/presets';
 const onCalculatorPage = (): boolean =>
   findPreset(presetFromPath(location.pathname))?.creditCalculator === true;
 
-// A link to a kind of study with one price a semester:
-// /participation/?choice=masters.
+const CREDITS_PARAM = 'credits';
+const LINKED_CREDITS = /^[1-9]\d{0,2}$/u;
+
+// A link to a kind of study: /participation/?choice=masters has one price a
+// semester, /participation/?choice=state&credits=30 depends on the credits. Without
+// them the saved ones stay.
 const linkedChoice = (): CreditChoice | null => {
   if (!onCalculatorPage()) return null;
 
-  const linked = new URLSearchParams(location.search).get(CHOICE_PARAM);
-  const price = presetsData.creditPrices.find(({ id }) => id === linked);
+  const params = new URLSearchParams(location.search);
+  const price = presetsData.creditPrices.find(
+    ({ id }) => id === params.get(CHOICE_PARAM),
+  );
+  const credits =
+    price?.credits === undefined
+      ? (params.get(CREDITS_PARAM) ?? '')
+      : String(price.credits);
 
-  return price?.credits === undefined
+  return price === undefined
     ? null
-    : { credits: String(price.credits), quotaId: price.id };
+    : {
+        credits: LINKED_CREDITS.test(credits)
+          ? credits
+          : (readCreditChoice()?.credits ?? ''),
+        quotaId: price.id,
+      };
 };
 
 const initialChoice = (): CreditChoice => {
@@ -60,6 +75,7 @@ export const useCreditChoice = () => {
     }
 
     url.searchParams.delete(CHOICE_PARAM);
+    url.searchParams.delete(CREDITS_PARAM);
     history.replaceState(null, '', url);
   };
 
