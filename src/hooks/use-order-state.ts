@@ -78,11 +78,23 @@ export const useOrderState = () => {
     trackPresetSelected(id);
   };
 
+  const selectChoice = (id: string) => {
+    setChoiceId(id);
+
+    // The address keeps naming the variant on screen.
+    const url = new URL(location.href);
+
+    url.search = new URLSearchParams({ [CHOICE_PARAM]: id }).toString();
+    url.pathname = presetPagePath(presetId);
+    history.replaceState(null, '', url);
+  };
+
   const updateField = (id: KtbFieldId, value: string) => {
     setOrder((current) => ({ ...current, [id]: value }));
   };
 
   const resetToPreset = () => {
+    setChoiceId(null);
     setOrder((current) => withPresetValues(current, baseOrderFor(presetId)));
   };
 
@@ -110,6 +122,7 @@ export const useOrderState = () => {
     presetId,
     remember,
     resetToPreset,
+    selectChoice,
     selectPreset,
     updateField,
   };

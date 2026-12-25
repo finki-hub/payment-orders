@@ -9,9 +9,9 @@ import { findChoice, variantValues } from '@/lib/preset-amounts';
 import { choiceLabel, perItemLabel, type Preset } from '@/lib/presets';
 
 type PresetVariantsProps = {
-  // The variant the page's link names.
-  initialChoiceId: null | string;
+  choiceId: null | string;
   onAmount: (amount: string) => void;
+  onChoice: (choiceId: string) => void;
   onDescription: (description: string) => void;
   preset: Preset;
 };
@@ -20,16 +20,15 @@ const MAX_COUNT = 20;
 
 // The variants of a preset (which fee) and how many items, filling in the
 // amount and the description. Rendered with key={preset.id}, so it starts
-// from the preset's defaults, or the linked variant, each time.
+// from the preset's default count each time.
 export const PresetVariants = ({
-  initialChoiceId,
+  choiceId: chosenId,
   onAmount,
+  onChoice,
   onDescription,
   preset,
 }: PresetVariantsProps) => {
-  const [choiceId, setChoiceId] = useState(
-    () => findChoice(preset, initialChoiceId)?.id ?? null,
-  );
+  const choiceId = findChoice(preset, chosenId)?.id ?? null;
   const [count, setCount] = useState(preset.perItem?.default ?? 0);
   const perItem = preset.perItem;
 
@@ -63,7 +62,7 @@ export const PresetVariants = ({
           <Select
             id={fieldId('variant')}
             onChange={(event) => {
-              setChoiceId(event.target.value);
+              onChoice(event.target.value);
               apply(event.target.value, count);
             }}
             value={choiceId ?? ''}

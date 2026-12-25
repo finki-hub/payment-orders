@@ -10,6 +10,7 @@ type AmountToolsProps = {
   choiceId: null | string;
   creditChoice: CreditChoice;
   onChange: (id: KtbFieldId, value: string) => void;
+  onChoice: (choiceId: string) => void;
   onCreditChoice: (choice: CreditChoice) => void;
   order: KtbOrder;
   preset: Preset | undefined;
@@ -21,6 +22,7 @@ export const AmountTools = ({
   choiceId,
   creditChoice,
   onChange,
+  onChoice,
   onCreditChoice,
   order,
   preset,
@@ -52,11 +54,12 @@ export const AmountTools = ({
   if (preset?.choices || preset?.perItem) {
     return (
       <PresetVariants
-        initialChoiceId={choiceId}
+        choiceId={choiceId}
         key={preset.id}
         onAmount={(value) => {
           onChange('amount', value);
         }}
+        onChoice={onChoice}
         onDescription={(value) => {
           onChange('description', value);
         }}

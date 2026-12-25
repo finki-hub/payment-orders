@@ -6,6 +6,7 @@ import {
   type KtbOrder,
   presetToOrder,
 } from '@/lib/forms/ktb-order';
+import { CHOICE_PARAM } from '@/lib/preset-pages';
 import { BLANK_PRESET_ID, findPreset, isPresetId } from '@/lib/presets';
 
 // Share links carry the preset and any edited non-personal fields. Personal
@@ -65,10 +66,19 @@ export const encodeShareParams = (
 // pageUrl is the address without its query, e.g. origin + pathname.
 export const buildShareUrl = (
   pageUrl: string,
-  { order, presetId }: { order: KtbOrder; presetId: null | string },
+  {
+    choiceId = null,
+    order,
+    presetId,
+  }: { choiceId?: null | string; order: KtbOrder; presetId: null | string },
   options: ShareOptions = {},
-): string =>
-  `${pageUrl}?${encodeShareParams(presetId, order, options).toString()}`;
+): string => {
+  const params = encodeShareParams(presetId, order, options);
+
+  if (choiceId !== null) params.set(CHOICE_PARAM, choiceId);
+
+  return `${pageUrl}?${params.toString()}`;
+};
 
 export type DecodedShare = {
   overrides: Partial<Record<KtbFieldId, string>>;

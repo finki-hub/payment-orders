@@ -82,7 +82,7 @@ const App = () => {
     const ok = await copyText(
       buildShareUrl(
         `${location.origin}${location.pathname}`,
-        { order, presetId },
+        { choiceId: state.choiceId, order, presetId },
         { includeDescription: shareDescription },
       ),
     );
@@ -129,6 +129,7 @@ const App = () => {
                   order={order}
                   {...planner}
                   onChange={state.updateField}
+                  onChoice={state.selectChoice}
                   preset={preset}
                 />
               }

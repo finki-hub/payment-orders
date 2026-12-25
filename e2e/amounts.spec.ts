@@ -125,6 +125,13 @@ test.describe('amounts', () => {
     await expect(amountInput(page)).toHaveValue('3000,00');
     expect(await fieldText(page, 'description')).toBe('Испишување');
 
+    // The address follows the variant, so a reload keeps it.
+    await variant.selectOption('thesis-topic');
+    await expect(page).toHaveURL('/other-finki/?choice=thesis-topic');
+    await page.reload();
+    await expect(variant).toHaveValue('thesis-topic');
+    await expect(amountInput(page)).toHaveValue('1000,00');
+
     // Leaving the payment and coming back starts from its defaults.
     await chooseRadio(page, 'ИКСА');
     await chooseRadio(page, 'Друга уплата кон ФИНКИ');
