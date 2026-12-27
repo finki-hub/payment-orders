@@ -135,6 +135,7 @@ export const tr: Translations = {
     creditsFormula: '{credits} × {price} den. {equals} {total} den.',
     creditsQuota: 'Okuduğunuz kontenjan',
     dateHint: 'Örneğin 09122026. Elle yazacaksanız boş bırakın.',
+    datePlaceholder: 'GGAAYYYY',
     descriptionCounter: '{count}/{max} karakter',
     executionDateHint: 'Boşsa ödeme aynı gün yapılır.',
     labels: {
