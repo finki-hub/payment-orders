@@ -135,6 +135,7 @@ export const sq: Translations = {
     creditsFormula: '{credits} × {price} den. {equals} {total} den.',
     creditsQuota: 'Studion në',
     dateHint: 'Për shembull 09122026. Lëre bosh nëse do ta shkruash me dorë.',
+    datePlaceholder: 'DDMMVVVV',
     descriptionCounter: '{count}/{max} shenja',
     executionDateHint: 'Nëse është bosh, pagesa bëhet po atë ditë.',
     labels: {
@@ -211,12 +212,12 @@ export const sq: Translations = {
     instalments: 'Pagesa',
     instalmentsCount: '{count} këste',
     instalmentsWhole: 'E plotë',
-    municipality: 'Komuna ku jetoni',
+    municipality: 'Komuna ku jeton',
     municipalityAccount: 'Llogaria e arkëtimit: {account}',
     municipalityHint:
-      'Taksa shkon në buxhetin e komunës ku jetoni, prandaj llogaria e arkëtimit varet prej saj.',
+      'Taksa shkon në buxhetin e komunës ku jeton, prandaj llogaria e arkëtimit varet prej saj.',
     municipalityOwner: 'Komuna',
-    municipalityPick: 'Zgjidhni komunën',
+    municipalityPick: 'Zgjidh komunën',
     notDue: 'nuk paguhet në verë',
     planTitle: 'Sa kushton semestri?',
     season: 'Semestri',
@@ -262,7 +263,7 @@ export const sq: Translations = {
     budgetUserAccountEmpty: 'Mungon llogaria e përdoruesit buxhetor.',
     collectionAccount: 'Llogaria e arkëtimit duhet të ketë 11 shifra.',
     collectionAccountEmpty:
-      'Mungon llogaria e arkëtimit. Zgjidhni komunën ku jetoni.',
+      'Mungon llogaria e arkëtimit. Zgjidh komunën ku jeton.',
     date: 'Shkruaj datën si 09122026.',
     description: 'Përshkrimi ka {count} shenja, kurse lejohen {max}.',
     descriptionOverflow: 'Përshkrimi nuk nxë në urdhëresë.',

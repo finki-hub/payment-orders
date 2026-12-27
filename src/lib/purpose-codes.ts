@@ -1,4 +1,5 @@
 import codesJson from '@/data/purpose-codes.json';
+import { currentLanguage } from '@/lib/i18n';
 
 export type PurposeCode = {
   code: string;
@@ -14,11 +15,13 @@ export type PurposeCodesFile = { codes: PurposeCode[]; pattern: string };
 export const purposeCodesData = codesJson as PurposeCodesFile;
 export const purposeCodes: readonly PurposeCode[] = purposeCodesData.codes;
 
-// Macedonian name when known, otherwise the English one. Never invented.
+// The Macedonian name in Macedonian, when known, otherwise the English one.
+// Never invented.
 export const purposeCodeName = (code: PurposeCode): string =>
-  code.name_mk ?? code.name_en;
+  (currentLanguage() === 'mk' ? code.name_mk : null) ?? code.name_en;
 
-// Suggestions match the start of the code or any part of its name.
+// Suggestions match the start of the code or any part of its
+// Macedonian or English name.
 export const filterPurposeCodes = (
   query: string,
   codes: readonly PurposeCode[] = purposeCodes,
@@ -30,7 +33,7 @@ export const filterPurposeCodes = (
     : codes.filter(
         (code) =>
           code.code.toLowerCase().startsWith(needle) ||
-          purposeCodeName(code).toLowerCase().includes(needle) ||
+          (code.name_mk ?? '').toLowerCase().includes(needle) ||
           code.name_en.toLowerCase().includes(needle),
       );
 };

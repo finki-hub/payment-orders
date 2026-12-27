@@ -208,7 +208,7 @@ const Control = (
             onChange={(event) => {
               change(event.target.value);
             }}
-            placeholder="ДДММГГГГ"
+            placeholder={t.editor.datePlaceholder}
             value={value}
           />
           <Button

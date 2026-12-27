@@ -4,13 +4,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { copyText } from '@/lib/clipboard';
 import { PAYER_STORAGE_KEY } from '@/lib/constants';
 import { emptyOrder } from '@/lib/forms/ktb-order';
+import { setLanguage } from '@/lib/i18n';
 import {
   clearStoredPayer,
   pickPayer,
   readStoredPayer,
   writeStoredPayer,
 } from '@/lib/payer-storage';
-import { filterPurposeCodes } from '@/lib/purpose-codes';
+import { filterPurposeCodes, purposeCodeName } from '@/lib/purpose-codes';
 import { readStorage, removeStorage, writeStorage } from '@/lib/safe-storage';
 
 const blocked = () => {
@@ -20,6 +21,15 @@ const blocked = () => {
 afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
+});
+
+it('names purpose codes in Macedonian only in Macedonian', () => {
+  const [study] = filterPurposeCodes('STDY');
+  if (!study) throw new Error('STDY is missing');
+  setLanguage('en');
+  expect(purposeCodeName(study)).toBe('Study (tuition and study costs)');
+  setLanguage('mk');
+  expect(purposeCodeName(study)).toBe('Студирање');
 });
 
 describe('payer storage', () => {

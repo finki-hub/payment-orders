@@ -59,6 +59,7 @@ const mk = {
     creditsFormula: '{credits} × {price} ден. {equals} {total} ден.',
     creditsQuota: 'Студирате во',
     dateHint: 'На пример 09122026. Оставете празно ако ќе го пишувате рачно.',
+    datePlaceholder: 'ДДММГГГГ',
     descriptionCounter: '{count}/{max} знаци',
     executionDateHint: 'Ако е празно, плаќањето е истиот ден.',
     labels: {
