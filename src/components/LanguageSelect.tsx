@@ -70,7 +70,7 @@ export const LanguageSelect = ({ language, onChange }: LanguageSelectProps) => {
         >
           {LANGUAGES.map((code) => (
             <Menu.RadioItem
-              className="group relative flex min-h-10 cursor-default items-center gap-3 rounded-lg py-1.5 pr-8 pl-2 text-sm outline-none select-none focus:bg-muted focus:text-foreground"
+              className="group relative flex min-h-10 cursor-default items-center gap-3 rounded-lg py-1.5 pr-8 pl-2 text-sm select-none focus:bg-muted focus:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               key={code}
               onPointerDown={() => {
                 pointerSelectionRef.current = true;

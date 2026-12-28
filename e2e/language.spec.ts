@@ -29,7 +29,7 @@ test.describe('language', () => {
       menu.getByRole('menuitemradio', { name: 'Македонски' }),
     ).toHaveAttribute('aria-checked', 'true');
     await menu.getByRole('menuitemradio', { name: 'English' }).click();
-    await expect(menu).toBeHidden();
+    await expect(page.getByRole('menu')).toBeHidden();
     await expect(page.getByRole('button', { name: 'Language' })).toHaveText(
       'EN',
     );
@@ -107,6 +107,10 @@ test.describe('language', () => {
     await expect(
       page.getByRole('menuitemradio', { name: 'Shqip' }),
     ).toBeFocused();
+    await expect(page.getByRole('menuitemradio', { name: 'Shqip' })).toHaveCSS(
+      'outline-style',
+      'solid',
+    );
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Gjuha' })).toHaveText('SQ');
     await page.reload();

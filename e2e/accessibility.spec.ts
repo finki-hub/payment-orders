@@ -29,7 +29,16 @@ const SCENES: Scene[] = [
     setup: async (page) => {
       await openPage(page);
       await page.getByRole('button', { name: 'Јазик' }).click();
-      await expect(page.getByRole('menu', { name: 'Јазик' })).toBeVisible();
+      const menu = page.getByRole('menu', { name: 'Јазик' });
+      await expect(menu).toBeVisible();
+      // Colours are only final once the menu has faded in.
+      await menu.evaluate(async (element) =>
+        Promise.all(
+          element
+            .getAnimations({ subtree: true })
+            .map(async (animation) => animation.finished),
+        ),
+      );
     },
   },
   { name: 'blank form', setup: async (page) => openPage(page) },
