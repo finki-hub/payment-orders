@@ -44,6 +44,10 @@ test.describe('content security policy', () => {
     await page.addInitScript(recordViolations);
 
     await openPage(page, '/?preset=iksa');
+    await page.getByRole('button', { name: 'Јазик' }).click();
+    await expect(page.getByRole('menu', { name: 'Јазик' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'Јазик' })).toBeHidden();
     await chooseRadio(page, 'Е-УКИМ');
     await amountInput(page).fill('400');
     await page.evaluate(async () => document.fonts.ready);

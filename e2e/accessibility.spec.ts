@@ -24,6 +24,23 @@ type Scene = { name: string; setup: (page: Page) => Promise<void> };
 const IKSA = '/?preset=iksa';
 
 const SCENES: Scene[] = [
+  {
+    name: 'language menu open',
+    setup: async (page) => {
+      await openPage(page);
+      await page.getByRole('button', { name: 'Јазик' }).click();
+      const menu = page.getByRole('menu', { name: 'Јазик' });
+      await expect(menu).toBeVisible();
+      // Colours are only final once the menu has faded in.
+      await menu.evaluate(async (element) =>
+        Promise.all(
+          element
+            .getAnimations({ subtree: true })
+            .map(async (animation) => animation.finished),
+        ),
+      );
+    },
+  },
   { name: 'blank form', setup: async (page) => openPage(page) },
   { name: 'preset', setup: async (page) => openPage(page, IKSA) },
   {
