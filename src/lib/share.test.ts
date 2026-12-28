@@ -52,6 +52,16 @@ describe('share links', () => {
     expect(url).not.toContain('payer');
   });
 
+  it('names the chosen variant', () => {
+    const url = buildShareUrl('https://payments.finki-hub.com/index/', {
+      choiceId: 'duplicate',
+      order: presetToOrder(iksa),
+      presetId: 'iksa',
+    });
+
+    expect(url).toContain('choice=duplicate');
+  });
+
   it('round-trips', () => {
     const order = { ...presetToOrder(iksa), amount: '800', purposeCode: '' };
     const decoded = orderFromSearch(

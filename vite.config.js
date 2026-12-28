@@ -14,7 +14,9 @@ import {
   presetPagePath,
 } from './src/lib/preset-pages.ts';
 
-const posthogModulePattern = /[/\\]node_modules[/\\]posthog-js[/\\]/u;
+// Without web vitals, whose failed download must not stop the SDK.
+const posthogModulePattern =
+  /[/\\]node_modules[/\\]posthog-js[/\\](?!dist[/\\]web-vitals)/u;
 const REVISION = /^[\da-f]{40}$/u;
 
 // GitHub Actions sets GITHUB_SHA for every deploy. Anything else is ignored.

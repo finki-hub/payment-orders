@@ -12,6 +12,9 @@ export const PRESET_PAGE_IDS: readonly string[] = presetsJson.presets.map(
   (preset) => preset.id,
 );
 
+// Names a preset's variant on its page: /other-finki/?choice=withdrawal.
+export const CHOICE_PARAM = 'choice';
+
 export const presetPagePath = (id: null | string): string =>
   id !== null && PRESET_PAGE_IDS.includes(id) ? `/${id}/` : '/';
 

@@ -117,6 +117,64 @@ test.describe('amounts', () => {
     });
   });
 
+  test('a link opens a payment with its variant chosen', async ({ page }) => {
+    await openPage(page, '/other-finki/?choice=withdrawal');
+    const variant = page.getByLabel('Уплата за');
+
+    await expect(variant).toHaveValue('withdrawal');
+    await expect(amountInput(page)).toHaveValue('3000,00');
+    expect(await fieldText(page, 'description')).toBe('Испишување');
+
+    // The address follows the variant, so a reload keeps it.
+    await variant.selectOption('thesis-topic');
+    await expect(page).toHaveURL('/other-finki/?choice=thesis-topic');
+    await page.reload();
+    await expect(variant).toHaveValue('thesis-topic');
+    await expect(amountInput(page)).toHaveValue('1000,00');
+
+    // Leaving the payment and coming back starts from its defaults.
+    await chooseRadio(page, 'ИКСА');
+    await chooseRadio(page, 'Друга уплата кон ФИНКИ');
+    await expect(variant).toHaveValue('custom');
+    await expect(amountInput(page)).toHaveValue('');
+
+    await openPage(page, '/other-finki/?choice=unknown');
+    await expect(variant).toHaveValue('custom');
+    await expect(amountInput(page)).toHaveValue('');
+  });
+
+  test("a link opens participation with a master's price", async ({ page }) => {
+    await openPage(page, '/participation/?choice=masters-two-year');
+    const calculator = page.getByTestId('credit-calculator');
+
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters-two-year');
+    await expect(calculator.getByLabel(CREDITS)).toHaveValue('30');
+    await expect(amountInput(page)).toHaveValue('38438,00');
+
+    // A change leaves the link behind, so a reload keeps the change.
+    await calculator.getByLabel(QUOTA).selectOption('masters');
+    await expect(amountInput(page)).toHaveValue('55350,00');
+    await expect(page).toHaveURL('/participation/');
+    await page.reload();
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('masters');
+    await expect(amountInput(page)).toHaveValue('55350,00');
+
+    // The other kinds of study depend on the credits, named or saved.
+    await openPage(page, '/participation/?choice=cofinanced&credits=24');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
+    await expect(amountInput(page)).toHaveValue('9840,00');
+    await calculator.getByLabel(CREDITS).fill('30');
+    await expect(page).toHaveURL('/participation/');
+    await openPage(page, '/participation/?choice=state');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('state');
+    await expect(amountInput(page)).toHaveValue('6150,00');
+    await openPage(page, '/participation/?choice=ssp&credits=0');
+    await expect(amountInput(page)).toHaveValue('18450,00');
+    await openPage(page, '/participation/?choice=unknown&credits=10');
+    await expect(calculator.getByLabel(QUOTA)).toHaveValue('cofinanced');
+    await expect(calculator.getByLabel(CREDITS)).toHaveValue('30');
+  });
+
   test('the administrative fee goes to the chosen municipality', async ({
     page,
   }) => {

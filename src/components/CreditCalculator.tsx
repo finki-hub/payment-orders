@@ -54,7 +54,7 @@ export const CreditCalculator = ({
 
   return (
     <div
-      className="grid gap-3 rounded-lg border p-3 grid-cols-[7rem_minmax(0,1fr)]"
+      className="grid gap-3 rounded-lg border p-3 grid-cols-[7rem_minmax(0,1fr)] max-[360px]:grid-cols-[5.5rem_minmax(0,1fr)]"
       data-testid="credit-calculator"
     >
       <CreditInputs

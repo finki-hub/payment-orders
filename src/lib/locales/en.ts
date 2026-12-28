@@ -134,6 +134,7 @@ export const en: Translations = {
     creditsFormula: '{credits} × {price} MKD {equals} {total} MKD',
     creditsQuota: 'You study in',
     dateHint: 'For example 09122026. Leave it empty to write it by hand.',
+    datePlaceholder: 'DDMMYYYY',
     descriptionCounter: '{count}/{max} characters',
     executionDateHint: 'If empty, the payment is made the same day.',
     labels: {
