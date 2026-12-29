@@ -13,10 +13,10 @@ export const tr: Translations = {
   app: {
     formLanguageNote:
       'Ödeme emrinin kendisi Makedonca kalır, çünkü bankalar yalnızca bunu kabul eder.',
-    intro: 'FINKI veya UKIM için ödeme makbuzunu doldurup yazdırın.',
+    intro: 'FINKI veya UKIM için ödeme emrini doldurup yazdırın.',
     noticeDismiss: 'Bildirimi kapat',
     noticeText:
-      'Eski ПП50 makbuzu 9 Kasım 2026 itibarıyla geçersizdir. Bunun yerine yeni КТБ ödeme emri kullanılır.',
+      'Eski ПП50 ödeme emri 9 Kasım 2026 itibarıyla geçersizdir. Bunun yerine yeni КТБ ödeme emri kullanılır.',
     skipToContent: 'İçeriğe geç',
     title: 'Ödemeler',
   },
@@ -26,7 +26,7 @@ export const tr: Translations = {
       cofinanced: 'Ortak finansman',
       masters: 'Bir yıllık yüksek lisans',
       'masters-two-year': 'İki yıllık yüksek lisans',
-      ssp: 'Programlama meslek yüksekokulu',
+      ssp: 'Programlama meslek programı',
       state: 'Devlet kontenjanı',
     },
     groups: {
@@ -50,10 +50,10 @@ export const tr: Translations = {
       iksa: { title: 'IKSA' },
       index: {
         choices: {
-          duplicate: 'Kopya karne',
-          extension: 'Ek karne',
+          duplicate: 'İkinci nüsha indeks',
+          extension: 'Devam indeksi',
         },
-        title: 'Öğrenci karnesi (indeks)',
+        title: 'İndeks',
       },
       'late-enrollment': {
         choices: {
@@ -193,9 +193,9 @@ export const tr: Translations = {
   },
   metadata: {
     description:
-      'IKSA, E-UKIM veya katkı payı gibi FINKI ve UKIM ücretleri için ödeme makbuzunu doldurup yazdırın.',
+      'IKSA, E-UKIM veya katkı payı gibi FINKI ve UKIM ücretleri için ödeme emrini doldurup yazdırın.',
     presetDescription:
-      '{owner} hesabına {title} için ödeme makbuzu ({amount}). Doldurup yazdırın veya e-bankacılık bilgilerini kopyalayın.',
+      '{owner} hesabına {title} için ödeme emri ({amount}). Doldurup yazdırın veya e-bankacılık bilgilerini kopyalayın.',
     title: 'FINKI Hub / Ödemeler',
   },
   presets: {
